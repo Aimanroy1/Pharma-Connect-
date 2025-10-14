@@ -1,0 +1,267 @@
+@{
+    ViewData["Title"] = "Chat Support";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Botpress Chatbot Information -->
+            <div class="card shadow mb-4">
+                <div class="card-header d-flex align-items-center" style="background:linear-gradient(135deg, #18A0A6, #049EBB);color:#fff;">
+                    <i class="bi bi-robot me-2"></i><strong>AI-Powered Support Assistant</strong>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="text-primary">InnovaMedix Support Agent</h5>
+                            <p class="text-muted">Get instant help with your medical store needs using our advanced AI chatbot. Available 24/7 to assist you with:</p>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Product information and availability</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Order status and tracking</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Store locations and hours</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>General inquiries and support</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <img src="https://files.bpcontent.cloud/2025/10/06/21/20251006210230-W57Q0TWI.png" 
+                                     alt="InnovaMedix Support Agent" 
+                                     class="rounded-circle" 
+                                     style="width: 80px; height: 80px; object-fit: cover;">
+                            </div>
+                            <button class="btn btn-primary btn-lg" onclick="openBotpressChat()" style="background:linear-gradient(135deg, #18A0A6, #049EBB);border:none;box-shadow: 0 4px 15px rgba(24, 160, 166, 0.3);">
+                                <i class="bi bi-robot me-2"></i>Start AI Chat
+                            </button>
+                            <div class="mt-2">
+                                <small class="text-muted">Click to open the AI assistant</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enhanced Traditional Chat Interface -->
+            <div class="card shadow">
+                <div class="card-header d-flex align-items-center" style="background:linear-gradient(135deg, #18A0A6, #049EBB);color:#fff;">
+                    <i class="bi bi-chat-dots me-2"></i><strong>AI Chat Assistant</strong>
+                    <div class="ms-auto">
+                        <span class="badge bg-light text-dark">Powered by Gemini AI</span>
+                    </div>
+                </div>
+                <div id="chatBody" class="card-body" style="height:420px; overflow:auto; background:#f8f9fa;">
+                    <div class="text-center text-muted mb-3">
+                        <i class="bi bi-robot fs-1 text-primary"></i>
+                        <h5 class="mt-2">Welcome to InnovaMedix AI Assistant! 🤖</h5>
+                        <p class="small">I can help you with products, orders, store information, and general inquiries. I don't provide medical advice - please consult a doctor for medical concerns.</p>
+                        <div class="row text-start">
+                            <div class="col-md-6">
+                                <h6 class="text-primary">I can help with:</h6>
+                                <ul class="list-unstyled small">
+                                    <li><i class="bi bi-check-circle text-success me-1"></i> Product information</li>
+                                    <li><i class="bi bi-check-circle text-success me-1"></i> Order tracking</li>
+                                    <li><i class="bi bi-check-circle text-success me-1"></i> Store hours & locations</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-primary">Quick questions:</h6>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <button class="btn btn-sm btn-outline-primary quick-question" data-question="What are your store hours?">Store hours</button>
+                                    <button class="btn btn-sm btn-outline-primary quick-question" data-question="How can I track my order?">Track order</button>
+                                    <button class="btn btn-sm btn-outline-primary quick-question" data-question="What products do you have?">Products</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="input-group">
+                        <input id="chatInput" type="text" class="form-control" placeholder="Ask me anything about our store..." />
+                        <button id="sendBtn" class="btn btn-primary" style="background:linear-gradient(135deg, #18A0A6, #049EBB);border:none;">
+                            <i class="bi bi-send"></i> Send
+                        </button>
+                    </div>
+                    <div id="typing" class="small text-muted mt-2" style="display:none;">
+                        <i class="bi bi-three-dots"></i> AI is thinking...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center text-muted small mt-3">
+        <p><strong>Choose your preferred support option:</strong></p>
+        <p>• <strong>AI Assistant:</strong> Instant responses with advanced AI capabilities</p>
+        <p>• <strong>Traditional Chat:</strong> Direct communication with our support team</p>
+        <p class="mt-2">Both options work over HTTP and HTTPS. If hosted behind a proxy, scheme is auto-detected.</p>
+    </div>
+    
+    <!-- Floating AI Chat Button for Chat Support Page -->
+    <div class="floating-chat-button" onclick="openBotpressChat()" title="Open AI Assistant">
+        <i class="bi bi-robot"></i>
+        <span class="chat-label">AI Chat</span>
+    </div>
+    
+</div>
+
+<style>
+    .floating-chat-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #18A0A6, #049EBB);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 15px 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(24, 160, 166, 0.4);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        animation: pulse 2s infinite;
+    }
+    
+    .floating-chat-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 25px rgba(24, 160, 166, 0.6);
+    }
+    
+    .floating-chat-button i {
+        font-size: 20px;
+    }
+    
+    .chat-label {
+        font-size: 14px;
+    }
+    
+    @@keyframes pulse {
+        0% { box-shadow: 0 4px 20px rgba(24, 160, 166, 0.4); }
+        50% { box-shadow: 0 4px 20px rgba(24, 160, 166, 0.8); }
+        100% { box-shadow: 0 4px 20px rgba(24, 160, 166, 0.4); }
+    }
+    
+    @@media (max-width: 768px) {
+        .floating-chat-button {
+            bottom: 15px;
+            right: 15px;
+            padding: 12px 16px;
+        }
+        
+        .chat-label {
+            display: none;
+        }
+    }
+</style>
+<script>
+    const chatBody = document.getElementById('chatBody');
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const typing = document.getElementById('typing');
+
+    function addBubble(text, who) {
+        const wrap = document.createElement('div');
+        wrap.className = 'mb-2';
+        const bubble = document.createElement('div');
+        bubble.className = 'p-2 rounded';
+        if (who === 'user') {
+            bubble.style.background = '#e9f7fb';
+            bubble.style.border = '1px solid #cfe8ee';
+            bubble.classList.add('ms-auto');
+            bubble.style.maxWidth = '85%';
+        } else {
+            bubble.style.background = '#ffffff';
+            bubble.style.border = '1px solid #e0e0e0';
+            bubble.style.maxWidth = '85%';
+        }
+        bubble.innerText = text;
+        wrap.appendChild(bubble);
+        chatBody.appendChild(wrap);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    async function postJson(url, body) {
+        if (window.fetch) {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            return await res.json();
+        }
+        return await new Promise((resolve, reject) => {
+            try {
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', url, true);
+                xhr.setRequestHeader('Content-Type', 'application/json');
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status >= 200 && xhr.status < 300) {
+                            try { resolve(JSON.parse(xhr.responseText)); } catch { resolve({ reply: 'No reply.' }); }
+                        } else {
+                            reject(new Error('HTTP ' + xhr.status));
+                        }
+                    }
+                };
+                xhr.send(JSON.stringify(body));
+            } catch (e) { reject(e); }
+        });
+    }
+
+    async function sendMessage() {
+        const msg = input.value.trim();
+        if (!msg) return;
+        addBubble(msg, 'user');
+        input.value = '';
+        typing.style.display = 'block';
+        try {
+            const data = await postJson('/Chat/Send', { message: msg });
+            addBubble(data.reply || 'Sorry, no reply received.', 'bot');
+        } catch (e) {
+            addBubble('Sorry, there was a problem sending your message.', 'bot');
+        } finally {
+            typing.style.display = 'none';
+        }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+    
+    // Handle quick question buttons
+    document.querySelectorAll('.quick-question').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const question = this.getAttribute('data-question');
+            input.value = question;
+            sendMessage();
+        });
+    });
+    
+    // Botpress Chat Functions
+    function openBotpressChat() {
+        if (window.botpress) {
+            window.botpress.open();
+        } else {
+            // Fallback if botpress is not loaded yet
+            setTimeout(() => {
+                if (window.botpress) {
+                    window.botpress.open();
+                } else {
+                    alert('AI Chat is loading, please wait a moment and try again.');
+                }
+            }, 1000);
+        }
+    }
+    
+    // Auto-open Botpress chat when page loads (optional)
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if we should auto-open the chat
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('openChat') === 'true') {
+            setTimeout(openBotpressChat, 2000);
+        }
+    });
+</script>
+
+

@@ -1,0 +1,286 @@
+@{
+    ViewData["Title"] = "Prescription Management - Real-Time Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .prescription-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border-left: 5px solid #049EBB;
+        transition: transform 0.3s ease;
+    }
+    
+    .prescription-card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .status-badge {
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .status-pending { background-color: #fff3cd; color: #856404; }
+    .status-verified { background-color: #d4edda; color: #155724; }
+    .status-rejected { background-color: #f8d7da; color: #721c24; }
+    
+    .stat-card {
+        background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .live-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background-color: #28a745;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+        margin-right: 8px;
+    }
+    
+    @@keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="stat-card">
+                <h2 class="mb-3">
+                    <span class="live-indicator"></span>
+                    📋 Prescription Management - Real-Time Dashboard
+                </h2>
+                <p class="mb-0">Live monitoring of prescription uploads, verifications, and status updates</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Row -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card">
+                <div class="stat-number">@ViewBag.Stats.Total</div>
+                <div>Total Prescriptions</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card">
+                <div class="stat-number">@ViewBag.Stats.Pending</div>
+                <div>Pending Review</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card">
+                <div class="stat-number">@ViewBag.Stats.Verified</div>
+                <div>Verified</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card">
+                <div class="stat-number">@ViewBag.Stats.Today</div>
+                <div>Today's Uploads</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-Time Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="prescription-card">
+                <h5 class="mb-3">🧪 Real-Time Testing</h5>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-success" onclick="createTestPrescription()">
+                        <i class="fas fa-plus me-2"></i>Create Test Prescription
+                    </button>
+                    <button class="btn btn-info" onclick="refreshPrescriptions()">
+                        <i class="fas fa-sync me-2"></i>Refresh Data
+                    </button>
+                    <button class="btn btn-warning" onclick="simulateVerification()">
+                        <i class="fas fa-check me-2"></i>Simulate Verification
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Prescriptions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="prescription-card">
+                <h5 class="mb-3">📋 Recent Prescriptions</h5>
+                <div id="prescriptions-list">
+                    @if (ViewBag.Prescriptions != null && ViewBag.Prescriptions.Count > 0)
+                    {
+                        @foreach (var prescription in ViewBag.Prescriptions)
+                        {
+                            <div class="prescription-item border-bottom pb-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">@prescription.CustomerName</h6>
+                                        <p class="mb-1 text-muted">
+                                            <i class="fas fa-user-md me-2"></i>Dr. @prescription.DoctorName
+                                            <span class="ms-3"><i class="fas fa-id-card me-2"></i>@prescription.DoctorLicense</span>
+                                        </p>
+                                        <p class="mb-1 text-muted">
+                                            <i class="fas fa-envelope me-2"></i>@prescription.CustomerEmail
+                                            <span class="ms-3"><i class="fas fa-calendar me-2"></i>@prescription.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                                        </p>
+                                        <p class="mb-0">
+                                            <i class="fas fa-pills me-2"></i>@prescription.PrescriptionItems.Count medicine(s)
+                                        </p>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="status-badge status-@prescription.Status.ToLower()">@prescription.Status</span>
+                                        <div class="mt-2">
+                                            <small class="text-muted">ID: #@prescription.Id</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-prescription-bottle-alt fa-3x mb-3"></i>
+                            <p>No prescriptions found. Create a test prescription to see real-time updates!</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Updates -->
+    <div class="row">
+        <div class="col-12">
+            <div class="prescription-card">
+                <h5 class="mb-3">
+                    <span class="live-indicator"></span>
+                    Live Updates
+                </h5>
+                <div id="live-updates" class="border rounded p-3" style="height: 200px; overflow-y: auto; background-color: #f8f9fa;">
+                    <div class="text-muted text-center">Live prescription updates will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function createTestPrescription() {
+        fetch('/RealtimeMonitoring/CreateTestPrescription', { method: 'POST' })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    addLiveUpdate('✅ New test prescription created! ID: #' + data.prescriptionId);
+                    setTimeout(refreshPrescriptions, 1000);
+                } else {
+                    addLiveUpdate('❌ Error creating test prescription: ' + data.error);
+                }
+            });
+    }
+
+    function refreshPrescriptions() {
+        fetch('/RealtimeMonitoring/GetPrescriptionUpdates')
+            .then(response => response.json())
+            .then(data => {
+                updatePrescriptionsList(data);
+                addLiveUpdate('🔄 Prescription data refreshed');
+            });
+    }
+
+    function simulateVerification() {
+        addLiveUpdate('⚡ Simulating prescription verification process...');
+        setTimeout(() => {
+            addLiveUpdate('✅ Prescription verification completed');
+        }, 2000);
+    }
+
+    function updatePrescriptionsList(prescriptions) {
+        const listContainer = document.getElementById('prescriptions-list');
+        if (prescriptions.length === 0) {
+            listContainer.innerHTML = `
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-prescription-bottle-alt fa-3x mb-3"></i>
+                    <p>No recent prescriptions found.</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        prescriptions.forEach(prescription => {
+            const statusClass = prescription.status.toLowerCase();
+            const date = new Date(prescription.createdAt).toLocaleString();
+            
+            html += `
+                <div class="prescription-item border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">${prescription.customerName}</h6>
+                            <p class="mb-1 text-muted">
+                                <i class="fas fa-user-md me-2"></i>Dr. ${prescription.doctorName}
+                            </p>
+                            <p class="mb-1 text-muted">
+                                <i class="fas fa-calendar me-2"></i>${date}
+                            </p>
+                            <p class="mb-0">
+                                <i class="fas fa-pills me-2"></i>${prescription.itemsCount} medicine(s)
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            <span class="status-badge status-${statusClass}">${prescription.status}</span>
+                            <div class="mt-2">
+                                <small class="text-muted">ID: #${prescription.id}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        listContainer.innerHTML = html;
+    }
+
+    function addLiveUpdate(message) {
+        const updatesDiv = document.getElementById('live-updates');
+        const timestamp = new Date().toLocaleTimeString();
+        const updateElement = document.createElement('div');
+        updateElement.innerHTML = `<small class="text-muted">[${timestamp}]</small> ${message}`;
+        updateElement.className = 'mb-2';
+        updatesDiv.insertBefore(updateElement, updatesDiv.firstChild);
+        
+        // Keep only last 10 updates
+        while (updatesDiv.children.length > 10) {
+            updatesDiv.removeChild(updatesDiv.lastChild);
+        }
+    }
+
+    // Initialize real-time updates
+    document.addEventListener('DOMContentLoaded', function() {
+        addLiveUpdate('🚀 Prescription dashboard initialized');
+        
+        // Refresh data every 10 seconds
+        setInterval(refreshPrescriptions, 10000);
+    });
+</script>

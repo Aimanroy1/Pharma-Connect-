@@ -1,0 +1,641 @@
+@{
+    ViewData["Title"] = "Enhanced Products Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%);
+        color: white;
+        padding: 30px 0;
+        margin-bottom: 30px;
+        border-radius: 15px;
+    }
+    
+    .stat-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        margin-bottom: 20px;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #049EBB;
+        margin-bottom: 10px;
+    }
+    
+    .stat-label {
+        color: #666;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+    
+    .product-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .product-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: #049EBB;
+    }
+    
+    .product-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .prescription-required {
+        background: linear-gradient(135deg, #dc3545, #c82333);
+        color: white;
+    }
+    
+    .expiring-soon {
+        background: linear-gradient(135deg, #ffc107, #e0a800);
+        color: #212529;
+    }
+    
+    .low-stock {
+        background: linear-gradient(135deg, #fd7e14, #e55a00);
+        color: white;
+    }
+    
+    .in-stock {
+        background: linear-gradient(135deg, #28a745, #1e7e34);
+        color: white;
+    }
+    
+    .filter-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .filter-btn {
+        background: linear-gradient(135deg, #049EBB, #036B8A);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin: 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .filter-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(4, 158, 187, 0.3);
+        color: white;
+    }
+    
+    .filter-btn.active {
+        background: linear-gradient(135deg, #036B8A, #024a5c);
+    }
+    
+    .product-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+    }
+    
+    .detail-item {
+        background: rgba(248, 249, 250, 0.8);
+        padding: 10px;
+        border-radius: 8px;
+        border-left: 3px solid #049EBB;
+    }
+    
+    .detail-label {
+        font-size: 0.8rem;
+        color: #666;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .detail-value {
+        font-size: 1rem;
+        color: #333;
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    
+    .interaction-warning {
+        background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+        border: 1px solid #ffeaa7;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #856404;
+    }
+    
+    .real-time-indicator {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: #28a745;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+        margin-right: 8px;
+    }
+    
+    @@keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+    
+    .search-box {
+        background: rgba(255, 255, 255, 0.95);
+        border: 2px solid #e9ecef;
+        border-radius: 25px;
+        padding: 12px 20px;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+    
+    .search-box:focus {
+        outline: none;
+        border-color: #049EBB;
+        box-shadow: 0 0 0 3px rgba(4, 158, 187, 0.1);
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="dashboard-header text-center">
+                <h1><i class="fas fa-pills me-3"></i>Enhanced Products Dashboard</h1>
+                <p class="mb-0">Advanced product management with medical information</p>
+                <div class="mt-3">
+                    <span class="real-time-indicator"></span>
+                    <span>Live Updates</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Row -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-number" id="total-products">0</div>
+                <div class="stat-label">Total Products</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-number" id="prescription-required">0</div>
+                <div class="stat-label">Prescription Required</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-number" id="expiring-soon">0</div>
+                <div class="stat-label">Expiring Soon</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-number" id="low-stock">0</div>
+                <div class="stat-label">Low Stock</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search products..." onkeyup="filterProducts()">
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="filter-btn active" onclick="filterByCategory('all')">All</button>
+                <button class="filter-btn" onclick="filterByCategory('prescription')">Prescription</button>
+                <button class="filter-btn" onclick="filterByCategory('expiring')">Expiring</button>
+                <button class="filter-btn" onclick="filterByCategory('low-stock')">Low Stock</button>
+                <button class="filter-btn" onclick="filterByCategory('interactions')">Interactions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row" id="products-grid">
+        <!-- Products will be populated here -->
+    </div>
+</div>
+
+<script>
+    // Enhanced products data
+    let productsData = {
+        products: [],
+        filteredProducts: [],
+        currentFilter: 'all',
+        searchTerm: ''
+    };
+
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+        loadEnhancedProducts();
+        startRealTimeUpdates();
+    });
+
+    // Load enhanced products data
+    async function loadEnhancedProducts() {
+        try {
+            // Simulate API call - replace with actual endpoint
+            const response = await fetch('/RealtimeMonitoring/GetEnhancedProducts');
+            if (response.ok) {
+                productsData.products = await response.json();
+            } else {
+                // Use sample data for demonstration
+                productsData.products = getSampleEnhancedProducts();
+            }
+            productsData.filteredProducts = [...productsData.products];
+            updateDashboard();
+        } catch (error) {
+            console.log('Using sample data for demonstration');
+            productsData.products = getSampleEnhancedProducts();
+            productsData.filteredProducts = [...productsData.products];
+            updateDashboard();
+        }
+    }
+
+    // Update dashboard
+    function updateDashboard() {
+        updateStatistics();
+        renderProducts();
+    }
+
+    // Update statistics
+    function updateStatistics() {
+        const stats = {
+            totalProducts: productsData.products.length,
+            prescriptionRequired: productsData.products.filter(p => p.requiresPrescription).length,
+            expiringSoon: productsData.products.filter(p => p.isExpiringSoon).length,
+            lowStock: productsData.products.filter(p => p.isLowStock).length
+        };
+
+        document.getElementById('total-products').textContent = stats.totalProducts;
+        document.getElementById('prescription-required').textContent = stats.prescriptionRequired;
+        document.getElementById('expiring-soon').textContent = stats.expiringSoon;
+        document.getElementById('low-stock').textContent = stats.lowStock;
+    }
+
+    // Render products
+    function renderProducts() {
+        const container = document.getElementById('products-grid');
+        container.innerHTML = '';
+
+        if (productsData.filteredProducts.length === 0) {
+            container.innerHTML = '<div class="col-12"><div class="text-center py-5"><h5>No products found</h5></div></div>';
+            return;
+        }
+
+        productsData.filteredProducts.forEach(product => {
+            const productHtml = createProductCard(product);
+            container.innerHTML += productHtml;
+        });
+    }
+
+    // Create product card HTML
+    function createProductCard(product) {
+        const badges = getProductBadges(product);
+        const interactions = getProductInteractions(product);
+        
+        return `
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="product-card position-relative">
+                    ${badges}
+                    <div class="row align-items-center">
+                        <div class="col-3">
+                            <div class="product-image">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                        </div>
+                        <div class="col-9">
+                            <h5 class="mb-1">${product.name}</h5>
+                            <p class="text-muted mb-2">${product.category}</p>
+                            <div class="product-details">
+                                <div class="detail-item">
+                                    <div class="detail-label">Stock</div>
+                                    <div class="detail-value">${product.stockQuantity} units</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Price</div>
+                                    <div class="detail-value">$${product.price}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Dosage</div>
+                                    <div class="detail-value">${product.dosageForm || 'N/A'}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Manufacturer</div>
+                                    <div class="detail-value">${product.manufacturer || 'N/A'}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Expiry</div>
+                                    <div class="detail-value">${product.expiryDate || 'N/A'}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Batch</div>
+                                    <div class="detail-value">${product.batchNumber || 'N/A'}</div>
+                                </div>
+                            </div>
+                            ${interactions}
+                            <div class="mt-3">
+                                <button class="btn btn-sm btn-outline-primary me-2" onclick="viewProductDetails(${product.id})">
+                                    <i class="fas fa-eye me-1"></i>View Details
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" onclick="checkInteractions(${product.id})">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>Check Interactions
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Get product badges
+    function getProductBadges(product) {
+        let badges = '';
+        
+        if (product.requiresPrescription) {
+            badges += '<span class="product-badge prescription-required">Prescription Required</span>';
+        }
+        
+        if (product.isExpiringSoon) {
+            badges += '<span class="product-badge expiring-soon">Expiring Soon</span>';
+        }
+        
+        if (product.isLowStock) {
+            badges += '<span class="product-badge low-stock">Low Stock</span>';
+        }
+        
+        if (!product.requiresPrescription && !product.isExpiringSoon && !product.isLowStock) {
+            badges += '<span class="product-badge in-stock">In Stock</span>';
+        }
+        
+        return badges;
+    }
+
+    // Get product interactions
+    function getProductInteractions(product) {
+        if (product.interactions && product.interactions.length > 0) {
+            const interactionList = product.interactions.map(i => i.description).join(', ');
+            return `
+                <div class="interaction-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Interactions:</strong> ${interactionList}
+                </div>
+            `;
+        }
+        return '';
+    }
+
+    // Filter products by category
+    function filterByCategory(category) {
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        productsData.currentFilter = category;
+        applyFilters();
+    }
+
+    // Filter products by search term
+    function filterProducts() {
+        productsData.searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        applyFilters();
+    }
+
+    // Apply all filters
+    function applyFilters() {
+        let filtered = [...productsData.products];
+        
+        // Apply category filter
+        if (productsData.currentFilter !== 'all') {
+            filtered = filtered.filter(product => {
+                switch (productsData.currentFilter) {
+                    case 'prescription':
+                        return product.requiresPrescription;
+                    case 'expiring':
+                        return product.isExpiringSoon;
+                    case 'low-stock':
+                        return product.isLowStock;
+                    case 'interactions':
+                        return product.interactions && product.interactions.length > 0;
+                    default:
+                        return true;
+                }
+            });
+        }
+        
+        // Apply search filter
+        if (productsData.searchTerm) {
+            filtered = filtered.filter(product => 
+                product.name.toLowerCase().includes(productsData.searchTerm) ||
+                product.category.toLowerCase().includes(productsData.searchTerm) ||
+                (product.manufacturer && product.manufacturer.toLowerCase().includes(productsData.searchTerm)) ||
+                (product.activeIngredients && product.activeIngredients.toLowerCase().includes(productsData.searchTerm))
+            );
+        }
+        
+        productsData.filteredProducts = filtered;
+        renderProducts();
+    }
+
+    // View product details
+    function viewProductDetails(productId) {
+        const product = productsData.products.find(p => p.id === productId);
+        if (product) {
+            alert(`Product Details:\n\nName: ${product.name}\nCategory: ${product.category}\nActive Ingredients: ${product.activeIngredients || 'N/A'}\nDosage Form: ${product.dosageForm || 'N/A'}\nManufacturer: ${product.manufacturer || 'N/A'}\nBatch Number: ${product.batchNumber || 'N/A'}\nExpiry Date: ${product.expiryDate || 'N/A'}\nRequires Prescription: ${product.requiresPrescription ? 'Yes' : 'No'}`);
+        }
+    }
+
+    // Check product interactions
+    function checkInteractions(productId) {
+        const product = productsData.products.find(p => p.id === productId);
+        if (product && product.interactions && product.interactions.length > 0) {
+            const interactionDetails = product.interactions.map(i => 
+                `${i.medicine2Name}: ${i.description} (${i.interactionType})`
+            ).join('\n');
+            alert(`Drug Interactions for ${product.name}:\n\n${interactionDetails}`);
+        } else {
+            alert(`No known drug interactions for ${product.name}`);
+        }
+    }
+
+    // Start real-time updates
+    function startRealTimeUpdates() {
+        setInterval(() => {
+            // Simulate real-time updates
+            if (Math.random() < 0.2) { // 20% chance of update
+                simulateProductUpdate();
+            }
+        }, 8000); // Update every 8 seconds
+    }
+
+    // Simulate product update
+    function simulateProductUpdate() {
+        // Randomly update product properties
+        productsData.products.forEach(product => {
+            if (Math.random() < 0.1) { // 10% chance per product
+                // Simulate stock changes
+                const change = Math.floor(Math.random() * 6) - 3; // -3 to +3
+                product.stockQuantity = Math.max(0, product.stockQuantity + change);
+                product.isLowStock = product.stockQuantity <= product.lowStockThreshold;
+            }
+        });
+
+        // Update filtered products if current filter is affected
+        if (productsData.currentFilter === 'low-stock') {
+            applyFilters();
+        }
+        
+        updateStatistics();
+    }
+
+    // Sample enhanced products data
+    function getSampleEnhancedProducts() {
+        return [
+            {
+                id: 1,
+                name: 'Paracetamol 500mg',
+                category: 'Pain Relief',
+                stockQuantity: 5,
+                lowStockThreshold: 10,
+                price: 2.50,
+                dosageForm: 'Tablet',
+                manufacturer: 'PharmaCorp',
+                batchNumber: 'PC2024001',
+                expiryDate: '2024-12-15',
+                activeIngredients: 'Paracetamol',
+                requiresPrescription: false,
+                isLowStock: true,
+                isExpiringSoon: false,
+                interactions: []
+            },
+            {
+                id: 2,
+                name: 'Amoxicillin 250mg',
+                category: 'Antibiotics',
+                stockQuantity: 25,
+                lowStockThreshold: 15,
+                price: 8.75,
+                dosageForm: 'Capsule',
+                manufacturer: 'MediPharm',
+                batchNumber: 'MP2024002',
+                expiryDate: '2025-06-20',
+                activeIngredients: 'Amoxicillin',
+                requiresPrescription: true,
+                isLowStock: false,
+                isExpiringSoon: false,
+                interactions: [
+                    {
+                        medicine2Name: 'Warfarin',
+                        description: 'May increase bleeding risk',
+                        interactionType: 'Moderate'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Vitamin D3 1000IU',
+                category: 'Vitamins',
+                stockQuantity: 0,
+                lowStockThreshold: 5,
+                price: 12.99,
+                dosageForm: 'Softgel',
+                manufacturer: 'VitaLife',
+                batchNumber: 'VL2024003',
+                expiryDate: '2024-11-30',
+                activeIngredients: 'Cholecalciferol',
+                requiresPrescription: false,
+                isLowStock: true,
+                isExpiringSoon: true,
+                interactions: []
+            },
+            {
+                id: 4,
+                name: 'Ibuprofen 400mg',
+                category: 'Pain Relief',
+                stockQuantity: 8,
+                lowStockThreshold: 10,
+                price: 3.25,
+                dosageForm: 'Tablet',
+                manufacturer: 'PainFree Inc',
+                batchNumber: 'PF2024004',
+                expiryDate: '2024-10-25',
+                activeIngredients: 'Ibuprofen',
+                requiresPrescription: false,
+                isLowStock: true,
+                isExpiringSoon: true,
+                interactions: [
+                    {
+                        medicine2Name: 'Aspirin',
+                        description: 'May increase gastrointestinal bleeding',
+                        interactionType: 'Moderate'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                name: 'Metformin 500mg',
+                category: 'Diabetes Care',
+                stockQuantity: 45,
+                lowStockThreshold: 20,
+                price: 15.50,
+                dosageForm: 'Tablet',
+                manufacturer: 'DiabCare',
+                batchNumber: 'DC2024005',
+                expiryDate: '2025-08-15',
+                activeIngredients: 'Metformin HCl',
+                requiresPrescription: true,
+                isLowStock: false,
+                isExpiringSoon: false,
+                interactions: []
+            }
+        ];
+    }
+</script>

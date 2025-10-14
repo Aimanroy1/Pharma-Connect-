@@ -1,0 +1,219 @@
+@model Project.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Products">Products</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-body p-0">
+                    <img src="@Model.Image" class="img-fluid rounded" alt="@Model.Name" style="width: 100%; height: 400px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="card-title">@Model.Name</h1>
+                    <p class="text-muted mb-3">
+                        <i class="fas fa-tag"></i> @Model.Categories.Name
+                    </p>
+                    
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="mb-4">
+                            <h5>Description</h5>
+                            <p class="card-text">@Model.Description</p>
+                        </div>
+                    }
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5 class="text-primary">$@Model.Price.ToString("N2")</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-0">
+                                <strong>Stock:</strong> 
+                                <span class="badge @(Model.StockQuantity > 10 ? "bg-success" : Model.StockQuantity > 0 ? "bg-warning" : "bg-danger")">
+                                    @Model.StockQuantity @(Model.StockQuantity == 1 ? "item" : "items")
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Sold by:</h6>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-store text-primary me-2"></i>
+                            <div>
+                                <strong>@Model.ShopKeeper.StoreName</strong><br>
+                                <small class="text-muted">@Model.ShopKeeper.Address, @Model.ShopKeeper.City</small><br>
+                                <small class="text-muted"><i class="fas fa-phone"></i> @Model.ShopKeeper.Phone</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    @if (Model.StockQuantity > 0)
+                    {
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label for="quantity" class="form-label">Quantity:</label>
+                                <input type="number" id="quantity" class="form-control" value="1" min="1" max="@Model.StockQuantity">
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg" onclick="addToCart(@Model.Id)">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-primary">
+                                <i class="fas fa-shopping-cart"></i> View Cart
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i> This product is currently out of stock.
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-secondary btn-lg" disabled>
+                                <i class="fas fa-times"></i> Out of Stock
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Product Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Product Name:</strong></td>
+                                    <td>@Model.Name</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Category:</strong></td>
+                                    <td>@Model.Categories.Name</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Price:</strong></td>
+                                    <td>$@Model.Price.ToString("N2")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Stock:</strong></td>
+                                    <td>@Model.StockQuantity items</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Store:</strong></td>
+                                    <td>@Model.ShopKeeper.StoreName</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Owner:</strong></td>
+                                    <td>@Model.ShopKeeper.OwnerName</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Location:</strong></td>
+                                    <td>@Model.ShopKeeper.City</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Added:</strong></td>
+                                    <td>@Model.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    const quantity = document.getElementById('quantity').value;
+    
+    fetch('/Cart/AddToCart', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `productId=${productId}&quantity=${quantity}`
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            // Update cart count
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = data.cartCount;
+                cartCountElement.style.display = data.cartCount > 0 ? 'flex' : 'none';
+            }
+            
+            // Show success message
+            showNotification('Product added to cart!', 'success');
+        } else {
+            showNotification(data.message, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('Error adding product to cart. Please try again.', 'error');
+    });
+}
+
+function showNotification(message, type) {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+    notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    notification.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    // Add to page
+    document.body.appendChild(notification);
+    
+    // Auto remove after 3 seconds
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.remove();
+        }
+    }, 3000);
+}
+</script>

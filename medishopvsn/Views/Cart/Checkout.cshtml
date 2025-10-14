@@ -1,0 +1,416 @@
+@model IEnumerable<IGrouping<int, Project.Models.Cart>>
+
+@{
+    ViewData["Title"] = "Checkout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h2><i class="fas fa-credit-card"></i> Checkout</h2>
+            <hr>
+        </div>
+    </div>
+
+    <form asp-action="ProcessCheckout" method="post">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Customer Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="customerName" class="form-label">Full Name *</label>
+                                    <input type="text" name="customerName" id="customerName" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="customerEmail" class="form-label">Email Address *</label>
+                                    <input type="email" name="customerEmail" id="customerEmail" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="customerPhone" class="form-label">Phone Number *</label>
+                                    <input type="tel" name="customerPhone" id="customerPhone" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="city" class="form-label">City *</label>
+                                    <input type="text" name="city" id="city" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="deliveryAddress" class="form-label">Delivery Address *</label>
+                            <textarea name="deliveryAddress" id="deliveryAddress" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="notes" class="form-label">Order Notes (Optional)</label>
+                            <textarea name="notes" id="notes" class="form-control" rows="2" placeholder="Any special instructions for your order..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>Order Items</h5>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var group in Model)
+                        {
+                            var shopKeeper = group.First().Product.ShopKeeper;
+                            <div class="border rounded p-3 mb-3">
+                                <h6><i class="fas fa-store"></i> @(shopKeeper?.StoreName ?? "Unknown Store")</h6>
+                                <small class="text-muted">@(shopKeeper?.Address ?? "Unknown Address"), @(shopKeeper?.City ?? "Unknown City")</small>
+                                
+                                <div class="table-responsive mt-2">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Quantity</th>
+                                                <th>Price</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in group)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <img src="@item.Product.Image" alt="@item.Product.Name" class="img-thumbnail me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                                                            <div>
+                                                                <strong>@item.Product.Name</strong><br>
+                                                                <small class="text-muted">@(item.Product.Categories?.Name ?? "No Category")</small>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>@item.Quantity</td>
+                                                    <td>$@item.Price.ToString("N2")</td>
+                                                    <td>$@((item.Quantity * item.Price).ToString("N2"))</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        @{
+                            var totalAmount = Model.SelectMany(g => g).Sum(i => i.Quantity * i.Price);
+                            var taxAmount = totalAmount * 0.15m;
+                            var finalAmount = totalAmount + taxAmount;
+                        }
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span>$@totalAmount.ToString("N2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tax (15%):</span>
+                            <span>$@taxAmount.ToString("N2")</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total:</strong>
+                            <strong>$@finalAmount.ToString("N2")</strong>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#" class="text-primary">Terms and Conditions</a>
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#orderConfirmationModal">
+                                <i class="fas fa-credit-card"></i> Place Order
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Order Confirmation Modal -->
+<div class="modal fade" id="orderConfirmationModal" tabindex="-1" aria-labelledby="orderConfirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderConfirmationModalLabel">
+                    <i class="fas fa-check-circle text-success"></i> Confirm Your Order
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Order Summary -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h6 class="text-primary mb-3"><i class="fas fa-shopping-cart"></i> Order Summary</h6>
+                        <div id="orderSummaryContent">
+                            <!-- Order summary will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medicine Safety Instructions -->
+                <div class="alert alert-warning">
+                    <h6 class="alert-heading">
+                        <i class="fas fa-exclamation-triangle"></i> Important Medicine Safety Instructions
+                    </h6>
+                    <hr>
+                    <div class="mb-2">
+                        <strong>Please read and acknowledge the following safety guidelines:</strong>
+                    </div>
+                    <ol class="mb-0">
+                        <li><strong>Use the medicine as directed by the doctor.</strong></li>
+                        <li><strong>Keep out of reach of children.</strong></li>
+                        <li><strong>Store the medicine at room temperature.</strong></li>
+                        <li><strong>Do not self-medicate.</strong></li>
+                        <li><strong>Contact the doctor if any side effects appear.</strong></li>
+                    </ol>
+                </div>
+
+                <!-- Customer Information Summary -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h6 class="text-primary mb-3"><i class="fas fa-user"></i> Customer Information</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Name:</strong> <span id="modalCustomerName"></span></p>
+                                <p><strong>Email:</strong> <span id="modalCustomerEmail"></span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Phone:</strong> <span id="modalCustomerPhone"></span></p>
+                                <p><strong>City:</strong> <span id="modalCustomerCity"></span></p>
+                            </div>
+                        </div>
+                        <p><strong>Delivery Address:</strong> <span id="modalDeliveryAddress"></span></p>
+                        <p><strong>Notes:</strong> <span id="modalNotes"></span></p>
+                    </div>
+                </div>
+
+                <!-- Confirmation Checkbox -->
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="confirmSafetyInstructions" required>
+                    <label class="form-check-label" for="confirmSafetyInstructions">
+                        <strong>I have read and agree to follow the medicine safety instructions above.</strong>
+                    </label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="confirmOrderDetails" required>
+                    <label class="form-check-label" for="confirmOrderDetails">
+                        <strong>I confirm that all order details are correct and I want to place this order.</strong>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-success" id="confirmOrderBtn" disabled>
+                    <i class="fas fa-check"></i> Confirm & Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('orderConfirmationModal');
+    const confirmOrderBtn = document.getElementById('confirmOrderBtn');
+    const safetyCheckbox = document.getElementById('confirmSafetyInstructions');
+    const detailsCheckbox = document.getElementById('confirmOrderDetails');
+
+    // Update confirm button state based on checkboxes
+    function updateConfirmButton() {
+        confirmOrderBtn.disabled = !(safetyCheckbox.checked && detailsCheckbox.checked);
+    }
+
+    safetyCheckbox.addEventListener('change', updateConfirmButton);
+    detailsCheckbox.addEventListener('change', updateConfirmButton);
+
+    // Populate modal with form data when modal is shown
+    modal.addEventListener('show.bs.modal', function() {
+        // Get form data
+        const customerName = document.getElementById('customerName').value;
+        const customerEmail = document.getElementById('customerEmail').value;
+        const customerPhone = document.getElementById('customerPhone').value;
+        const deliveryAddress = document.getElementById('deliveryAddress').value;
+        const city = document.getElementById('city').value;
+        const notes = document.getElementById('notes').value;
+
+        // Populate modal fields
+        document.getElementById('modalCustomerName').textContent = customerName || 'Not provided';
+        document.getElementById('modalCustomerEmail').textContent = customerEmail || 'Not provided';
+        document.getElementById('modalCustomerPhone').textContent = customerPhone || 'Not provided';
+        document.getElementById('modalDeliveryAddress').textContent = deliveryAddress || 'Not provided';
+        document.getElementById('modalCustomerCity').textContent = city || 'Not provided';
+        document.getElementById('modalNotes').textContent = notes || 'No additional notes';
+
+        // Calculate and display order summary
+        updateOrderSummary();
+    });
+
+    // Handle confirm order button click
+    confirmOrderBtn.addEventListener('click', function() {
+        if (safetyCheckbox.checked && detailsCheckbox.checked) {
+            // Submit the form
+            document.querySelector('form').submit();
+        }
+    });
+
+    // Function to update order summary
+    function updateOrderSummary() {
+        const summaryContent = document.getElementById('orderSummaryContent');
+        
+        // Get all cart items from the page
+        const storeGroups = document.querySelectorAll('.border.rounded.p-3.mb-3');
+        
+        let totalSubtotal = 0;
+        let html = '';
+        const processedItems = new Map(); // Use Map to track unique items with their details
+        
+        storeGroups.forEach(storeGroup => {
+            const storeName = storeGroup.querySelector('h6').textContent.replace('🏪 ', '');
+            const storeAddress = storeGroup.querySelector('small').textContent;
+            
+            // Get all rows for this store
+            const rows = storeGroup.querySelectorAll('tbody tr');
+            
+            // Process each row and collect unique items
+            rows.forEach(row => {
+                const productName = row.querySelector('td:first-child strong').textContent.trim();
+                const quantity = row.querySelector('td:nth-child(2)').textContent.trim();
+                const price = row.querySelector('td:nth-child(3)').textContent.trim();
+                const total = row.querySelector('td:last-child').textContent.trim();
+                
+                // Create a unique key for this item (without store name to avoid duplicates across stores)
+                const itemKey = `${productName}-${quantity}-${price}`;
+                
+                // Only add if we haven't seen this exact item before
+                if (!processedItems.has(itemKey)) {
+                    processedItems.set(itemKey, {
+                        productName: productName,
+                        quantity: quantity,
+                        price: price,
+                        total: total,
+                        storeName: storeName,
+                        storeAddress: storeAddress
+                    });
+                }
+            });
+        });
+        
+        // Group items by store
+        const itemsByStore = new Map();
+        processedItems.forEach((item, key) => {
+            const storeKey = `${item.storeName}-${item.storeAddress}`;
+            if (!itemsByStore.has(storeKey)) {
+                itemsByStore.set(storeKey, {
+                    storeName: item.storeName,
+                    storeAddress: item.storeAddress,
+                    items: []
+                });
+            }
+            itemsByStore.get(storeKey).items.push(item);
+        });
+        
+        // Generate HTML for each store
+        itemsByStore.forEach((store, storeKey) => {
+            html += `
+                <div class="border rounded p-3 mb-3">
+                    <h6><i class="fas fa-store"></i> ${store.storeName}</h6>
+                    <small class="text-muted">${store.storeAddress}</small>
+                    <div class="table-responsive mt-2">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+            
+            // Add items for this store
+            store.items.forEach(item => {
+                const itemTotal = parseFloat(item.total.replace('$', ''));
+                totalSubtotal += itemTotal;
+                
+                html += `
+                    <tr>
+                        <td><strong>${item.productName}</strong></td>
+                        <td>${item.quantity}</td>
+                        <td>${item.price}</td>
+                        <td>${item.total}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        });
+        
+        // Calculate totals
+        const taxRate = 0.15;
+        const taxAmount = totalSubtotal * taxRate;
+        const finalTotal = totalSubtotal + taxAmount;
+        
+        html += `
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span>$${totalSubtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax (15%):</span>
+                        <span>$${taxAmount.toFixed(2)}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-0">
+                        <strong>Total:</strong>
+                        <strong>$${finalTotal.toFixed(2)}</strong>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        summaryContent.innerHTML = html;
+    }
+});
+</script>

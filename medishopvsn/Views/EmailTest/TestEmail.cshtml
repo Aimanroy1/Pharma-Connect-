@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "Email Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">📧 Email System Test</h3>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert @(ViewBag.MessageType == "success" ? "alert-success" : "alert-danger") alert-dismissible fade show" role="alert">
+                            @ViewBag.Message
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <p class="text-muted mb-4">Test the email functionality by sending different types of emails to verify the system is working correctly.</p>
+
+                    <form method="post" asp-action="SendTestEmail">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">📧 Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" required placeholder="Enter email address to test">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="type" class="form-label">📋 Email Type</label>
+                            <select class="form-select" id="type" name="type" required>
+                                <option value="">Select email type to test</option>
+                                <option value="welcome">🎉 Welcome Email (User Registration)</option>
+                                <option value="login">🔐 Login Notification</option>
+                                <option value="contact">✅ Contact Acknowledgement</option>
+                                <option value="quote">📋 Quote Acknowledgement</option>
+                                <option value="profile">👤 Profile Update Notification</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send"></i> Send Test Email
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>📧 Email Types Available:</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Welcome Email:</strong> Sent when user registers</li>
+                                <li><strong>Login Notification:</strong> Sent when user logs in</li>
+                                <li><strong>Contact Acknowledgement:</strong> Sent after contact form submission</li>
+                                <li><strong>Quote Acknowledgement:</strong> Sent after quote request</li>
+                                <li><strong>Profile Update:</strong> Sent when user updates profile</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>🔧 Features:</h5>
+                            <ul class="list-unstyled">
+                                <li>✅ Responsive HTML email templates</li>
+                                <li>✅ Professional design matching website</li>
+                                <li>✅ Admin notifications for all activities</li>
+                                <li>✅ User acknowledgements</li>
+                                <li>✅ Security notifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 15px;
+    }
+    
+    .card-header {
+        border-radius: 15px 15px 0 0 !important;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 123, 191, 0.4);
+    }
+    
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 191, 0.25);
+    }
+    
+    .alert {
+        border-radius: 10px;
+        border: none;
+    }
+</style>

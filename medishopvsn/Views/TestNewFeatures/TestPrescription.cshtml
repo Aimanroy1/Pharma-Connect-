@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Test Prescription System";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h2 class="mb-0">📋 Prescription Management Test</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-@(ViewBag.PrescriptionStatus.Contains("✅") ? "success" : "danger")">
+                        <h5>@ViewBag.PrescriptionStatus</h5>
+                        @if (ViewBag.PrescriptionCount != null)
+                        {
+                            <p><strong>Total Prescriptions:</strong> @ViewBag.PrescriptionCount</p>
+                        }
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>✅ Features Implemented:</h5>
+                            <ul>
+                                <li>Prescription upload system</li>
+                                <li>Doctor license verification</li>
+                                <li>Status tracking (Pending/Verified/Rejected)</li>
+                                <li>Email notifications</li>
+                                <li>Prescription items management</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>🎯 Winning Points:</h5>
+                            <ul>
+                                <li>Legal compliance for prescription medicines</li>
+                                <li>Professional verification workflow</li>
+                                <li>Customer communication automation</li>
+                                <li>Audit trail for prescriptions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Test Menu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

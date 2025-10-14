@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Request Return";
+    var order = ViewBag.Order as Project.Models.Order;
+    bool isEligible = ViewBag.IsEligible ?? false;
+    var existing = ViewBag.ExistingRequest as Project.Models.ReturnRequest;
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">Request Return</h2>
+
+    @if (order == null)
+    {
+        <div class="alert alert-danger">Order not found.</div>
+    }
+    else
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Order Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-2">
+                    <div class="col-sm-4"><strong>Order:</strong></div>
+                    <div class="col-sm-8">@order.OrderNumber</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-sm-4"><strong>Date:</strong></div>
+                    <div class="col-sm-8">@(order.DeliveredAt?.ToString("yyyy-MM-dd") ?? order.CreatedAt.ToString("yyyy-MM-dd"))</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-sm-4"><strong>Status:</strong></div>
+                    <div class="col-sm-8">@order.Status</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-sm-4"><strong>Store:</strong></div>
+                    <div class="col-sm-8">@order.ShopKeeper?.StoreName</div>
+                </div>
+            </div>
+        </div>
+
+        @if (existing != null)
+        {
+            <div class="alert alert-info">A pending return request already exists for this order.</div>
+        }
+        else if (!isEligible)
+        {
+            <div class="alert alert-warning">This order is not eligible for return. Returns are allowed within 15 days of delivery for delivered orders only.</div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Return Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="RequestReturn" asp-controller="User">
+                        <input type="hidden" name="orderId" value="@order.Id" />
+                        <div class="mb-3">
+                            <label class="form-label">Reason for Return</label>
+                            <textarea class="form-control" name="reason" rows="4" placeholder="Describe the issue or reason" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger">Submit Return Request</button>
+                        <a asp-action="Dashboard" asp-controller="User" class="btn btn-secondary ms-2">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+

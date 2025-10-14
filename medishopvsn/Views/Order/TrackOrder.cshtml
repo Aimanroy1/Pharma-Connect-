@@ -1,0 +1,234 @@
+@{
+    ViewData["Title"] = "Track Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-search"></i> Track Your Order</h4>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle"></i> @ViewBag.ErrorMessage
+                        </div>
+                    }
+                    
+                    @if (ViewBag.SuccessMessage != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-check-circle"></i> @ViewBag.SuccessMessage
+                        </div>
+                    }
+
+                    <form asp-action="TrackOrder" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="orderNumber" class="form-label">Order Number *</label>
+                                    <input type="text" name="orderNumber" id="orderNumber" class="form-control" placeholder="Enter your order number" required>
+                                    <div class="form-text">You can find this in your confirmation email</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="customerEmail" class="form-label">Email Address *</label>
+                                    <input type="email" name="customerEmail" id="customerEmail" class="form-control" placeholder="Enter your email address" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-search"></i> Track Order
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- QR Code Section -->
+                    <div id="qr-code-section" style="display: none; margin-top: 30px; padding-top: 20px; border-top: 2px solid #049EBB;">
+                        <div class="text-center mb-3">
+                            <h5 style="color: #049EBB;">
+                                <i class="bi bi-qr-code me-2"></i>
+                                Medicine Verification QR Code
+                            </h5>
+                        </div>
+                        
+                        <div class="row align-items-center">
+                            <div class="col-md-6 text-center">
+                                <div id="qr-code-container">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Generating QR Code...</span>
+                                    </div>
+                                    <p class="mt-2">Generating QR Code...</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="qr-info">
+                                    <h6 class="text-primary mb-3">
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        QR Code Information
+                                    </h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>Medicine authenticity</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>Store verification</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>Purchase details</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>License information</li>
+                                    </ul>
+                                    <div class="mt-3">
+                                        <button id="download-qr" class="btn btn-outline-primary btn-sm" style="display: none;">
+                                            <i class="bi bi-download me-2"></i>Download QR Code
+                                        </button>
+                                        <button id="print-qr" class="btn btn-outline-secondary btn-sm ms-2" style="display: none;">
+                                            <i class="bi bi-printer me-2"></i>Print QR Code
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>How to use:</strong> Scan this QR code with your phone's camera or a QR scanner app to verify your medicine purchase details.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* @section Scripts { *@
+@* <script> *@
+@*     // Clear any cached JavaScript and force reload *@
+@*     if (window.performance && window.performance.navigation.type === 1) { *@
+@*         // Page was refreshed, clear any cached data *@
+@*         console.log('Page refreshed - clearing cache'); *@
+@*     } *@
+    
+@*     // Global function for QR code generation *@
+@*     async function generateOrderQRCode(orderNumber, email) { *@
+@*         console.log('generateOrderQRCode called with:', orderNumber, email); *@
+        
+@*         var qrSection = $('#qr-code-section'); *@
+@*         var qrContainer = $('#qr-code-container'); *@
+@*         var downloadBtn = $('#download-qr'); *@
+@*         var printBtn = $('#print-qr'); *@
+        
+@*         try { *@
+@*             if (!qrSection.length || !qrContainer.length) { *@
+@*                 console.error('QR section or container not found'); *@
+@*                 return; *@
+@*             } *@
+            
+@*             qrSection.show(); *@
+@*             qrContainer.html(` *@
+@*                 <div class="spinner-border text-primary" role="status"> *@
+@*                     <span class="visually-hidden">Generating QR Code...</span> *@
+@*                 </div> *@
+@*                 <p class="mt-2">Generating QR Code...</p> *@
+@*             `); *@
+            
+@*             // Use the QR Code Manager *@
+@*             const result = await window.qrCodeManager.generateOrderQRCode(orderNumber, email, 'qr-code-container'); *@
+            
+@*             if (result && result.success) { *@
+@*                 if (downloadBtn.length) downloadBtn.show(); *@
+@*                 if (printBtn.length) printBtn.show(); *@
+                
+@*                 // Add download functionality *@
+@*                 if (downloadBtn.length) { *@
+@*                     downloadBtn.off('click').on('click', function() { *@
+@*                         window.qrCodeManager.downloadQRCode(result.qrCodeBase64, 'QR_Code_' + orderNumber + '.png'); *@
+@*                     }); *@
+@*                 } *@
+                
+@*                 // Add print functionality *@
+@*                 if (printBtn.length) { *@
+@*                     printBtn.off('click').on('click', function() { *@
+@*                         console.log('Print button clicked'); *@
+@*                         try { *@
+@*                             var printWindow = window.open('', '_blank'); *@
+@*                             var printContent = `<!DOCTYPE html> *@
+@*                                 <html> *@
+@*                                 <head> *@
+@*                                     <title>QR Code - ${orderNumber}</title> *@
+@*                                     <style> *@
+@*                                         body { font-family: Arial, sans-serif; text-align: center; padding: 20px; } *@
+@*                                         .qr-container { margin: 20px 0; } *@
+@*                                         .qr-image { width: 300px; height: 300px; border: 2px solid #000; } *@
+@*                                     </style> *@
+@*                                 </head> *@
+@*                                 <body> *@
+@*                                     <h3>Medicine Verification QR Code</h3> *@
+@*                                     <p><strong>Order:</strong> ${orderNumber}</p> *@
+@*                                     <div class="qr-container"> *@
+@*                                         <img src="data:image/png;base64,${result.qrCodeBase64}" class="qr-image" alt="QR Code"> *@
+@*                                     </div> *@
+@*                                     <p>Scan this QR code to verify your medicine purchase</p> *@
+@*                                     <p><small>Generated on ${new Date().toLocaleString()}</small></p> *@
+@*                                 </body> *@
+@*                                 </html>`; *@
+@*                             printWindow.document.write(printContent); *@
+@*                             printWindow.document.close(); *@
+@*                             printWindow.print(); *@
+@*                         } catch (printError) { *@
+@*                             console.error('Print error:', printError); *@
+@*                             alert('Error printing QR code: ' + printError.message); *@
+@*                         } *@
+@*                     }); *@
+@*                 } *@
+@*             } *@
+@*         } catch (error) { *@
+@*             console.error('Error generating QR code:', error); *@
+@*             if (qrContainer.length) { *@
+@*                 qrContainer.html(` *@
+@*                     <div class="alert alert-danger"> *@
+@*                         <i class="bi bi-exclamation-triangle me-2"></i> *@
+@*                         Error generating QR code. Please try again. *@
+@*                     </div> *@
+@*                 `); *@
+@*             } *@
+@*         } *@
+@*     } *@
+
+@*     $(document).ready(function() { *@
+@*         console.log('TrackOrder script loaded'); *@
+        
+@*         var form = $('form[asp-action="TrackOrder"]'); *@
+@*         var qrSection = $('#qr-code-section'); *@
+@*         var qrContainer = $('#qr-code-container'); *@
+        
+@*         // Check if we have order data from the form submission or ViewBag *@
+@*         var urlParams = new URLSearchParams(window.location.search); *@
+@*         var orderNumber = urlParams.get('orderNumber') || '@ViewBag.OrderNumber'; *@
+@*         var email = urlParams.get('email') || '@ViewBag.Email'; *@
+        
+@*         if (orderNumber && orderNumber !== '' && qrSection.length && qrContainer.length) { *@
+@*             generateOrderQRCode(orderNumber, email || 'customer@example.com'); *@
+@*         } *@
+        
+@*         // Add form submission handler *@
+@*         if (form.length) { *@
+@*             form.on('submit', function(e) { *@
+@*                 e.preventDefault(); *@
+                
+@*                 var orderNum = $('#orderNumber').val(); *@
+@*                 var customerEmail = $('#customerEmail').val(); *@
+                
+@*                 if (orderNum && customerEmail) { *@
+@*                     // Show QR section and generate QR code *@
+@*                     qrSection.show(); *@
+@*                     generateOrderQRCode(orderNum, customerEmail); *@
+@*                 } *@
+@*             }); *@
+@*         } *@
+@*     }); *@
+@* </script> *@
+@* } *@

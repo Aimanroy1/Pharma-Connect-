@@ -1,0 +1,1222 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    Layout = null;
+    // Get current controller and action
+    var controller = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["Action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="XYZ Pharmaceuticals - Leading provider of pharmaceutical products and equipment">
+    <meta name="keywords" content="pharmaceuticals, capsules, tablets, liquid filling, medical equipment">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <!-- Favicons -->
+    <link href="~/project/assets/img/favicon.png" rel="icon">
+    <link href="~/project/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="~/project/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/project/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/project/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="~/project/assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="~/project/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="~/project/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="~/project/assets/css/products.css" rel="stylesheet">
+
+
+
+    <!-- Main CSS File -->
+    <link href="~/project/assets/css/main.css" rel="stylesheet">
+    <link href="~/project/assets/css/notifications.css" rel="stylesheet">
+    <link href="~/css/animations.css" rel="stylesheet">
+    <link href="~/css/enhanced-ui.css" rel="stylesheet">
+    <link href="~/css/qrcode.css?v=@DateTime.Now.Ticks" rel="stylesheet">
+    
+    <!-- Botpress Chatbot Scripts -->
+    <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js" defer></script>
+    <script src="https://files.bpcontent.cloud/2025/10/06/21/20251006210000-P60WTTQ3.js" defer></script>
+    
+    <!-- Inline Animation Styles for Immediate Effect -->
+    <style>
+        /* Force animations to work immediately */
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out both; }
+        .animate-fadeInUp { animation: fadeInUp 0.5s ease-out both; }
+        .animate-fadeInDown { animation: fadeInDown 0.5s ease-out both; }
+        .animate-fadeInLeft { animation: fadeInLeft 0.5s ease-out both; }
+        .animate-fadeInRight { animation: fadeInRight 0.5s ease-out both; }
+        .animate-zoomIn { animation: zoomIn 0.5s ease-out both; }
+        .animate-zoomInUp { animation: zoomInUp 0.5s ease-out both; }
+        .animate-zoomInDown { animation: zoomInDown 0.5s ease-out both; }
+        .animate-slideInUp { animation: slideInUp 0.5s ease-out both; }
+        .animate-slideInDown { animation: slideInDown 0.5s ease-out both; }
+        .animate-slideInLeft { animation: slideInLeft 0.5s ease-out both; }
+        .animate-slideInRight { animation: slideInRight 0.5s ease-out both; }
+        .animate-bounceIn { animation: bounceIn 0.6s ease-out both; }
+        .animate-elasticIn { animation: elasticIn 0.8s ease-out both; }
+        .animate-flipInX { animation: flipInX 0.8s ease-out both; }
+        .animate-flipInY { animation: flipInY 0.8s ease-out both; }
+        
+        /* Hover effects */
+        .hover-lift:hover { transform: translateY(-5px) !important; }
+        .hover-scale:hover { transform: scale(1.05) !important; }
+        .hover-rotate:hover { transform: rotate(5deg) !important; }
+        .hover-glow:hover { box-shadow: 0 0 20px rgba(4, 158, 187, 0.6) !important; }
+        
+        /* Enhanced buttons */
+        .btn-enhanced {
+            transition: all 0.3s ease !important;
+            border-radius: 12px !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .btn-enhanced:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        /* Enhanced cards */
+        .card-enhanced {
+            border-radius: 20px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+            transition: all 0.5s ease !important;
+        }
+        
+        .card-enhanced:hover {
+            transform: translateY(-10px) scale(1.02) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        /* Enhanced forms */
+        .form-control-enhanced {
+            border: 2px solid #e9ecef !important;
+            border-radius: 12px !important;
+            padding: 15px 20px !important;
+            transition: all 0.3s ease !important;
+            background: #f8f9fa !important;
+        }
+        
+        .form-control-enhanced:focus {
+            border-color: #049EBB !important;
+            background: white !important;
+            box-shadow: 0 0 0 0.2rem rgba(4, 158, 187, 0.25) !important;
+            transform: scale(1.02) !important;
+        }
+        
+        /* Animation delays */
+        .animate-delay-100 { animation-delay: 0.1s !important; }
+        .animate-delay-200 { animation-delay: 0.2s !important; }
+        .animate-delay-300 { animation-delay: 0.3s !important; }
+        .animate-delay-400 { animation-delay: 0.4s !important; }
+        .animate-delay-500 { animation-delay: 0.5s !important; }
+        
+        /* Keyframes */
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @@keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @@keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @@keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @@keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @@keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @@keyframes zoomInUp {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        @@keyframes zoomInDown {
+            from { opacity: 0; transform: scale(0.8) translateY(-30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        @@keyframes slideInUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        @@keyframes slideInDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        @@keyframes slideInLeft {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @@keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @@keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        @@keyframes elasticIn {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        @@keyframes flipInX {
+            from { opacity: 0; transform: perspective(400px) rotateX(90deg); }
+            40% { transform: perspective(400px) rotateX(-20deg); }
+            60% { opacity: 1; transform: perspective(400px) rotateX(10deg); }
+        }
+        
+        /* Cart Styles */
+        .cart-link {
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Chat Styles */
+        .chat-link {
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-link:hover {
+            color: #18A0A6 !important;
+            transform: scale(1.1);
+        }
+        
+        .chat-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #18A0A6, #049EBB);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Floating Chat Widget */
+        .floating-chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .chat-widget-header {
+            background: linear-gradient(135deg, #18A0A6, #049EBB);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chat-widget-header h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .chat-widget-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .chat-widget-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .chat-widget-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .chat-widget-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e0e0e0;
+            background: white;
+        }
+        
+        .chat-widget-input {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 10px 15px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .chat-widget-input:focus {
+            border-color: #18A0A6;
+            box-shadow: 0 0 0 2px rgba(24, 160, 166, 0.2);
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+        
+        .chat-message.bot {
+            justify-content: flex-start;
+        }
+        
+        .chat-message-content {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .chat-message.user .chat-message-content {
+            background: linear-gradient(135deg, #18A0A6, #049EBB);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chat-message.bot .chat-message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-typing {
+            display: none;
+            align-items: center;
+            color: #666;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        .chat-typing .dots {
+            display: inline-block;
+            margin-left: 5px;
+        }
+        
+        .chat-typing .dots span {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #666;
+            margin: 0 1px;
+            animation: typing 1.4s infinite;
+        }
+        
+        .chat-typing .dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .chat-typing .dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @@keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+            80% { transform: perspective(400px) rotateX(-5deg); }
+            to { opacity: 1; transform: perspective(400px) rotateX(0deg); }
+        }
+        
+        @@keyframes flipInY {
+            from { opacity: 0; transform: perspective(400px) rotateY(90deg); }
+            40% { transform: perspective(400px) rotateY(-20deg); }
+            60% { opacity: 1; transform: perspective(400px) rotateY(10deg); }
+            80% { transform: perspective(400px) rotateY(-5deg); }
+            to { opacity: 1; transform: perspective(400px) rotateY(0deg); }
+        }
+        
+        @@keyframes slideInLeft3D {
+            from { opacity: 0; transform: translateX(-100px) rotateY(-45deg) scale(0.8); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); filter: blur(0); }
+        }
+        
+        @@keyframes slideInRight3D {
+            from { opacity: 0; transform: translateX(100px) rotateY(45deg) scale(0.8); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); filter: blur(0); }
+        }
+        
+        .animate-slideInLeft3D {
+            animation: slideInLeft3D 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .animate-slideInRight3D {
+            animation: slideInRight3D 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        @@keyframes waveMove1 {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+            25% { transform: translateX(-45%) translateY(-10px) rotate(1deg); }
+            50% { transform: translateX(-50%) translateY(-5px) rotate(0deg); }
+            75% { transform: translateX(-55%) translateY(-8px) rotate(-1deg); }
+        }
+        
+        @@keyframes waveMove2 {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+            33% { transform: translateX(-48%) translateY(-5px) rotate(-0.5deg); }
+            66% { transform: translateX(-52%) translateY(-3px) rotate(0.5deg); }
+        }
+        
+        @@keyframes waveMove3 {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+            50% { transform: translateX(-50%) translateY(-2px) rotate(0deg); }
+        }
+        
+        @@keyframes float1 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.6; }
+            25% { transform: translateY(-20px) translateX(10px) rotate(90deg); opacity: 0.8; }
+            50% { transform: translateY(-10px) translateX(-5px) rotate(180deg); opacity: 0.4; }
+            75% { transform: translateY(-30px) translateX(15px) rotate(270deg); opacity: 0.7; }
+        }
+        
+        @@keyframes float2 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.4; }
+            33% { transform: translateY(-25px) translateX(-10px) rotate(120deg); opacity: 0.6; }
+            66% { transform: translateY(-15px) translateX(8px) rotate(240deg); opacity: 0.3; }
+        }
+        
+        @@keyframes float3 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+            20% { transform: translateY(-18px) translateX(12px) rotate(72deg); opacity: 0.7; }
+            40% { transform: translateY(-8px) translateX(-6px) rotate(144deg); opacity: 0.3; }
+            60% { transform: translateY(-22px) translateX(4px) rotate(216deg); opacity: 0.6; }
+            80% { transform: translateY(-12px) translateX(-8px) rotate(288deg); opacity: 0.4; }
+        }
+        
+        @@keyframes float4 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) translateX(5px) rotate(180deg); opacity: 0.5; }
+        }
+        
+        @@keyframes float5 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.7; }
+            25% { transform: translateY(-15px) translateX(-12px) rotate(90deg); opacity: 0.5; }
+            50% { transform: translateY(-25px) translateX(6px) rotate(180deg); opacity: 0.8; }
+            75% { transform: translateY(-10px) translateX(-3px) rotate(270deg); opacity: 0.4; }
+        }
+        
+        @@keyframes waveTitle {
+            0% { opacity: 0; transform: translateY(50px) rotateX(-30deg) scale(0.8); }
+            50% { opacity: 0.8; transform: translateY(-10px) rotateX(5deg) scale(1.05); }
+            100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+        }
+        
+        @@keyframes waveText {
+            0% { opacity: 0; transform: translateY(30px) rotateX(-20deg); }
+            100% { opacity: 1; transform: translateY(0) rotateX(0deg); }
+        }
+        
+        @@keyframes waveIcons {
+            0% { opacity: 0; transform: translateY(20px) rotateX(-15deg); }
+            100% { opacity: 1; transform: translateY(0) rotateX(0deg); }
+        }
+        
+        @@keyframes waveIcon {
+            0% { opacity: 0; transform: translateY(15px) rotateX(-10deg) scale(0.9); }
+            50% { transform: translateY(-5px) rotateX(2deg) scale(1.02); }
+            100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+        }
+        
+        /* Botpress Chatbot Styles */
+        #webchat .bpWebchat {
+            position: unset;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            max-width: 100%;
+        }
+
+        #webchat .bpFab {
+            display: none;
+        }
+        
+        /* Custom chatbot styling to match medical theme */
+        .bp-widget-container {
+            border-radius: 15px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .bp-widget-header {
+            background: linear-gradient(135deg, #18A0A6, #049EBB) !important;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        
+        .bp-widget-button {
+            background: linear-gradient(135deg, #18A0A6, #049EBB) !important;
+            border-radius: 50% !important;
+            box-shadow: 0 4px 15px rgba(24, 160, 166, 0.4) !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .bp-widget-button:hover {
+            transform: scale(1.1) !important;
+            box-shadow: 0 6px 20px rgba(24, 160, 166, 0.6) !important;
+        }
+        
+        .animate-waveTitle {
+            animation: waveTitle 2s cubic-bezier(0.4, 0, 0.2, 1) both;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .animate-waveText {
+            animation: waveText 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .animate-waveIcons {
+            animation: waveIcons 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .animate-waveIcon {
+            animation: waveIcon 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+    </style>
+    
+    @RenderSection("Styles", required: false)
+</head>
+
+<body class="index-page">
+
+    <header id="header" class="header d-flex align-items-center fixed-top ">
+        <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+            <a asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center me-auto me-xl-0" data-aos="fade-right" data-aos-delay="100">
+                <svg class="my-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="bgCarrier" stroke-width="0"></g>
+                    <g id="tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="iconCarrier">
+                        <path d="M22 22L2 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path d="M17 22V6C17 4.11438 17 3.17157 16.4142 2.58579C15.8284 2 14.8856 2 13 2H11C9.11438 2 8.17157 2 7.58579 2.58579C7 3.17157 7 4.11438 7 6V22" stroke="currentColor" stroke-width="1.5"></path>
+                        <path opacity="0.5" d="M21 22V8.5C21 7.09554 21 6.39331 20.6629 5.88886C20.517 5.67048 20.3295 5.48298 20.1111 5.33706C19.6067 5 18.9045 5 17.5 5" stroke="currentColor" stroke-width="1.5"></path>
+                        <path opacity="0.5" d="M3 22V8.5C3 7.09554 3 6.39331 3.33706 5.88886C3.48298 5.67048 3.67048 5.48298 3.88886 5.33706C4.39331 5 5.09554 5 6.5 5" stroke="currentColor" stroke-width="1.5"></path>
+                        <path d="M12 22V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M10 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M5.5 11H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M5.5 14H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M17 11H18.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M17 14H18.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M5.5 8H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M17 8H18.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path opacity="0.5" d="M10 15H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path d="M12 9V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M14 7L10 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </g>
+                </svg>
+                <h1 class="sitename"> PharmaConnect </h1>
+            </a>
+            @{
+                var Id = Context.Session.GetInt32("CandidateId");
+            }
+
+            <nav id="navmenu" class="navmenu" data-aos="fade-left" data-aos-delay="150">
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index" class="@(action == "Index" ? "active" : "")">Home</a></li>
+                    <li><a asp-controller="Home" asp-action="About" class="@(action == "About" ? "active" : "")">About-us</a></li>
+                    <li><a asp-controller="Home" asp-action="Products" class="@(action == "Products" ? "active" : "")">Products</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact" class="@(action == "Contact" ? "active" : "")">Contact-us</a></li>
+                    @* <li><a asp-controller="Home" asp-action="Quote" class="@(action == "Quote" ? "active" : "")">Quote-us</a></li> *@
+                    <li><a asp-controller="Chat" asp-action="Index" class="@(controller == "Chat" ? "active" : "")">AI Chat Support</a></li>
+                    <li><a asp-controller="Order" asp-action="TrackOrder" class="@(controller == "TrackOrder" ? "active" : "")">T-order</a></li>
+                    <li><a asp-controller="Home" asp-action="SimpleQRScanner" class="@(action == "SimpleQRScanner" ? "active" : "")">🔍 Verify Medicine</a></li>
+                    @* <li><a asp-controller="Home" asp-action="SimpleQRScanner" class="@(action == "SimpleQRScanner" ? "active" : "")">📱 Simple Scanner</a></li> *@
+                    <li>
+                        <a asp-controller="Cart" asp-action="Index" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="chat-link" onclick="openChatWidget()" title="AI Chat Support">
+                            <i class="bi bi-chat-dots"></i>
+                            <span class="chat-badge" id="chat-badge" style="display: none;">💬</span>
+                        </a>
+                    </li>
+                    @* <li><a asp-controller="ShopKeeper" asp-action="Register" class="@(action == "Register" ? "active" : "")">Medical Store Registration</a></li> *@
+
+                    @if (Id == null)
+                    {
+                        <li><a asp-controller="Home" asp-action="Login" class="@(action == "Login" ? "active" : "")">Login</a></li>
+                    }
+                    else
+                    {
+                        <!-- Candidate Notification Bell -->
+                        @* <li class="auth-link notification-link"> *@
+                        @*     <div class="notification-dropdown"> *@
+                        @*         <button class="btn btn-link notification-bell-candidate" id="candidateNotificationBell" type="button"> *@
+                        @*             <i class="bi bi-bell"></i> *@
+                        @*             <span class="notification-badge-candidate" id="candidateNotificationBadge" style="display: none;">0</span> *@
+                        @*         </button> *@
+                        @*         <ul class="dropdown-menu dropdown-menu-end notification-dropdown-menu" id="candidateNotificationDropdown"> *@
+                        @*             <li class="notification-header"> *@
+                        @*                 <h6><i class="bi bi-bell me-2"></i>Your Notifications</h6> *@
+                        @*             </li> *@
+                        @*             <li class="notification-loading"> *@
+                        @*                 <div class="dropdown-item text-center"> *@
+                        @*                     <div class="spinner-border spinner-border-sm me-2"></div> *@
+                        @*                     Loading notifications... *@
+                        @*                 </div> *@
+                        @*             </li> *@
+                        @*         </ul> *@
+                        @*     </div> *@
+                        @* </li> *@
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i> Account
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="User" asp-action="Dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                                <li><a class="dropdown-item" asp-controller="User" asp-action="Orders"><i class="bi bi-bag-check me-2"></i>My Orders</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item text-danger" asp-controller="Home" asp-action="Logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            </ul>
+                        </li>
+
+                        
+                    }
+                    <li>
+                        <a asp-controller="ShopKeeper" asp-action="Register" class="@(action == "Register" ? "active" : "")">Register Store</a>
+
+                    </li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+
+
+        </div>
+    </header>
+
+     <br /> 
+     <br /> 
+     <br /> 
+     <br /> 
+    <!-- Main body content -->
+    <main class="main">
+        @RenderBody()
+    </main>
+
+    <footer id="footer" class="footer position-relative light-background">
+        <div class="container footer-top" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6 footer-about" data-aos="fade-up" data-aos-delay="200">
+                    <a asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center">
+                        <span class="sitename"> PharmaConnect</span>
+                    </a>
+                    <div class="footer-contact pt-3">
+                        <p>123 PharmaConnect Drive</p>
+                        <p>Pharma City, CA 90210</p>
+                        <p class="mt-3"><strong>Phone:</strong> <span>+1 555 987 6543</span></p>
+                        <p><strong>Email:</strong> <span>info@pharma.com</span></p>
+                    </div>
+                    <div class="social-links d-flex mt-4">
+                        <a href="https://x.com/pharma"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://facebook.com/pharma"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com/pharma"><i class="bi bi-instagram"></i></a>
+                        <a href="https://linkedin.com/company/pharma"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 footer-links" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+                        <li><a asp-controller="Home" asp-action="Products">Products</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+                        <li><a asp-controller="Home" asp-action="MedicalStoreRegistration">Register Store</a></li>
+                        <li><a asp-controller="Home" asp-action="SimpleQRScanner">Verify You medicine Using QR Scanner</a></li>
+
+                        
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-3 footer-links" data-aos="fade-up" data-aos-delay="350">
+                    <h4>Our Products</h4>
+                    <ul>
+                        <li><a href="@Url.Action("Products", "Home")#pain-relief">Pain Relief</a></li>
+                        <li><a href="@Url.Action("Products", "Home")#antibiotics">Antibiotics</a></li>
+                        <li><a href="@Url.Action("Products", "Home")#vitamins">Vitamins</a></li>
+                        <li><a href="@Url.Action("Products", "Home")#cold-flu">Cold & Flu</a></li>
+                        <li><a href="@Url.Action("Products", "Home")#digestive-health">Digestive Health</a></li>
+                        <li><a href="@Url.Action("Products", "Home")#heart-health">Heart Health</a></li>
+                        <li><a href="@Url.Action("Products", "Home")#diabetes-care">Diabetes Care</a></li>
+                        <li><a href="@Url.Action("Products", "Home")#skin-care">Skin Care</a></li>
+                    </ul>
+
+                </div>
+                <div class="col-lg-2 col-md-3 footer-links" data-aos="fade-up" data-aos-delay="400">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Contact">Contact </a></li>
+                        
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-3 footer-links" data-aos="fade-up" data-aos-delay="450">
+                    <h4>Join Us</h4>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="MedicalStoreRegistration">Register Store</a></li>
+                        <li><a asp-controller="Home" asp-action="Login">Register User</a></li>
+                        <li><a asp-controller="ShopKeeper" asp-action="Login">Store Login</a></li>
+                        <li><a asp-controller="Home" asp-action="Login">User Login</a></li>
+                        <li><a asp-controller="Admin" asp-action="Index">Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container copyright text-center mt-4" data-aos="fade-up" data-aos-delay="500">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">PharmaConnect</strong> <span>All Rights Reserved</span></p>
+            <div class="credits">
+                Designed by <a href="https://bootstrapmade.com/">PharmaConnect</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+    
+    <!-- Botpress Chatbot Container -->
+    @* <div id="webchat" style="width: 500px; height: 500px;"></div> *@
+
+    <!-- jQuery and Validation Scripts (Load First) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Vendor JS Files -->
+    <script src="~/project/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/project/assets/vendor/php-email-form/validate.js"></script>
+    <script src="~/project/assets/vendor/aos/aos.js"></script>
+    <script src="~/project/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="~/project/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="~/project/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="~/project/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="~/project/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="~/project/assets/js/main.js"></script>
+    <script src="~/js/animations.js"></script>
+    <script src="~/js/qrcode.js?v=@DateTime.Now.Ticks"></script>
+    
+    <!-- Cart functionality -->
+    <script>
+        // Load cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCartCount();
+        });
+        
+        function loadCartCount() {
+            fetch('/Cart/GetCartCount')
+                .then(response => response.json())
+                .then(data => {
+                    const cartCountElement = document.getElementById('cart-count');
+                    if (cartCountElement) {
+                        cartCountElement.textContent = data.cartCount;
+                        cartCountElement.style.display = data.cartCount > 0 ? 'flex' : 'none';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading cart count:', error);
+                });
+        }
+    </script>
+    
+    <!-- Force animations to work -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Force trigger animations on page load
+            const animatedElements = document.querySelectorAll('[class*="animate-"]');
+            animatedElements.forEach((element, index) => {
+                element.style.opacity = '0';
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                }, index * 100);
+            });
+            
+            // Add hover effects to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+    
+    @RenderSection("Scripts", required: false)
+    
+    <!-- Candidate Notification System JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if candidate is logged in and elements exist
+            const notificationBell = document.getElementById('candidateNotificationBell');
+            const notificationDropdown = document.getElementById('candidateNotificationDropdown');
+            
+            if (notificationBell && notificationDropdown) {
+                loadCandidateNotifications();
+                
+                // Reload notifications every 30 seconds
+                setInterval(loadCandidateNotifications, 30000);
+                
+                let isDropdownOpen = false;
+                
+                // Handle notification bell click with custom toggle
+                notificationBell.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    if (isDropdownOpen) {
+                        // Close dropdown
+                        closeNotificationDropdown();
+                    } else {
+                        // Open dropdown and load notifications
+                        openNotificationDropdown();
+                    }
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (notificationBell && notificationDropdown && 
+                        !notificationBell.contains(e.target) && !notificationDropdown.contains(e.target)) {
+                        closeNotificationDropdown();
+                    }
+                });
+                
+                // Close dropdown when clicking on notification items
+                notificationDropdown.addEventListener('click', function(e) {
+                    if (e.target.closest('.notification-content')) {
+                        // Close dropdown after marking notification as read
+                        setTimeout(() => {
+                            closeNotificationDropdown();
+                        }, 300);
+                    }
+                });
+                
+                function openNotificationDropdown() {
+                    if (notificationDropdown && notificationBell) {
+                        notificationDropdown.classList.add('show');
+                        notificationBell.classList.add('active');
+                        isDropdownOpen = true;
+                        loadCandidateNotifications();
+                    }
+                }
+                
+                function closeNotificationDropdown() {
+                    if (notificationDropdown && notificationBell) {
+                        notificationDropdown.classList.remove('show');
+                        notificationBell.classList.remove('active');
+                        isDropdownOpen = false;
+                    }
+                }
+            }
+        });
+        
+        async function loadCandidateNotifications() {
+            try {
+                // Check if candidate notification elements exist before making API call
+                const notificationBell = document.getElementById('candidateNotificationBell');
+                const notificationDropdown = document.getElementById('candidateNotificationDropdown');
+                
+                if (!notificationBell || !notificationDropdown) {
+                    return; // Exit early if elements don't exist
+                }
+                
+                const response = await fetch('/Home/GetCandidateNotifications');
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateCandidateNotificationBadge(data.unreadCount);
+                    updateCandidateNotificationDropdown(data.notifications);
+                }
+            } catch (error) {
+                console.error('Error loading candidate notifications:', error);
+            }
+        }
+        
+        function updateCandidateNotificationBadge(unreadCount) {
+            const badge = document.getElementById('candidateNotificationBadge');
+            if (!badge) return; // Exit if badge doesn't exist
+            
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.style.display = 'inline-block';
+                badge.classList.add('pulse-animation');
+            } else {
+                badge.style.display = 'none';
+                badge.classList.remove('pulse-animation');
+            }
+        }
+        
+        function updateCandidateNotificationDropdown(notifications) {
+            const dropdown = document.getElementById('candidateNotificationDropdown');
+            
+            // Check if dropdown exists before proceeding
+            if (!dropdown) {
+                return; // Exit silently if dropdown doesn't exist
+            }
+            
+            const loadingItem = dropdown.querySelector('.notification-loading');
+            
+            // Remove loading spinner
+            if (loadingItem) {
+                loadingItem.remove();
+            }
+            
+            // Remove existing notification items
+            const existingItems = dropdown.querySelectorAll('.notification-item');
+            existingItems.forEach(item => item.remove());
+            
+            if (notifications.length === 0) {
+                const noNotifications = document.createElement('li');
+                noNotifications.className = 'notification-item';
+                noNotifications.innerHTML = `
+                    <div class="dropdown-item no-notifications">
+                        <i class="bi bi-bell-slash"></i>
+                        <p>No notifications yet</p>
+                    </div>
+                `;
+                dropdown.appendChild(noNotifications);
+            } else {
+                notifications.forEach(notification => {
+                    const notificationItem = document.createElement('li');
+                    notificationItem.className = 'notification-item';
+                    
+                    const typeIcon = getCandidateNotificationIcon(notification.type);
+                    const readClass = notification.isRead ? '' : 'fw-bold';
+                    
+                    notificationItem.innerHTML = `
+                        <div class="dropdown-item notification-content ${readClass}" onclick="markCandidateAsRead(${notification.id})">
+                            <div class="d-flex align-items-start">
+                                <div class="notification-icon me-2">
+                                    ${typeIcon}
+                                </div>
+                                <div class="notification-text flex-grow-1">
+                                    <h6 class="mb-1">${notification.title}</h6>
+                                    <p class="mb-1 small text-truncate">${notification.message.substring(0, 100)}...</p>
+                                    <small class="text-muted">${notification.createdAt}</small>
+                                </div>
+                                ${!notification.isRead ? '<div class="notification-dot"></div>' : ''}
+                            </div>
+                        </div>
+                    `;
+                    dropdown.appendChild(notificationItem);
+                });
+            }
+        }
+        
+        function getCandidateNotificationIcon(type) {
+            switch(type) {
+                case 'Shortlisted':
+                    return '<i class="bi bi-check-circle text-success"></i>';
+                case 'Interview':
+                    return '<i class="bi bi-telephone text-warning"></i>';
+                case 'Hired':
+                    return '<i class="bi bi-award text-primary"></i>';
+                case 'Rejected':
+                    return '<i class="bi bi-x-circle text-danger"></i>';
+                default:
+                    return '<i class="bi bi-info-circle text-info"></i>';
+            }
+        }
+        
+        async function markCandidateAsRead(notificationId) {
+            try {
+                await fetch('/Home/MarkCandidateNotificationAsRead', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ notificationId: notificationId })
+                });
+                
+                // Reload notifications after marking as read
+                setTimeout(loadCandidateNotifications, 500);
+            } catch (error) {
+                console.error('Error marking candidate notification as read:', error);
+            }
+        }
+    </script>
+    
+    <!-- Botpress Chatbot Initialization -->
+    <script>
+        window.botpress.on("webchat:ready", () => {
+            window.botpress.open();
+        });
+        
+        window.botpress.init({
+            "botId": "0a06ccf6-cc3e-4632-b4b4-3e7bf8dd9d98",
+            "configuration": {
+                "version": "v2",
+                "botName": "PharmaConnect Support Agent",
+                "botAvatar": "https://files.bpcontent.cloud/2025/10/06/21/20251006210230-W57Q0TWI.png",
+                "botDescription": "Your trusted medical store assistant",
+                "website": {},
+                "email": {},
+                "phone": {},
+                "termsOfService": {},
+                "privacyPolicy": {},
+                "color": "#18A0A6",
+                "variant": "solid",
+                "headerVariant": "glass",
+                "themeMode": "light",
+                "fontFamily": "inter",
+                "radius": 2.5,
+                "feedbackEnabled": false,
+                "footer": "[⚡ by Botpress](https://botpress.com/?from=webchat)",
+                "soundEnabled": false,
+                "proactiveMessageEnabled": false,
+                "proactiveBubbleMessage": "Hi! 👋 Need help with your medical needs?",
+                "proactiveBubbleTriggerType": "afterDelay",
+                "proactiveBubbleDelayTime": 10
+            },
+            "clientId": "73d60aac-508d-4e1b-831c-94c21c7845b9",
+            "selector": "#webchat"
+        });
+    </script>
+    
+    <!-- Floating Chat Widget -->
+    <div id="floatingChatWidget" class="floating-chat-widget">
+        <div class="chat-widget-header">
+            <h6><i class="bi bi-robot me-2"></i>AI Assistant</h6>
+            <button class="chat-widget-close" onclick="closeChatWidget()">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+        <div class="chat-widget-body" id="chatWidgetBody">
+            <div class="text-center text-muted">
+                <i class="bi bi-robot fs-1 text-primary"></i>
+                <h6 class="mt-2">Hi! I'm your AI assistant 🤖</h6>
+                <p class="small">How can I help you today?</p>
+            </div>
+        </div>
+        <div class="chat-widget-footer">
+            <div class="chat-typing" id="chatWidgetTyping">
+                <i class="bi bi-three-dots"></i> AI is thinking...
+                <div class="dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <input type="text" class="chat-widget-input" id="chatWidgetInput" placeholder="Type your message..." />
+        </div>
+    </div>
+    
+    <!-- Chat Widget JavaScript -->
+    <script>
+        let chatWidgetOpen = false;
+        
+        function openChatWidget() {
+            const widget = document.getElementById('floatingChatWidget');
+            if (widget) {
+                widget.style.display = 'flex';
+                chatWidgetOpen = true;
+                document.getElementById('chatWidgetInput').focus();
+            }
+        }
+        
+        function closeChatWidget() {
+            const widget = document.getElementById('floatingChatWidget');
+            if (widget) {
+                widget.style.display = 'none';
+                chatWidgetOpen = false;
+            }
+        }
+        
+        // Chat widget functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chatWidgetInput');
+            const chatBody = document.getElementById('chatWidgetBody');
+            const chatTyping = document.getElementById('chatWidgetTyping');
+            
+            if (chatInput && chatBody) {
+                chatInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' && this.value.trim()) {
+                        sendChatMessage(this.value.trim());
+                        this.value = '';
+                    }
+                });
+            }
+        });
+        
+        function addChatMessage(message, isUser = false) {
+            const chatBody = document.getElementById('chatWidgetBody');
+            if (!chatBody) return;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isUser ? 'user' : 'bot'}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'chat-message-content';
+            contentDiv.textContent = message;
+            
+            messageDiv.appendChild(contentDiv);
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+        
+        function showChatTyping() {
+            const chatTyping = document.getElementById('chatWidgetTyping');
+            if (chatTyping) {
+                chatTyping.style.display = 'flex';
+            }
+        }
+        
+        function hideChatTyping() {
+            const chatTyping = document.getElementById('chatWidgetTyping');
+            if (chatTyping) {
+                chatTyping.style.display = 'none';
+            }
+        }
+        
+        async function sendChatMessage(message) {
+            if (!message.trim()) return;
+            
+            addChatMessage(message, true);
+            showChatTyping();
+            
+            try {
+                const response = await fetch('/Chat/Send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                const data = await response.json();
+                hideChatTyping();
+                addChatMessage(data.reply || 'Sorry, I couldn\'t process your request.', false);
+            } catch (error) {
+                hideChatTyping();
+                addChatMessage('Sorry, I\'m having trouble right now. Please try again.', false);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

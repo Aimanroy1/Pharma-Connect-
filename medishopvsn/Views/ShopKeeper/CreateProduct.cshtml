@@ -1,0 +1,163 @@
+@model Project.Models.Product
+
+@{
+    ViewData["Title"] = "Add New Product";
+    Layout = "~/Views/Shared/_ShopKeeperLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <h4 class="page-title">Add New Product</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="header-title">Product Information</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateProduct" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Name" class="form-label">Product Name *</label>
+                                    <input asp-for="Name" class="form-control" placeholder="Enter product name" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="CategoryId" class="form-label">Category *</label>
+                                    <select asp-for="CategoryId" class="form-select" asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name"))" required>
+                                        <option value="">Select Category</option>
+                                    </select>
+                                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                                    <div class="text-danger" id="category-error">
+                                        @if (ViewData.ModelState["CategoryId"]?.Errors.Count > 0)
+                                        {
+                                            @ViewData.ModelState["CategoryId"].Errors[0].ErrorMessage
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter product description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Price" class="form-label">Price *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input asp-for="Price" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                                    </div>
+                                    <span asp-validation-for="Price" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="StockQuantity" class="form-label">Stock Quantity *</label>
+                                    <input asp-for="StockQuantity" type="number" class="form-control" placeholder="Enter stock quantity" />
+                                    <span asp-validation-for="StockQuantity" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="imageFile" class="form-label">Product Image *</label>
+                            <input type="file" name="imageFile" id="imageFile" class="form-control" accept="image/*" required />
+                            <div class="text-danger" id="imageFile-error">
+                                @if (ViewData.ModelState["imageFile"]?.Errors.Count > 0)
+                                {
+                                    @ViewData.ModelState["imageFile"].Errors[0].ErrorMessage
+                                }
+                            </div>
+                            <div class="form-text">Please upload a clear image of the product (JPG, PNG, GIF)</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <div class="form-check">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox" checked />
+                                <label asp-for="IsActive" class="form-check-label">
+                                    Product is active and available for sale
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Products" class="btn btn-secondary">
+                                <i class="mdi mdi-arrow-left"></i> Back to Products
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="mdi mdi-content-save"></i> Add Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Form validation
+            $('form').on('submit', function(e) {
+                var isValid = true;
+                
+                // Check if image is selected
+                var imageFile = $('#imageFile')[0].files[0];
+                if (!imageFile) {
+                    $('#imageFile').addClass('is-invalid');
+                    $('#imageFile-error').text('Product image is required');
+                    isValid = false;
+                } else {
+                    $('#imageFile').removeClass('is-invalid');
+                    $('#imageFile-error').text('');
+                }
+                
+                // Check if category is selected
+                var categoryId = $('#CategoryId').val();
+                if (!categoryId) {
+                    $('#CategoryId').addClass('is-invalid');
+                    $('#category-error').text('Please select a category');
+                    isValid = false;
+                } else {
+                    $('#CategoryId').removeClass('is-invalid');
+                    $('#category-error').text('');
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields and upload an image.');
+                }
+            });
+            
+            // Remove validation classes when user interacts
+            $('#imageFile').on('change', function() {
+                $(this).removeClass('is-invalid');
+                $('#imageFile-error').text('');
+            });
+            
+            $('#CategoryId').on('change', function() {
+                $(this).removeClass('is-invalid');
+                $('#category-error').text('');
+            });
+        });
+    </script>
+}

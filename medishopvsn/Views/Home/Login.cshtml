@@ -1,0 +1,239 @@
+﻿<!-- Login Hero Section -->
+<section id="login-hero" class="login-hero section" style="background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%); color: white; padding: 100px 0; position: relative; overflow: hidden; min-height: 100vh;">
+    <!-- Animated Wave Background -->
+    <div class="wave-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1;">
+        <div class="wave wave1" style="position: absolute; bottom: 0; left: 0; width: 200%; height: 100px; background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.1) 100%); border-radius: 50% 50% 0 0; animation: waveMove1 8s ease-in-out infinite;"></div>
+        <div class="wave wave2" style="position: absolute; bottom: 0; left: 0; width: 200%; height: 80px; background: linear-gradient(45deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 100%); border-radius: 50% 50% 0 0; animation: waveMove2 6s ease-in-out infinite reverse;"></div>
+        <div class="wave wave3" style="position: absolute; bottom: 0; left: 0; width: 200%; height: 60px; background: linear-gradient(45deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 100%); border-radius: 50% 50% 0 0; animation: waveMove3 10s ease-in-out infinite;"></div>
+    </div>
+    
+    <!-- Floating Particles -->
+    <div class="particles-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;">
+        <div class="particle" style="position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.6); border-radius: 50%; animation: float1 12s linear infinite; top: 20%; left: 10%;"></div>
+        <div class="particle" style="position: absolute; width: 6px; height: 6px; background: rgba(255,255,255,0.4); border-radius: 50%; animation: float2 15s linear infinite; top: 60%; left: 80%;"></div>
+        <div class="particle" style="position: absolute; width: 3px; height: 3px; background: rgba(255,255,255,0.5); border-radius: 50%; animation: float3 18s linear infinite; top: 30%; left: 70%;"></div>
+        <div class="particle" style="position: absolute; width: 5px; height: 5px; background: rgba(255,255,255,0.3); border-radius: 50%; animation: float4 14s linear infinite; top: 80%; left: 20%;"></div>
+        <div class="particle" style="position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.7); border-radius: 50%; animation: float5 16s linear infinite; top: 40%; left: 90%;"></div>
+    </div>
+    
+    <div class="container" style="position: relative; z-index: 3;">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h1 class="display-4 fw-bold mb-4 animate-waveTitle" style="text-shadow: 0 4px 8px rgba(255,255,255,0.7);">Join Our Team</h1>
+                <p class="lead mb-4 animate-waveText animate-delay-200" style="text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Be part of our innovative pharmaceutical team and contribute to healthcare solutions that make a difference</p>
+            </div>
+        </div>
+
+        <!-- Enhanced Tab Navigation -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="tab-navigation-container animate-waveIcons animate-delay-300" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 1rem; margin-bottom: 2rem;">
+                    <ul class="nav nav-pills justify-content-center" id="careersTab" role="tablist" style="border-radius: 15px; background: rgba(255,255,255,0.1); padding: 0.5rem;">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active animate-waveIcon animate-delay-400" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab" aria-controls="login" aria-selected="true" style="background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 10px; margin: 0 0.25rem; transition: all 0.3s ease; transform-style: preserve-3d;">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>User Login
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link animate-waveIcon animate-delay-500" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab" aria-controls="register" aria-selected="false" style="background: rgba(255,255,255,0.1); color: white; border: none; border-radius: 10px; margin: 0 0.25rem; transition: all 0.3s ease; transform-style: preserve-3d;">
+                                <i class="bi bi-person-plus me-2"></i>Create Account
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content with 3D Animations -->
+        <div class="tab-content" id="careersTabContent">
+            <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="login-card animate-slideInLeft3D" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.3); transform-style: preserve-3d; perspective: 1000px;">
+                            <div class="card-body p-5">
+                                <div class="text-center mb-4">
+                                    <div class="login-icon animate-bounceIn animate-delay-600" style="width: 80px; height: 80px; background: linear-gradient(135deg, #049EBB, #036B8A); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; box-shadow: 0 10px 20px rgba(4, 158, 187, 0.3);">
+                                        <i class="bi bi-person-circle" style="font-size: 2.5rem; color: white;"></i>
+                                    </div>
+                                    <h4 class="card-title animate-fadeInUp animate-delay-700" style="color: #2c3e50; font-weight: 600;">User Login</h4>
+                                    <p class="text-muted animate-fadeInUp animate-delay-800">Welcome back! Please sign in to your account</p>
+                                </div>
+                                <form asp-controller="Home" asp-action="Profile" method="post">
+                                    <div class="mb-4 animate-fadeInUp animate-delay-900">
+                                        <label for="loginEmail" class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                            <i class="bi bi-envelope me-2"></i>Email Address
+                                        </label>
+                                        <input type="email" class="form-control form-control-enhanced" id="loginEmail" name="email" placeholder="Enter your email" required style="border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;">
+                                    </div>
+                                    <div class="mb-4 animate-fadeInUp animate-delay-1000">
+                                        <label for="loginPassword" class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                            <i class="bi bi-lock me-2"></i>Password
+                                        </label>
+                                        <input type="password" class="form-control form-control-enhanced" id="loginPassword" name="password" placeholder="Enter your password" required style="border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;">
+                                    </div>
+                                    <div class="d-grid mt-4 animate-fadeInUp animate-delay-1100">
+                                        <button type="submit" class="btn btn-primary btn-enhanced hover-lift animate-bounceIn" style="background: linear-gradient(135deg, #049EBB, #036B8A); border: none; border-radius: 15px; padding: 12px; font-weight: 600; box-shadow: 0 8px 20px rgba(4, 158, 187, 0.3); transition: all 0.3s ease;">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                                        </button>
+                                    </div>
+
+                                            @if (ViewBag.Message != null)
+                                            {
+                                                <div class="alert alert-danger mt-3 text-center" role="alert">
+                                                    @ViewBag.Message
+                                                </div>
+                                            }
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-8">
+                        <div class="register-card animate-slideInRight3D" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.3); transform-style: preserve-3d; perspective: 1000px;">
+                            <div class="card-body p-5">
+                                <div class="text-center mb-4">
+                                    <div class="register-icon animate-bounceIn animate-delay-600" style="width: 80px; height: 80px; background: linear-gradient(135deg, #049EBB, #036B8A); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; box-shadow: 0 10px 20px rgba(4, 158, 187, 0.3);">
+                                        <i class="bi bi-person-plus" style="font-size: 2.5rem; color: white;"></i>
+                                    </div>
+                                    <h4 class="card-title animate-fadeInUp animate-delay-700" style="color: #2c3e50; font-weight: 600;">Create Account</h4>
+                                    <p class="text-muted animate-fadeInUp animate-delay-800">Join our team and start your journey with us</p>
+                                </div>
+                                <form asp-controller="Home" asp-action="Create" method="post">
+                                    @model Project.Models.CandidateRegistration
+                                    @Html.AntiForgeryToken()
+
+                                    <h5 class="mb-4 animate-fadeInUp animate-delay-900" style="color: #2c3e50; font-weight: 600;">
+                                        <i class="bi bi-person me-2"></i>Personal Details
+                                    </h5>
+                                    <div class="row gy-4">
+                                        <div class="col-md-6 animate-fadeInLeft animate-delay-1000">
+                                            <label class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                                <i class="bi bi-person me-2"></i>Full Name
+                                            </label>
+                                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control form-control-enhanced", @style = "border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;", @placeholder = "Enter your full name" })
+                                            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-md-6 animate-fadeInRight animate-delay-1000">
+                                            <label class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                                <i class="bi bi-envelope me-2"></i>Email Address
+                                            </label>
+                                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control form-control-enhanced", @style = "border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;", @type = "email", @placeholder = "Enter your email" })
+                                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-md-6 animate-fadeInLeft animate-delay-1100">
+                                            <label class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                                <i class="bi bi-telephone me-2"></i>Phone Number
+                                            </label>
+                                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control form-control-enhanced", @style = "border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;", @placeholder = "Enter your phone number" })
+                                            @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-md-6 animate-fadeInRight animate-delay-1100">
+                                            <label class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                                <i class="bi bi-lock me-2"></i>Password
+                                            </label>
+                                            @Html.PasswordFor(m => m.Password, new { @class = "form-control form-control-enhanced", @style = "border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;", @placeholder = "Enter your password" })
+                                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-md-6 animate-fadeInLeft animate-delay-1200">
+                                            <label class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                                <i class="bi bi-lock-fill me-2"></i>Confirm Password
+                                            </label>
+                                            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control form-control-enhanced", @style = "border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;", @placeholder = "Confirm your password" })
+                                            @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-12 animate-fadeInUp animate-delay-1200">
+                                            <label class="form-label" style="color: #2c3e50; font-weight: 500;">
+                                                <i class="bi bi-geo-alt me-2"></i>Address
+                                            </label>
+                                            @Html.TextAreaFor(m => m.Address, new { @class = "form-control form-control-enhanced", @style = "border-radius: 15px; border: 2px solid #e9ecef; padding: 12px 15px; transition: all 0.3s ease;", @rows = "3", @placeholder = "Enter your address" })
+                                            @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 text-center mt-4 animate-fadeInUp animate-delay-1300">
+                                            <button type="submit" class="btn btn-primary btn-enhanced hover-lift animate-bounceIn" style="background: linear-gradient(135deg, #049EBB, #036B8A); border: none; border-radius: 15px; padding: 12px 30px; font-weight: 600; box-shadow: 0 8px 20px rgba(4, 158, 187, 0.3); transition: all 0.3s ease;">
+                                                <i class="bi bi-person-plus me-2"></i>Create Account
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Enhanced tab switching with 3D effects
+            const tabButtons = document.querySelectorAll('#careersTab button[data-bs-toggle="tab"]');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Add 3D hover effect
+                    this.style.transform = 'translateY(-2px) scale(1.05)';
+                    this.style.boxShadow = '0 8px 25px rgba(255,255,255,0.3)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(0) scale(1)';
+                        this.style.boxShadow = '0 4px 15px rgba(255,255,255,0.2)';
+                    }, 200);
+                });
+                
+                // Add hover effects
+                button.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.background = 'rgba(255,255,255,0.15)';
+                        this.style.transform = 'translateY(-1px)';
+                    }
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.background = 'rgba(255,255,255,0.1)';
+                        this.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            // Form field focus effects
+            const formInputs = document.querySelectorAll('.form-control-enhanced');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = '#049EBB';
+                    this.style.boxShadow = '0 0 0 0.2rem rgba(4, 158, 187, 0.25)';
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.borderColor = '#e9ecef';
+                    this.style.boxShadow = 'none';
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Button click animations
+            const buttons = document.querySelectorAll('.btn-enhanced');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+            
+            console.log('Login page animations initialized');
+        });
+    </script>
+}

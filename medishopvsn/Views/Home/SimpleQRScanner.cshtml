@@ -1,0 +1,994 @@
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-qr-code-scan me-2"></i>
+                        QR Code Scanner
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Scanner Area -->
+                    <div class="scanner-area mb-4">
+                        <div id="scanner-container" class="scanner-container">
+                            <video id="video" autoplay playsinline style="width: 100%; max-width: 500px; height: auto; border-radius: 10px; display: none;"></video>
+                            <canvas id="canvas" style="display: none;"></canvas>
+                            <div id="scanner-placeholder" class="scanner-placeholder">
+                                <i class="bi bi-camera-video-off" style="font-size: 4rem; color: #6c757d;"></i>
+                                <h5 class="mt-3">Camera Scanner</h5>
+                                <p class="text-muted">Click "Start Camera" to begin scanning</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="text-center mb-4">
+                        <button id="start-btn" class="btn btn-primary me-2">
+                            <i class="bi bi-camera me-2"></i>Start Camera
+                        </button>
+                        <button id="stop-btn" class="btn btn-secondary me-2" disabled>
+                            <i class="bi bi-stop-circle me-2"></i>Stop Camera
+                        </button>
+                        <button id="switch-btn" class="btn btn-outline-primary" disabled>
+                            <i class="bi bi-arrow-repeat me-2"></i>Switch Camera
+                        </button>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="file-upload-section mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-upload me-2"></i>
+                                    Upload QR Code Image
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="upload-area" id="upload-area">
+                                    <input type="file" id="file-input" accept="image/*" style="display: none;">
+                                    <div class="upload-content">
+                                        <i class="bi bi-cloud-upload" style="font-size: 2rem; color: #049EBB;"></i>
+                                        <p class="mt-2">Click to upload QR code image</p>
+                                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('file-input').click()">
+                                            Choose File
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="image-preview" class="mt-3" style="display: none;">
+                                    <img id="preview-img" src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                                    <div class="mt-2">
+                                        <button id="scan-image-btn" class="btn btn-success btn-sm">
+                                            <i class="bi bi-search me-2"></i>Scan This Image
+                                        </button>
+                                        <button id="remove-image-btn" class="btn btn-outline-secondary btn-sm ms-2">
+                                            <i class="bi bi-x-circle me-2"></i>Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manual Input -->
+                    <div class="manual-input-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-keyboard me-2"></i>
+                                    Manual Verification
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <form id="manual-form">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="order-number" class="form-label">Order Number</label>
+                                            <input type="text" class="form-control" id="order-number" placeholder="e.g., ORD-123456-20250101" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="customer-email" class="form-label">Customer Email</label>
+                                            <input type="email" class="form-control" id="customer-email" placeholder="your@email.com" required>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="bi bi-search me-2"></i>Verify Order
+                                    </button>
+                                    <button type="button" class="btn btn-outline-warning ms-2" onclick="testErrorModal()">
+                                        <i class="bi bi-bug me-2"></i>Test Error Modal
+                                    </button>
+                                    <button type="button" class="btn btn-outline-info ms-2" onclick="createTestOrder()">
+                                        <i class="bi bi-plus-circle me-2"></i>Create Test Order
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results" class="mt-4" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Verification Results
+                                </h6>
+                            </div>
+                            <div class="card-body" id="results-content">
+                                <!-- Results will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="error-message" class="alert alert-danger mt-3" style="display: none;">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <span id="error-text"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Verification Results Modal -->
+<div class="modal fade" id="verificationModal" tabindex="-1" aria-labelledby="verificationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="verificationModalLabel">
+                    <i class="bi bi-qr-code-scan me-2"></i>
+                    QR Code Verification
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-2"></i>Close
+                </button>
+                <button type="button" class="btn btn-primary" id="print-verification" style="display: none;">
+                    <i class="bi bi-printer me-2"></i>Print
+                </button>
+                <button type="button" class="btn btn-success" id="scan-another" style="display: none;">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Scan Another
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="errorModalLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Verification Failed
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="bi bi-x-circle-fill text-danger" style="font-size: 3rem;"></i>
+                </div>
+                <p class="text-center mb-3" id="error-modal-text">
+                    <!-- Error message will be inserted here -->
+                </p>
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-lightbulb me-2"></i>Suggestions:</h6>
+                    <ul class="mb-0">
+                        <li>Make sure the QR code is clear and not damaged</li>
+                        <li>Try scanning from a different angle</li>
+                        <li>Ensure good lighting conditions</li>
+                        <li>Try uploading the QR code image instead</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-2"></i>Close
+                </button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="document.getElementById('file-input').click()">
+                    <i class="bi bi-upload me-2"></i>Upload Image
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .scanner-container {
+        position: relative;
+        min-height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .scanner-placeholder {
+        text-align: center;
+        color: #6c757d;
+    }
+
+    .upload-area {
+        border: 2px dashed #049EBB;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        background: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .upload-area:hover {
+        border-color: #0366d6;
+        background: #e3f2fd;
+    }
+
+    .upload-content {
+        pointer-events: none;
+    }
+
+    #video {
+        border: 2px solid #049EBB;
+        border-radius: 10px;
+    }
+
+    .qr-frame {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 200px;
+        height: 200px;
+        border: 3px solid #28a745;
+        border-radius: 10px;
+        pointer-events: none;
+    }
+
+    .qr-frame::before,
+    .qr-frame::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #28a745;
+    }
+
+    .qr-frame::before {
+        top: -3px;
+        left: -3px;
+        border-right: none;
+        border-bottom: none;
+    }
+
+    .qr-frame::after {
+        bottom: -3px;
+        right: -3px;
+        border-left: none;
+        border-top: none;
+    }
+
+    /* Modal Styling */
+    .modal-content {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #049EBB 0%, #0366d6 100%);
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+    }
+
+    .modal-header .btn-close {
+        filter: invert(1);
+    }
+
+    .modal-body {
+        padding: 2rem;
+    }
+
+    .verification-success {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .verification-success .success-icon {
+        font-size: 4rem;
+        color: #28a745;
+        margin-bottom: 1rem;
+    }
+
+    .verification-success h4 {
+        color: #28a745;
+        margin-bottom: 1rem;
+    }
+
+    .order-details {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+
+    .order-details h6 {
+        color: #049EBB;
+        border-bottom: 2px solid #049EBB;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .detail-value {
+        color: #212529;
+    }
+
+    .medicines-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .medicine-item {
+        background: white;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .medicine-item h6 {
+        color: #049EBB;
+        margin-bottom: 0.5rem;
+    }
+
+    .medicine-details {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .modal-footer {
+        border-top: 1px solid #e9ecef;
+        padding: 1rem 2rem;
+    }
+
+    .modal-footer .btn {
+        border-radius: 8px;
+        padding: 0.5rem 1.5rem;
+    }
+
+    /* Error Modal Styling */
+    .modal-header.bg-danger {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    }
+
+    .error-suggestions {
+        background: #e3f2fd;
+        border-left: 4px solid #2196f3;
+        padding: 1rem;
+        border-radius: 5px;
+    }
+
+    .error-suggestions h6 {
+        color: #1976d2;
+        margin-bottom: 0.5rem;
+    }
+
+    .error-suggestions ul {
+        margin-bottom: 0;
+    }
+
+    .error-suggestions li {
+        margin-bottom: 0.25rem;
+    }
+
+    /* Animation */
+    .modal.fade .modal-dialog {
+        transform: scale(0.8);
+        transition: transform 0.3s ease-out;
+    }
+
+    .modal.show .modal-dialog {
+        transform: scale(1);
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .modal-dialog {
+            margin: 1rem;
+        }
+        
+        .modal-body {
+            padding: 1rem;
+        }
+        
+        .detail-row {
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            margin-bottom: 0.25rem;
+        }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+    // Force cache refresh
+    console.log('SimpleQRScanner script loaded at:', new Date().toISOString());
+    class SimpleQRScanner {
+        constructor() {
+            this.video = document.getElementById('video');
+            this.canvas = document.getElementById('canvas');
+            this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
+            this.stream = null;
+            this.isScanning = false;
+            this.isStarting = false;
+            this.currentFacingMode = 'environment';
+            
+            this.init();
+        }
+
+        init() {
+            // Event listeners
+            document.getElementById('start-btn').addEventListener('click', () => this.startCamera());
+            document.getElementById('stop-btn').addEventListener('click', () => this.stopCamera());
+            document.getElementById('switch-btn').addEventListener('click', () => this.switchCamera());
+            document.getElementById('file-input').addEventListener('change', (e) => this.handleFileUpload(e));
+            document.getElementById('scan-image-btn').addEventListener('click', () => this.scanUploadedImage());
+            document.getElementById('remove-image-btn').addEventListener('click', () => this.removeUploadedImage());
+            document.getElementById('manual-form').addEventListener('submit', (e) => this.handleManualVerification(e));
+
+            // Upload area click
+            document.getElementById('upload-area').addEventListener('click', () => {
+                document.getElementById('file-input').click();
+            });
+
+            // Modal button event listeners
+            document.getElementById('print-verification').addEventListener('click', () => {
+                window.print();
+            });
+
+            document.getElementById('scan-another').addEventListener('click', () => {
+                location.reload();
+            });
+        }
+
+        async startCamera() {
+            // Prevent multiple simultaneous starts
+            if (this.isStarting || this.isScanning) {
+                console.log('Camera already starting or running');
+                return;
+            }
+
+            try {
+                this.isStarting = true;
+                console.log('Starting camera...');
+                this.updateControls();
+                
+                const constraints = {
+                    video: {
+                        facingMode: this.currentFacingMode,
+                        width: { ideal: 640, max: 1280 },
+                        height: { ideal: 480, max: 720 }
+                    }
+                };
+
+                // Try to get camera access
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+                } else {
+                    // Fallback for older browsers
+                    this.stream = await this.getUserMediaLegacy(constraints);
+                }
+
+                this.video.srcObject = this.stream;
+                this.video.style.display = 'block';
+                document.getElementById('scanner-placeholder').style.display = 'none';
+                
+                this.video.onloadedmetadata = () => {
+                    this.video.play();
+                    this.isScanning = true;
+                    this.isStarting = false;
+                    this.updateControls();
+                    this.scanForQR();
+                };
+
+                this.hideError();
+
+            } catch (error) {
+                console.error('Camera error:', error);
+                this.isStarting = false;
+                this.updateControls();
+                this.showError('Camera access failed: ' + error.message + '. Please try file upload or manual input.');
+            }
+        }
+
+        getUserMediaLegacy(constraints) {
+            return new Promise((resolve, reject) => {
+                const getUserMedia = navigator.getUserMedia || 
+                                   navigator.webkitGetUserMedia || 
+                                   navigator.mozGetUserMedia || 
+                                   navigator.msGetUserMedia;
+
+                if (!getUserMedia) {
+                    reject(new Error('getUserMedia not supported'));
+                    return;
+                }
+
+                getUserMedia.call(navigator, constraints, resolve, reject);
+            });
+        }
+
+        stopCamera() {
+            this.isScanning = false;
+            this.isStarting = false;
+            if (this.stream) {
+                this.stream.getTracks().forEach(track => track.stop());
+                this.stream = null;
+            }
+            this.video.srcObject = null;
+            this.video.style.display = 'none';
+            document.getElementById('scanner-placeholder').style.display = 'block';
+            this.updateControls();
+        }
+
+        switchCamera() {
+            this.currentFacingMode = this.currentFacingMode === 'environment' ? 'user' : 'environment';
+            this.stopCamera();
+            setTimeout(() => this.startCamera(), 100);
+        }
+
+        updateControls() {
+            document.getElementById('start-btn').disabled = this.isScanning || this.isStarting;
+            document.getElementById('stop-btn').disabled = !this.isScanning && !this.isStarting;
+            document.getElementById('switch-btn').disabled = !this.isScanning && !this.isStarting;
+        }
+
+        scanForQR() {
+            if (!this.isScanning) return;
+
+            if (this.video.readyState === this.video.HAVE_ENOUGH_DATA) {
+                this.canvas.height = this.video.videoHeight;
+                this.canvas.width = this.video.videoWidth;
+                this.ctx.drawImage(this.video, 0, 0, this.canvas.width, this.canvas.height);
+
+                const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+                if (code) {
+                    this.handleQRCode(code.data);
+                    return;
+                }
+            }
+
+            requestAnimationFrame(() => this.scanForQR());
+        }
+
+        handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                this.showError('Please select an image file');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const preview = document.getElementById('image-preview');
+                const img = document.getElementById('preview-img');
+                img.src = e.target.result;
+                preview.style.display = 'block';
+                this.uploadedImageData = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        scanUploadedImage() {
+            if (!this.uploadedImageData) {
+                this.showError('No image uploaded');
+                return;
+            }
+
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+                
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
+                
+                if (code) {
+                    this.handleQRCode(code.data);
+                } else {
+                    this.showError('No QR code found in the uploaded image');
+                }
+            };
+            img.src = this.uploadedImageData;
+        }
+
+        removeUploadedImage() {
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('file-input').value = '';
+            this.uploadedImageData = null;
+        }
+
+        async handleManualVerification(event) {
+            event.preventDefault();
+            
+            const orderNumber = document.getElementById('order-number').value;
+            const customerEmail = document.getElementById('customer-email').value;
+
+            try {
+                const response = await fetch('/Home/VerifyOrder', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        orderNumber: orderNumber,
+                        customerEmail: customerEmail
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    this.showResults(result.data);
+                } else {
+                    this.showError(result.message || 'Order not found');
+                }
+
+            } catch (error) {
+                this.showError('Verification failed: ' + error.message);
+            }
+        }
+
+        async handleQRCode(qrData) {
+            try {
+                this.stopCamera();
+
+                let qrInfo = null;
+
+                // Try to parse as JSON first
+                try {
+                    qrInfo = JSON.parse(qrData);
+                } catch (jsonError) {
+                    // If JSON parsing fails, treat as simple text
+                    qrInfo = this.parseSimpleQRCode(qrData);
+                }
+
+                if (!qrInfo) {
+                    console.log('QR data that failed to parse:', qrData);
+                    throw new Error('Unable to parse QR code data. Please ensure the QR code contains order information.');
+                }
+
+                // Verify the QR code
+                let response;
+                
+                // First try the simple QR code verification (for text format)
+                response = await fetch('/Home/VerifySimpleQRCode', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ qrText: qrData })
+                });
+
+                let result = await response.json();
+                console.log('Verification result:', result);
+                
+                // If simple verification fails, try other methods
+                if (!result.success && qrInfo.orderNumber && qrInfo.customerEmail && qrInfo.customerEmail !== 'unknown@example.com') {
+                    // Try order verification
+                    response = await fetch('/Home/VerifyOrder', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(qrInfo)
+                    });
+                    result = await response.json();
+                } else if (!result.success && qrInfo.orderNumber) {
+                    // Try QR code verification with just order number
+                    response = await fetch('/Home/VerifyQRCode', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(qrInfo)
+                    });
+                    result = await response.json();
+                }
+
+                if (result.success) {
+                    this.showResults(result.data);
+                } else {
+                    this.showError(result.message || 'Invalid QR code');
+                }
+
+            } catch (error) {
+                this.showError('QR code verification failed: ' + error.message);
+            }
+        }
+
+        parseSimpleQRCode(qrText) {
+            console.log('Parsing QR text:', qrText);
+            
+            const lines = qrText.split('\n');
+            let orderNumber = '';
+            let customerEmail = '';
+            let storeName = '';
+            let date = '';
+            let amount = '';
+            let status = '';
+
+            lines.forEach(line => {
+                const lowerLine = line.toLowerCase().trim();
+                
+                if (lowerLine.includes('order:')) {
+                    orderNumber = line.split(':')[1]?.trim();
+                }
+                if (lowerLine.includes('email:')) {
+                    customerEmail = line.split(':')[1]?.trim();
+                }
+                if (lowerLine.includes('store:')) {
+                    storeName = line.split(':')[1]?.trim();
+                }
+                if (lowerLine.includes('date:')) {
+                    date = line.split(':')[1]?.trim();
+                }
+                if (lowerLine.includes('amount:')) {
+                    amount = line.split(':')[1]?.trim();
+                }
+                if (lowerLine.includes('status:')) {
+                    status = line.split(':')[1]?.trim();
+                }
+            });
+
+            // If we have order number, try to extract email from verify URL
+            if (orderNumber && !customerEmail) {
+                const verifyLine = lines.find(line => line.toLowerCase().includes('verify:'));
+                if (verifyLine) {
+                    const url = verifyLine.split(':')[1]?.trim();
+                    if (url) {
+                        // Try to extract email from URL parameters
+                        const urlParams = new URLSearchParams(url.split('?')[1] || '');
+                        customerEmail = urlParams.get('email') || urlParams.get('customerEmail') || '';
+                    }
+                }
+            }
+
+            // If we still don't have email, try to find it in the text
+            if (!customerEmail) {
+                const emailPattern = /([a-zA-Z0-9._%+-]+[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/;
+                const emailMatch = qrText.match(emailPattern);
+                if (emailMatch) {
+                    customerEmail = emailMatch[1];
+                }
+            }
+
+            console.log('Parsed data:', { orderNumber, customerEmail, storeName, date, amount, status });
+
+            if (orderNumber) {
+        // Create a proper QRCodeData object
+        const qrDataObj = {
+            orderNumber: orderNumber,
+            customerEmail: customerEmail || 'unknown@example.com',
+            storeName: storeName || '',
+            storeLicense: '', // Will be filled by server
+            storeAddress: '',
+            storePhone: '',
+            storeEmail: '',
+            purchaseDate: date ? new Date(date) : new Date(),
+            totalAmount: amount ? parseFloat(amount.replace('$', '')) : 0,
+            verificationUrl: '',
+            medicines: []
+        };
+
+                return qrDataObj;
+            }
+
+            return null;
+        }
+
+        showResults(data) {
+            console.log('showResults called with data:', data);
+            const modalContent = document.getElementById('modal-content');
+            
+            modalContent.innerHTML = 
+                '<div class="verification-success">' +
+                    '<i class="bi bi-check-circle-fill success-icon"></i>' +
+                    '<h4>Order Verified Successfully!</h4>' +
+                    '<p class="text-muted">This medicine purchase has been verified and is authentic.</p>' +
+                '</div>' +
+                
+                '<div class="order-details">' +
+                    '<h6><i class="bi bi-receipt me-2"></i>Order Information</h6>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Order Number:</span>' +
+                        '<span class="detail-value">' + data.orderNumber + '</span>' +
+                    '</div>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Customer Email:</span>' +
+                        '<span class="detail-value">' + data.customerEmail + '</span>' +
+                    '</div>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Purchase Date:</span>' +
+                        '<span class="detail-value">' + new Date(data.purchaseDate).toLocaleDateString() + '</span>' +
+                    '</div>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Total Amount:</span>' +
+                        '<span class="detail-value"><strong>$' + data.totalAmount.toFixed(2) + '</strong></span>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="order-details">' +
+                    '<h6><i class="bi bi-shop me-2"></i>Store Information</h6>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Store Name:</span>' +
+                        '<span class="detail-value">' + data.storeName + '</span>' +
+                    '</div>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Owner:</span>' +
+                        '<span class="detail-value">' + data.shopKeeperName + '</span>' +
+                    '</div>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">License Number:</span>' +
+                        '<span class="detail-value">' + data.storeLicense + '</span>' +
+                    '</div>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Address:</span>' +
+                        '<span class="detail-value">' + data.storeAddress + '</span>' +
+                    '</div>' +
+                    '<div class="detail-row">' +
+                        '<span class="detail-label">Phone:</span>' +
+                        '<span class="detail-value">' + data.storePhone + '</span>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="order-details">' +
+                    '<h6><i class="bi bi-capsule me-2"></i>Medicines Purchased</h6>' +
+                    '<div class="medicines-list">' +
+                        (data.medicines && data.medicines.length > 0 ? 
+                            data.medicines.map(medicine => 
+                                '<div class="medicine-item">' +
+                                    '<h6>' + (medicine.medicineName || 'Unknown Medicine') + '</h6>' +
+                                    '<div class="medicine-details">' +
+                                        '<div class="row">' +
+                                            '<div class="col-md-6">' +
+                                                '<strong>Category:</strong> ' + (medicine.category || 'General') + '<br>' +
+                                                '<strong>Batch Number:</strong> ' + (medicine.batchNumber || 'N/A') +
+                                            '</div>' +
+                                            '<div class="col-md-6">' +
+                                                '<strong>Quantity:</strong> ' + (medicine.quantity || 0) + '<br>' +
+                                                '<strong>Expiry Date:</strong> ' + (medicine.expiryDate ? new Date(medicine.expiryDate).toLocaleDateString() : 'N/A') +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>'
+                            ).join('') : 
+                            '<p class="text-muted">No medicine details available</p>'
+                        ) +
+                    '</div>' +
+                '</div>';
+            
+            // Show action buttons
+            document.getElementById('print-verification').style.display = 'inline-block';
+            document.getElementById('scan-another').style.display = 'inline-block';
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('verificationModal'));
+            modal.show();
+            
+            this.hideError();
+        }
+
+        showError(message) {
+            console.log('showError called with message:', message);
+            
+            // Set error message in modal
+            const errorTextElement = document.getElementById('error-modal-text');
+            if (errorTextElement) {
+                errorTextElement.textContent = message;
+            }
+            
+            // Show error modal
+            const errorModalElement = document.getElementById('errorModal');
+            if (errorModalElement) {
+                const errorModal = new bootstrap.Modal(errorModalElement);
+                errorModal.show();
+                console.log('Error modal shown');
+            } else {
+                console.error('Error modal element not found');
+            }
+            
+            // Hide inline error message
+            const inlineError = document.getElementById('error-message');
+            if (inlineError) {
+                inlineError.style.display = 'none';
+            }
+            
+            const results = document.getElementById('results');
+            if (results) {
+                results.style.display = 'none';
+            }
+        }
+
+        hideError() {
+            document.getElementById('error-message').style.display = 'none';
+        }
+
+    }
+
+    // Test function for error modal
+    function testErrorModal() {
+        console.log('Testing error modal...');
+        const scanner = new SimpleQRScanner();
+        scanner.showError('This is a test error message to verify the modal is working correctly.');
+    }
+
+    // Function to create test order
+    async function createTestOrder() {
+        try {
+            console.log('Creating test order...');
+            const response = await fetch('/Home/CreateSpecificTestOrder', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            const result = await response.json();
+            
+            if (result.success) {
+                alert(`✅ Test order created successfully!\nOrder Number: ${result.orderNumber}\nOrder ID: ${result.orderId}\n\nYou can now scan your QR code and it should work!`);
+                console.log('Test order created:', result);
+            } else {
+                alert(`❌ Failed to create test order: ${result.message}`);
+                console.error('Failed to create test order:', result);
+            }
+        } catch (error) {
+            alert(`❌ Error creating test order: ${error.message}`);
+            console.error('Error creating test order:', error);
+        }
+    }
+
+    // Initialize scanner when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('SimpleQRScanner initializing...');
+        new SimpleQRScanner();
+        console.log('SimpleQRScanner initialized successfully');
+    });
+</script>

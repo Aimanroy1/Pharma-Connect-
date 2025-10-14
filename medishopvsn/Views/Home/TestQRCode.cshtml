@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Test QR Code Generation";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-qr-code me-2"></i>
+                        QR Code Generation Test
+                    </h4>
+                </div>
+                <div class="card-body text-center">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            <strong>Error:</strong> @ViewBag.Error
+                        </div>
+                    }
+                    else if (ViewBag.QRCodeUrl != null)
+                    {
+                        <div class="mb-3">
+                            <h5>Test Order: @ViewBag.TestOrderNumber</h5>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <img src="@ViewBag.QRCodeUrl" alt="Test QR Code" 
+                                 style="width: 200px; height: 200px; border: 2px solid #049EBB; border-radius: 10px;"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div style="display: none; width: 200px; height: 200px; border: 2px solid #049EBB; border-radius: 10px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; flex-direction: column; margin: 0 auto;">
+                                <div style="font-size: 14px; color: #666; text-align: center;">
+                                    <div>QR Code</div>
+                                    <div>Failed to Load</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <strong>QR Code URL:</strong><br>
+                                <code style="word-break: break-all;">@ViewBag.QRCodeUrl</code>
+                            </small>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            If the QR code doesn't display, check your internet connection or try refreshing the page.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            No QR code URL generated.
+                        </div>
+                    }
+                    
+                    <div class="mt-3">
+                        <a href="@Url.Action("QRScanner")" class="btn btn-primary">
+                            <i class="bi bi-qr-code-scan me-2"></i>Go to QR Scanner
+                        </a>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                            <i class="bi bi-house me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

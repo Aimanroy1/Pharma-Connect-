@@ -1,0 +1,118 @@
+@{
+    ViewData["Title"] = "Test QR Code Generation";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-qr-code me-2"></i>
+                        Test QR Code Generation
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <label for="testOrderNumber" class="form-label">Enter Order Number to Test:</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="testOrderNumber" placeholder="e.g., ORD-000008-20251002" value="ORD-000008-20251002">
+                            <button class="btn btn-primary" onclick="testQRGeneration()">
+                                <i class="bi bi-play-circle me-2"></i>Generate QR Code
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="test-results" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6 text-center">
+                                <h6>Generated QR Code:</h6>
+                                <div id="qr-display"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>API Response:</h6>
+                                <pre id="api-response" class="bg-light p-3 rounded" style="max-height: 300px; overflow-y: auto;"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6>Test Instructions:</h6>
+                        <ol>
+                            <li>Enter an order number (or use the default one)</li>
+                            <li>Click "Generate QR Code"</li>
+                            <li>Check if the QR code displays correctly</li>
+                            <li>Review the API response for any errors</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function testQRGeneration() {
+        const orderNumber = document.getElementById('testOrderNumber').value;
+        const resultsDiv = document.getElementById('test-results');
+        const qrDisplay = document.getElementById('qr-display');
+        const apiResponse = document.getElementById('api-response');
+
+        if (!orderNumber) {
+            alert('Please enter an order number');
+            return;
+        }
+
+        try {
+            // Show loading
+            qrDisplay.innerHTML = `
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            `;
+            apiResponse.textContent = 'Loading...';
+            resultsDiv.style.display = 'block';
+
+            // Use the QR Code Manager
+            const result = await window.qrCodeManager.generateOrderQRCode(orderNumber, 'test@example.com', 'qr-display');
+
+            // Display API response
+            apiResponse.textContent = JSON.stringify(result, null, 2);
+
+            // Display QR code if successful
+            if (result && result.success) {
+                qrDisplay.innerHTML = `
+                    <img src="data:image/png;base64,${result.qrCodeBase64}" alt="Test QR Code" 
+                         style="width: 200px; height: 200px; border: 2px solid #049EBB; border-radius: 10px;">
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="window.qrCodeManager.downloadQRCode('${result.qrCodeBase64}', 'test-qr-code.png')">
+                            <i class="bi bi-download me-1"></i>Download
+                        </button>
+                    </div>
+                `;
+            } else {
+                qrDisplay.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        ${result ? result.message : 'Failed to generate QR code'}
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('Test error:', error);
+            apiResponse.textContent = 'Error: ' + error.message;
+            qrDisplay.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Network error: ${error.message}
+                </div>
+            `;
+        }
+    }
+
+    // Test on page load with default order number
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auto-test with default order number
+        setTimeout(testQRGeneration, 1000);
+    });
+</script>

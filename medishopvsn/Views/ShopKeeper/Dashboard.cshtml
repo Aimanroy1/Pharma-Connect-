@@ -1,0 +1,197 @@
+@model Project.Models.ShopKeeper
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_ShopKeeperLayout.cshtml";
+}
+
+<!-- Welcome Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="medical-card p-4 animate-fadeIn">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="mb-2 text-primary">
+                        <i class="bi bi-hospital me-2"></i>Welcome to Your Medical Store Dashboard
+                    </h2>
+                    <p class="text-muted mb-0">Manage your medicines, orders, and store operations efficiently</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="medical-badge @(Model.Status == "Approved" ? "medical-badge-approved" : "medical-badge-pending")">
+                        <i class="bi bi-check-circle me-1"></i>@Model.Status
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="medical-card medical-stats-card p-4 animate-fadeInUp" style="animation-delay: 0.1s;">
+            <div class="d-flex align-items-center">
+                <div class="medical-stats-icon me-3">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <div>
+                    <h3 class="mb-1 text-primary">@ViewBag.TotalProducts</h3>
+                    <p class="text-muted mb-0">Total Medicines</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="medical-card medical-stats-card p-4 animate-fadeInUp" style="animation-delay: 0.2s;">
+            <div class="d-flex align-items-center">
+                <div class="medical-stats-icon me-3">
+                    <i class="bi bi-cart-check"></i>
+                </div>
+                <div>
+                    <h3 class="mb-1 text-primary">@ViewBag.TotalOrders</h3>
+                    <p class="text-muted mb-0">Total Orders</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="medical-card medical-stats-card p-4 animate-fadeInUp" style="animation-delay: 0.3s;">
+            <div class="d-flex align-items-center">
+                <div class="medical-stats-icon me-3">
+                    <i class="bi bi-clock"></i>
+                </div>
+                <div>
+                    <h3 class="mb-1 text-warning">@ViewBag.PendingOrders</h3>
+                    <p class="text-muted mb-0">Pending Orders</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="medical-card medical-stats-card p-4 animate-fadeInUp" style="animation-delay: 0.4s;">
+            <div class="d-flex align-items-center">
+                <div class="medical-stats-icon me-3">
+                    <i class="bi bi-currency-dollar"></i>
+                </div>
+                <div>
+                    <h3 class="mb-1 text-success">$@ViewBag.TotalRevenue.ToString("N2")</h3>
+                    <p class="text-muted mb-0">Total Revenue</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Store Information & Quick Actions -->
+<div class="row mb-4">
+    <div class="col-lg-8 mb-4">
+        <div class="medical-card p-4 animate-fadeInLeft">
+            <h4 class="mb-4 text-primary">
+                <i class="bi bi-building me-2"></i>Store Information
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Store Name</label>
+                        <p class="fw-bold mb-0">@Model.StoreName</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Owner Name</label>
+                        <p class="fw-bold mb-0">@Model.OwnerName</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Email</label>
+                        <p class="fw-bold mb-0">@Model.Email</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Phone</label>
+                        <p class="fw-bold mb-0">@Model.Phone</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label text-muted">City</label>
+                        <p class="fw-bold mb-0">@Model.City</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">License Number</label>
+                        <p class="fw-bold mb-0">@Model.LicenseNumber</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Status</label>
+                        <div class="medical-badge @(Model.Status == "Approved" ? "medical-badge-approved" : "medical-badge-pending")">
+                            <i class="bi bi-check-circle me-1"></i>@Model.Status
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Registered</label>
+                        <p class="fw-bold mb-0">@Model.CreatedAt.ToString("MMM dd, yyyy")</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Address</label>
+                        <p class="fw-bold mb-0">@Model.Address</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="medical-card p-4 animate-fadeInRight">
+            <h4 class="mb-4 text-primary">
+                <i class="bi bi-lightning me-2"></i>Quick Actions
+            </h4>
+            <div class="d-grid gap-3">
+                <a asp-action="CreateProduct" class="btn medical-btn">
+                    <i class="bi bi-plus-circle me-2"></i>Add New Medicine
+                </a>
+                <a asp-action="Products" class="btn medical-btn-outline">
+                    <i class="bi bi-box-seam me-2"></i>Manage Medicines
+                </a>
+                <a asp-action="Orders" class="btn medical-btn-outline">
+                    <i class="bi bi-cart-check me-2"></i>View Orders
+                </a>
+                <a asp-action="Profile" class="btn medical-btn-outline">
+                    <i class="bi bi-person me-2"></i>Update Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity & Notifications -->
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="medical-card p-4 animate-fadeInLeft">
+            <h4 class="mb-4 text-primary">
+                <i class="bi bi-clock-history me-2"></i>Recent Activity
+            </h4>
+            <div class="text-center py-4">
+                <i class="bi bi-activity text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-3">No recent activity to display</p>
+                <small class="text-muted">Your recent orders and medicine updates will appear here</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="medical-card p-4 animate-fadeInRight">
+            <h4 class="mb-4 text-primary">
+                <i class="bi bi-bell me-2"></i>Notifications
+            </h4>
+            <div class="text-center py-4">
+                <i class="bi bi-bell-slash text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-3">No new notifications</p>
+                <small class="text-muted">You'll be notified about order updates and medicine approvals</small>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,103 @@
+@model IEnumerable<Project.Models.ShopKeeper>
+
+@{
+    ViewData["Title"] = "ShopKeepers Management";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <h4 class="page-title">ShopKeepers Management</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="header-title">All ShopKeepers</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Store Name</th>
+                                    <th>Owner Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>License</th>
+                                    <th>Status</th>
+                                    <th>Registered</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var shopKeeper in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>@shopKeeper.StoreName</strong>
+                                        </td>
+                                        <td>@shopKeeper.OwnerName</td>
+                                        <td>@shopKeeper.Email</td>
+                                        <td>@shopKeeper.Phone</td>
+                                        <td>@shopKeeper.City</td>
+                                        <td>
+                                            <code>@shopKeeper.LicenseNumber</code>
+                                        </td>
+                                        <td>
+                                            <span class="badge @(shopKeeper.Status switch {
+                                                "Pending" => "bg-warning",
+                                                "Approved" => "bg-success",
+                                                "Rejected" => "bg-danger",
+                                                _ => "bg-secondary"
+                                            })">
+                                                @shopKeeper.Status
+                                            </span>
+                                        </td>
+                                        <td>@shopKeeper.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                @if (shopKeeper.Status == "Pending")
+                                                {
+                                                    <form asp-action="ApproveShopKeeper" asp-route-id="@shopKeeper.Id" method="post" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Are you sure you want to approve this shopkeeper?')">
+                                                            <i class="mdi mdi-check"></i> Approve
+                                                        </button>
+                                                    </form>
+                                                    <form asp-action="RejectShopKeeper" asp-route-id="@shopKeeper.Id" method="post" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('Are you sure you want to reject this shopkeeper?')">
+                                                            <i class="mdi mdi-close"></i> Reject
+                                                        </button>
+                                                    </form>
+                                                }
+                                                <form asp-action="DeleteShopKeeper" asp-route-id="@shopKeeper.Id" method="post" class="d-inline">
+                                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this shopkeeper? This action cannot be undone.')">
+                                                        <i class="mdi mdi-delete"></i> Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

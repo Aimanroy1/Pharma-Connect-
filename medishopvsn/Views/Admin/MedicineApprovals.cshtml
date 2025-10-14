@@ -1,0 +1,266 @@
+@model IEnumerable<Project.Models.Product>
+
+@{
+    ViewData["Title"] = "Medicine Approvals";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@Html.AntiForgeryToken()
+
+<!-- Header Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="header-title">
+                            <i class="bi bi-check-circle me-2"></i>Medicine Approvals
+                        </h4>
+                        <p class="text-muted mb-0">Review and approve medicines from medical stores</p>
+                    </div>
+                    <div class="col-auto">
+                        <span class="badge bg-warning fs-6">@Model.Count() Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Message -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Error Message -->
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Bulk Actions -->
+@if (Model.Any())
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="selectAll">
+                                <label class="form-check-label" for="selectAll">
+                                    Select All (@Model.Count() medicines)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <button type="button" class="btn btn-success me-2" onclick="bulkAction('approve')">
+                                <i class="bi bi-check-circle me-1"></i>Approve Selected
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="bulkAction('reject')">
+                                <i class="bi bi-x-circle me-1"></i>Reject Selected
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Pending Medicines -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>
+                                        <input type="checkbox" id="selectAllTable" class="form-check-input">
+                                    </th>
+                                    <th><i class="bi bi-image me-1"></i>Image</th>
+                                    <th><i class="bi bi-tag me-1"></i>Medicine Name</th>
+                                    <th><i class="bi bi-hospital me-1"></i>Store</th>
+                                    <th><i class="bi bi-grid me-1"></i>Category</th>
+                                    <th><i class="bi bi-currency-dollar me-1"></i>Price</th>
+                                    <th><i class="bi bi-box me-1"></i>Stock</th>
+                                    <th><i class="bi bi-calendar me-1"></i>Submitted</th>
+                                    <th><i class="bi bi-gear me-1"></i>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var medicine in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="medicineIds" value="@medicine.Id" class="form-check-input medicine-checkbox">
+                                        </td>
+                                        <td>
+                                            <img src="@medicine.Image" alt="@medicine.Name" class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <strong>@medicine.Name</strong>
+                                                @if (!string.IsNullOrEmpty(medicine.Description))
+                                                {
+                                                    <br><small class="text-muted">@(medicine.Description.Length > 50 ? medicine.Description.Substring(0, 50) + "..." : medicine.Description)</small>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <strong>@medicine.ShopKeeper?.StoreName</strong>
+                                                <br><small class="text-muted">@medicine.ShopKeeper?.OwnerName</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">@medicine.Categories.Name</span>
+                                        </td>
+                                        <td>
+                                            <strong class="text-success">$@medicine.Price.ToString("N2")</strong>
+                                        </td>
+                                        <td>
+                                            @if (medicine.StockQuantity > 10)
+                                            {
+                                                <span class="badge bg-success">@medicine.StockQuantity</span>
+                                            }
+                                            else if (medicine.StockQuantity > 0)
+                                            {
+                                                <span class="badge bg-warning">@medicine.StockQuantity</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Out of Stock</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@medicine.CreatedAt.ToString("MMM dd, yyyy")</small>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a asp-action="ApproveMedicine" asp-route-id="@medicine.Id" class="btn btn-sm btn-outline-primary" title="Review Medicine">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="MedicineDetails" asp-route-id="@medicine.Id" class="btn btn-sm btn-outline-info" title="View Details">
+                                                    <i class="bi bi-info-circle"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-check-circle text-success" style="font-size: 4rem;"></i>
+                        <h4 class="text-success mt-3">No Pending Approvals</h4>
+                        <p class="text-muted">All medicines have been reviewed and approved!</p>
+                        <a asp-action="AllMedicines" class="btn btn-primary">
+                            <i class="bi bi-box-seam me-2"></i>View All Medicines
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Select All functionality
+        document.getElementById('selectAll').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.medicine-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+            document.getElementById('selectAllTable').checked = this.checked;
+        });
+
+        document.getElementById('selectAllTable').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.medicine-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+            document.getElementById('selectAll').checked = this.checked;
+        });
+
+        // Individual checkbox change
+        document.querySelectorAll('.medicine-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const allCheckboxes = document.querySelectorAll('.medicine-checkbox');
+                const checkedCheckboxes = document.querySelectorAll('.medicine-checkbox:checked');
+                
+                document.getElementById('selectAll').checked = allCheckboxes.length === checkedCheckboxes.length;
+                document.getElementById('selectAllTable').checked = allCheckboxes.length === checkedCheckboxes.length;
+            });
+        });
+
+        // Bulk action confirmation
+        function bulkAction(action) {
+            const checkedBoxes = document.querySelectorAll('.medicine-checkbox:checked');
+            if (checkedBoxes.length === 0) {
+                alert('Please select at least one medicine to ' + action + '.');
+                return false;
+            }
+            
+            const actionText = action === 'approve' ? 'approve' : 'reject';
+            if (!confirm(`Are you sure you want to ${actionText} ${checkedBoxes.length} selected medicine(s)?`)) {
+                return false;
+            }
+            
+            // Create form and submit
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '@Url.Action("BulkApproveMedicines", "Admin")';
+            
+            // Add action parameter
+            const actionInput = document.createElement('input');
+            actionInput.type = 'hidden';
+            actionInput.name = 'action';
+            actionInput.value = action;
+            form.appendChild(actionInput);
+            
+            // Add medicine IDs
+            checkedBoxes.forEach(checkbox => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'medicineIds';
+                input.value = checkbox.value;
+                form.appendChild(input);
+            });
+            
+            // Add anti-forgery token
+            const token = document.querySelector('input[name="__RequestVerificationToken"]');
+            if (token) {
+                form.appendChild(token.cloneNode());
+            }
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+}

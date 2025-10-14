@@ -1,0 +1,129 @@
+@{
+    ViewData["Title"] = "My Dashboard";
+    var candidate = ViewBag.Candidate as Project.Models.CandidateRegistration;
+    var orders = ViewBag.Orders as List<Project.Models.Order>;
+    var prescriptions = ViewBag.Prescriptions as List<Project.Models.Prescription>;
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">My Dashboard</h2>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Profile</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2"><strong>Name:</strong> @candidate?.Name</div>
+                    <div class="mb-2"><strong>Email:</strong> @candidate?.Email</div>
+                    <div class="mb-2"><strong>Phone:</strong> @candidate?.Phone</div>
+                    <div class="mb-2"><strong>Address:</strong> @candidate?.Address</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Orders</h5>
+                    <a class="btn btn-sm btn-primary" href="@Url.Action("Orders", "User")">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Date</th>
+                                    <th>Store</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                             @if (orders != null && orders.Any())
+                            {
+                                foreach (var o in orders)
+                                {
+                                     var rs = (ViewBag.ReturnStatusMap as System.Collections.Generic.Dictionary<int, string>)?.GetValueOrDefault(o.Id) ?? string.Empty;
+                                    <tr>
+                                        <td>@o.OrderNumber</td>
+                                        <td>@o.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                        <td>@o.ShopKeeper?.StoreName</td>
+                                        <td>$@o.TotalAmount.ToString("0.00")</td>
+                                         <td>
+                                             <div class="d-flex align-items-center gap-2">
+                                                 <span>@o.Status</span>
+                                                 @if (!string.IsNullOrEmpty(rs))
+                                                 {
+                                                     var badgeClass = rs == "Pending" ? "badge bg-warning" : (rs == "Approved" ? "badge bg-success" : "badge bg-danger");
+                                                     <span class="@badgeClass">Return: @rs</span>
+                                                 }
+                                                 @if (o.Status == "Pending")
+                                                 {
+                                                     <form method="post" asp-action="CancelOrder" asp-controller="User" class="d-inline">
+                                                         <input type="hidden" name="orderId" value="@o.Id" />
+                                                         <button type="submit" class="btn btn-sm btn-outline-secondary">Cancel</button>
+                                                     </form>
+                                                 }
+                                                 else if (o.Status == "Delivered")
+                                                 {
+                                                     <a class="btn btn-sm btn-outline-danger" asp-controller="User" asp-action="RequestReturn" asp-route-orderId="@o.Id">Request Return</a>
+                                                 }
+                                             </div>
+                                         </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="5" class="text-center text-muted">No orders yet.</td></tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Prescriptions</h5>
+                    <a class="btn btn-sm btn-secondary" href="@Url.Action("Prescriptions", "User")">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Doctor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @if (prescriptions != null && prescriptions.Any())
+                            {
+                                foreach (var p in prescriptions)
+                                {
+                                    <tr>
+                                        <td>@p.PrescriptionDate.ToString("yyyy-MM-dd")</td>
+                                        <td>@p.Status</td>
+                                        <td>@p.DoctorName</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="3" class="text-center text-muted">No prescriptions yet.</td></tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

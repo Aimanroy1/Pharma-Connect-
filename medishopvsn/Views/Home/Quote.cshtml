@@ -1,0 +1,125 @@
+<!-- Quote Hero Section -->
+<section id="quote-hero" class="quote-hero section" style="background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%); color: white; padding: 100px 0; position: relative; overflow: hidden;">
+    <!-- Animated Wave Background -->
+    <div class="wave-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1;">
+        <div class="wave wave1" style="position: absolute; bottom: 0; left: 0; width: 200%; height: 100px; background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.1) 100%); border-radius: 50% 50% 0 0; animation: waveMove1 8s ease-in-out infinite;"></div>
+        <div class="wave wave2" style="position: absolute; bottom: 0; left: 0; width: 200%; height: 80px; background: linear-gradient(45deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 100%); border-radius: 50% 50% 0 0; animation: waveMove2 6s ease-in-out infinite reverse;"></div>
+        <div class="wave wave3" style="position: absolute; bottom: 0; left: 0; width: 200%; height: 60px; background: linear-gradient(45deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 100%); border-radius: 50% 50% 0 0; animation: waveMove3 10s ease-in-out infinite;"></div>
+    </div>
+    
+    <!-- Floating Particles -->
+    <div class="particles-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;">
+        <div class="particle" style="position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.6); border-radius: 50%; animation: float1 12s linear infinite; top: 20%; left: 10%;"></div>
+        <div class="particle" style="position: absolute; width: 6px; height: 6px; background: rgba(255,255,255,0.4); border-radius: 50%; animation: float2 15s linear infinite; top: 60%; left: 80%;"></div>
+        <div class="particle" style="position: absolute; width: 3px; height: 3px; background: rgba(255,255,255,0.5); border-radius: 50%; animation: float3 18s linear infinite; top: 30%; left: 70%;"></div>
+        <div class="particle" style="position: absolute; width: 5px; height: 5px; background: rgba(255,255,255,0.3); border-radius: 50%; animation: float4 14s linear infinite; top: 80%; left: 20%;"></div>
+        <div class="particle" style="position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.7); border-radius: 50%; animation: float5 16s linear infinite; top: 40%; left: 90%;"></div>
+    </div>
+    
+    <div class="container" style="position: relative; z-index: 3;">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4 animate-waveTitle" style="text-shadow: 0 4px 8px rgba(255,255,255,0.7);">Get a Quote</h1>
+                <p class="lead mb-4 animate-waveText animate-delay-200" style="text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Request a personalized quote for our pharmaceutical products and services. We're here to help you find the perfect solution!</p>
+                <div class="quote-features d-flex justify-content-center gap-4 animate-waveIcons animate-delay-300">
+                    <div class="feature-item text-center animate-waveIcon animate-delay-400" style="transform-style: preserve-3d;">
+                        <i class="bi bi-calculator" style="font-size: 2rem; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3);"></i>
+                        <p class="mb-0" style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Instant Pricing</p>
+                    </div>
+                    <div class="feature-item text-center animate-waveIcon animate-delay-500" style="transform-style: preserve-3d;">
+                        <i class="bi bi-person-check" style="font-size: 2rem; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3);"></i>
+                        <p class="mb-0" style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Expert Consultation</p>
+                    </div>
+                    <div class="feature-item text-center animate-waveIcon animate-delay-600" style="transform-style: preserve-3d;">
+                        <i class="bi bi-clock" style="font-size: 2rem; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3);"></i>
+                        <p class="mb-0" style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Quick Response</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quote Form Section -->
+<section id="quote" class="contact section" style="background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%); padding: 100px 0;">
+
+    <div class="container">
+
+        <div class="row gy-4">
+            <div class="col-lg-8 mx-auto">
+                <div class="contact-form card-enhanced p-4 shadow rounded" style="background-color: white; border-radius: 20px;">
+                    <h3 class="text-center animate-fadeInDown animate-delay-200" style="color: #2c3e50;">Get a Quote</h3>
+                    <p class="text-center animate-fadeInUp animate-delay-300" style="color: #6c757d;">Fill out the form below to request a quote or provide feedback. Our team will get back to you promptly.</p>
+                    <form asp-controller="Home" asp-action="Quoteus" method="post" >
+                        @Html.AntiForgeryToken()
+
+                        <div class="row gy-4">
+
+                            <div class="col-md-6 animate-fadeInLeft animate-delay-400">
+                                <input type="text" name="Full_Name" class="form-control form-control-enhanced" placeholder="Full Name" required />
+                            </div>
+
+                            <div class="col-md-6 animate-fadeInRight animate-delay-400">
+                                <input type="text" name="Company_Name" class="form-control form-control-enhanced" placeholder="Company Name" />
+                            </div>
+
+                            <div class="col-12 animate-fadeInUp animate-delay-500">
+                                <input type="text" name="Address" class="form-control form-control-enhanced" placeholder="Address" required />
+                            </div>
+
+                            <div class="col-md-6 animate-fadeInLeft animate-delay-600">
+                                <input type="text" name="City" class="form-control form-control-enhanced" placeholder="City" required />
+                            </div>
+
+                            <div class="col-md-6 animate-fadeInRight animate-delay-600">
+                                <input type="text" name="State" class="form-control form-control-enhanced" placeholder="State" required />
+                            </div>
+
+                            <div class="col-md-6 animate-fadeInLeft animate-delay-700">
+                                <input type="text" name="Postal_Code" class="form-control form-control-enhanced" placeholder="Postal Code" required />
+                            </div>
+
+                            <div class="col-md-6 animate-fadeInRight animate-delay-700">
+                                <input type="text" name="Country" class="form-control form-control-enhanced" placeholder="Country" required />
+                            </div>
+
+                            <div class="col-md-6 animate-fadeInLeft animate-delay-800">
+                                <input type="email" name="Email" class="form-control form-control-enhanced" placeholder="Email Address" required />
+                            </div>
+
+                            <div class="col-md-6 animate-fadeInRight animate-delay-800">
+                                <input type="tel" name="Phone" class="form-control form-control-enhanced" placeholder="Phone Number" required />
+                            </div>
+
+                            <div class="col-12 animate-fadeInUp animate-delay-900">
+                                <textarea name="Comments" class="form-control form-control-enhanced" rows="6" placeholder="Comments or Requirements" required></textarea>
+                            </div>
+                            <div class="col-12 text-center animate-fadeInUp animate-delay-1000">
+
+                            <button type="submit" class="btn btn-primary btn-enhanced hover-lift animate-bounceIn">Submit Request</button>
+                            </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- End Quote Form Section -->
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Force trigger wave animations with better error handling
+            setTimeout(function() {
+                try {
+                    // Wave animations are already defined in the CSS and should work automatically
+                    console.log('Quote page wave animations initialized');
+                } catch (error) {
+                    console.log('Animation error:', error);
+                }
+            }, 300);
+        });
+    </script>
+}

@@ -1,0 +1,355 @@
+@{
+    ViewData["Title"] = "Real-Time Monitoring Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .dashboard-card {
+        background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    .live-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background-color: #28a745;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+        margin-right: 8px;
+    }
+    
+    @@keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+    
+    .feature-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(4, 158, 187, 0.2);
+    }
+    
+    .test-button {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .test-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="dashboard-card text-center">
+                <h1 class="mb-3">
+                    <span class="live-indicator"></span>
+                    Real-Time Monitoring Dashboard
+                </h1>
+                <p class="mb-0">Live monitoring of all your medical store management features</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Prescription Management -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">📋 Prescription Management</h4>
+                    <span class="badge bg-info">Live</span>
+                </div>
+                <p class="text-muted">Real-time prescription upload, verification, and tracking system.</p>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-info" id="prescription-total">-</div>
+                            <div class="stat-label">Total Prescriptions</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-warning" id="prescription-pending">-</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("PrescriptionDashboard")" class="btn btn-info flex-fill">
+                        <i class="fas fa-eye me-2"></i>View Dashboard
+                    </a>
+                    <button class="test-button" onclick="createTestPrescription()">
+                        <i class="fas fa-plus me-2"></i>Test
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medicine Interaction Checker -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">⚠️ Medicine Interaction Checker</h4>
+                    <span class="badge bg-warning">Live</span>
+                </div>
+                <p class="text-muted">Real-time drug interaction safety checking and alerts.</p>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-warning" id="interaction-total">-</div>
+                            <div class="stat-label">Total Interactions</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-danger" id="interaction-severe">-</div>
+                            <div class="stat-label">Severe</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("MedicineInteractionDashboard")" class="btn btn-warning flex-fill">
+                        <i class="fas fa-eye me-2"></i>View Dashboard
+                    </a>
+                    <button class="test-button" onclick="testMedicineInteraction()">
+                        <i class="fas fa-search me-2"></i>Test
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Management -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">📊 Inventory Management</h4>
+                    <span class="badge bg-success">Live</span>
+                </div>
+                <p class="text-muted">Real-time stock monitoring, expiry alerts, and inventory management.</p>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-success" id="inventory-total">-</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-danger" id="inventory-alerts">-</div>
+                            <div class="stat-label">Active Alerts</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary flex-fill" disabled>
+                        <i class="fas fa-lock me-2"></i>Admin Only
+                    </button>
+                    <button class="test-button" onclick="generateTestAlert()">
+                        <i class="fas fa-bell me-2"></i>Test Alert
+                    </button>
+                </div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Inventory Management Dashboard requires admin privileges
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Products -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">💊 Enhanced Products</h4>
+                    <span class="badge bg-secondary">Live</span>
+                </div>
+                <p class="text-muted">Real-time product status with medical properties and tracking.</p>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-secondary" id="products-total">-</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center">
+                            <div class="stat-number text-info" id="products-prescription">-</div>
+                            <div class="stat-label">Need Prescription</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary flex-fill" disabled>
+                        <i class="fas fa-lock me-2"></i>Admin Only
+                    </button>
+                    <button class="test-button" onclick="refreshProductStatus()">
+                        <i class="fas fa-sync me-2"></i>Refresh
+                    </button>
+                </div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Enhanced Products Dashboard requires admin privileges
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Updates Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="feature-card">
+                <h4 class="mb-3">
+                    <span class="live-indicator"></span>
+                    Live Updates
+                </h4>
+                <div id="live-updates" class="border rounded p-3" style="height: 200px; overflow-y: auto; background-color: #f8f9fa;">
+                    <div class="text-muted text-center">Live updates will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Real-time updates
+    function updateLiveData() {
+        // Update prescription stats
+        fetch('/RealtimeMonitoring/GetPrescriptionUpdates')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('prescription-total').textContent = data.length;
+                document.getElementById('prescription-pending').textContent = data.filter(p => p.status === 'Pending').length;
+            });
+
+        // Update inventory alerts
+        fetch('/RealtimeMonitoring/GetInventoryAlerts')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('inventory-alerts').textContent = data.length;
+            });
+
+        // Update product status
+        fetch('/RealtimeMonitoring/GetProductStatus')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('inventory-total').textContent = data.length;
+                document.getElementById('products-total').textContent = data.length;
+                document.getElementById('products-prescription').textContent = data.filter(p => p.requiresPrescription).length;
+            });
+    }
+
+    // Test functions
+    function createTestPrescription() {
+        fetch('/RealtimeMonitoring/CreateTestPrescription', { method: 'POST' })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    addLiveUpdate('✅ Test prescription created successfully!');
+                    updateLiveData();
+                } else {
+                    addLiveUpdate('❌ Error creating test prescription: ' + data.error);
+                }
+            });
+    }
+
+    function generateTestAlert() {
+        fetch('/RealtimeMonitoring/GenerateTestAlert', { method: 'POST' })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    addLiveUpdate('⚠️ Test inventory alert generated!');
+                    updateLiveData();
+                } else {
+                    addLiveUpdate('❌ Error generating test alert: ' + data.error);
+                }
+            });
+    }
+
+    function testMedicineInteraction() {
+        const medicines = ['Warfarin', 'Aspirin', 'Ibuprofen'];
+        fetch('/RealtimeMonitoring/CheckMedicineInteractions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(medicines)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.hasInteractions) {
+                addLiveUpdate(`⚠️ Found ${data.interactions.length} medicine interactions (Risk: ${data.overallRisk})`);
+            } else {
+                addLiveUpdate('✅ No medicine interactions found for test medicines');
+            }
+        });
+    }
+
+    function refreshProductStatus() {
+        updateLiveData();
+        addLiveUpdate('🔄 Product status refreshed');
+    }
+
+    function addLiveUpdate(message) {
+        const updatesDiv = document.getElementById('live-updates');
+        const timestamp = new Date().toLocaleTimeString();
+        const updateElement = document.createElement('div');
+        updateElement.innerHTML = `<small class="text-muted">[${timestamp}]</small> ${message}`;
+        updateElement.className = 'mb-2';
+        updatesDiv.insertBefore(updateElement, updatesDiv.firstChild);
+        
+        // Keep only last 10 updates
+        while (updatesDiv.children.length > 10) {
+            updatesDiv.removeChild(updatesDiv.lastChild);
+        }
+    }
+
+    // Initialize and start real-time updates
+    document.addEventListener('DOMContentLoaded', function() {
+        updateLiveData();
+        setInterval(updateLiveData, 5000); // Update every 5 seconds
+        
+        addLiveUpdate('🚀 Real-time monitoring dashboard initialized');
+    });
+</script>

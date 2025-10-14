@@ -1,0 +1,43 @@
+@model List<Project.Models.ReturnRequest>
+
+@{
+    ViewData["Title"] = "Return Requests";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">Return Requests</h2>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Store</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Reviewed</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Id</td>
+                    <td>@r.Order?.OrderNumber</td>
+                    <td>@r.Order?.CustomerEmail</td>
+                    <td>@r.Order?.ShopKeeper?.StoreName</td>
+                    <td>@r.Reason</td>
+                    <td>@r.Status</td>
+                    <td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@(r.ReviewedAt.HasValue ? r.ReviewedAt.Value.ToString("yyyy-MM-dd HH:mm") : "-")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

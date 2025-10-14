@@ -1,0 +1,225 @@
+@model Project.Models.MedicalStoreRegistration
+
+@{
+    var latest = ViewBag.LatestRegistration as Project.Models.MedicalStoreRegistration;
+}
+
+@if (latest != null)
+{
+    // Status message
+    if (latest.Status == "Pending")
+    {
+        <div class="alert mt-4 alert-warning">
+            <h5><i class="bi bi-clock me-2"></i>Status: Pending Review</h5>
+            <p>Your medical store registration is under review. We will contact you once it's approved.</p>
+        </div>
+    }
+    else if (latest.Status == "Approved")
+    {
+        <div class="alert mt-4 alert-success">
+            <h5><i class="bi bi-check-circle me-2"></i>Status: Approved</h5>
+            <p>Congratulations! Your medical store registration has been approved. You can now start using our platform.</p>
+        </div>
+    }
+    else if (latest.Status == "Rejected")
+    {
+        <div class="alert mt-4 alert-danger">
+            <h5><i class="bi bi-x-circle me-2"></i>Status: Rejected</h5>
+            <p>Your registration has been rejected. You may submit a new application with updated information.</p>
+            @if (!string.IsNullOrEmpty(latest.ReviewNotes))
+            {
+                <p><strong>Reason:</strong> @latest.ReviewNotes</p>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert mt-4 alert-secondary">
+            <h5><i class="bi bi-info-circle me-2"></i>Status: @latest.Status</h5>
+            <p>Status information is unavailable.</p>
+        </div>
+    }
+    
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-auto">
+                <div class="card mb-3" style="max-width: 800px;">
+                    <div class="card-header text-white" style="background: linear-gradient(135deg, #049EBB 0%, #20B2D3 100%);">
+                        <h5 class="card-title mb-0"><i class="bi bi-building me-2"></i>Medical Store Registration - ID @latest.Id</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row gy-3">
+                            <div class="col-md-6"><strong>Store Name:</strong><p class="mb-0">@latest.StoreName</p></div>
+                            <div class="col-md-6"><strong>Owner Name:</strong><p class="mb-0">@latest.OwnerName</p></div>
+                            <div class="col-md-6"><strong>Email:</strong><p class="mb-0">@latest.Email</p></div>
+                            <div class="col-md-6"><strong>Phone:</strong><p class="mb-0">@latest.Phone</p></div>
+                            <div class="col-md-12"><strong>Address:</strong><p class="mb-0">@latest.Address, @latest.City, @latest.State - @latest.Pincode</p></div>
+                            <div class="col-md-6"><strong>License Number:</strong><p class="mb-0">@latest.LicenseNumber</p></div>
+                            <div class="col-md-6"><strong>GST Number:</strong><p class="mb-0">@latest.GstNumber</p></div>
+                            <div class="col-md-6"><strong>Business Type:</strong><p class="mb-0">@latest.BusinessType</p></div>
+                            <div class="col-md-6"><strong>Years in Business:</strong><p class="mb-0">@(latest.YearsInBusiness?.ToString() ?? "N/A")</p></div>
+                            <div class="col-md-6"><strong>Number of Employees:</strong><p class="mb-0">@(latest.NumberOfEmployees?.ToString() ?? "N/A")</p></div>
+                            <div class="col-md-6"><strong>Annual Turnover:</strong><p class="mb-0">@(latest.AnnualTurnover?.ToString("C") ?? "N/A")</p></div>
+                            <div class="col-md-12"><strong>Specialization:</strong><p class="mb-0">@(latest.Specialization ?? "N/A")</p></div>
+                            <div class="col-md-6"><strong>Submitted:</strong><p class="mb-0">@latest.SubmittedAt.ToString("yyyy-MM-dd HH:mm")</p></div>
+                            <div class="col-md-6"><strong>Status:</strong><p class="mb-0">@latest.Status</p></div>
+                            @if (!string.IsNullOrEmpty(latest.AdditionalInfo))
+                            {
+                                <div class="col-12"><strong>Additional Information:</strong><p class="mb-0">@latest.AdditionalInfo</p></div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    // Show registration form if no previous registration
+    <main class="main">
+        <section class="medical-store-registration section mt-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card shadow-lg">
+                            <div class="card-header text-center" style="background: linear-gradient(135deg, #049EBB 0%, #20B2D3 100%); color: white;">
+                                <h2 class="mb-0"><i class="bi bi-building me-2"></i>Medical Store Registration</h2>
+                                <p class="mb-0 mt-2">Join our platform and start selling your medical products</p>
+                            </div>
+                            <div class="card-body p-4">
+                                <form asp-action="MedicalStoreRegistration" method="post" enctype="multipart/form-data">
+                                    <div class="row">
+                                        <!-- Store Information -->
+                                        <div class="col-12">
+                                            <h5 class="text-primary mb-3"><i class="bi bi-shop me-2"></i>Store Information</h5>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="StoreName" class="form-label">Store Name *</label>
+                                            <input asp-for="StoreName" class="form-control" placeholder="Enter your store name" required />
+                                            <span asp-validation-for="StoreName" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="OwnerName" class="form-label">Owner Name *</label>
+                                            <input asp-for="OwnerName" class="form-control" placeholder="Enter owner's full name" required />
+                                            <span asp-validation-for="OwnerName" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="Email" class="form-label">Email Address *</label>
+                                            <input asp-for="Email" type="email" class="form-control" placeholder="Enter email address" required />
+                                            <span asp-validation-for="Email" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="Phone" class="form-label">Phone Number *</label>
+                                            <input asp-for="Phone" class="form-control" placeholder="Enter phone number" required />
+                                            <span asp-validation-for="Phone" class="text-danger"></span>
+                                        </div>
+
+                                        <!-- Address Information -->
+                                        <div class="col-12 mt-4">
+                                            <h5 class="text-primary mb-3"><i class="bi bi-geo-alt me-2"></i>Address Information</h5>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label asp-for="Address" class="form-label">Store Address *</label>
+                                            <textarea asp-for="Address" class="form-control" rows="3" placeholder="Enter complete store address" required></textarea>
+                                            <span asp-validation-for="Address" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label asp-for="City" class="form-label">City *</label>
+                                            <input asp-for="City" class="form-control" placeholder="Enter city" required />
+                                            <span asp-validation-for="City" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label asp-for="State" class="form-label">State *</label>
+                                            <input asp-for="State" class="form-control" placeholder="Enter state" required />
+                                            <span asp-validation-for="State" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label asp-for="Pincode" class="form-label">Pincode *</label>
+                                            <input asp-for="Pincode" class="form-control" placeholder="Enter pincode" required />
+                                            <span asp-validation-for="Pincode" class="text-danger"></span>
+                                        </div>
+
+                                        <!-- Business Information -->
+                                        <div class="col-12 mt-4">
+                                            <h5 class="text-primary mb-3"><i class="bi bi-briefcase me-2"></i>Business Information</h5>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="LicenseNumber" class="form-label">Drug License Number *</label>
+                                            <input asp-for="LicenseNumber" class="form-control" placeholder="Enter drug license number" required />
+                                            <span asp-validation-for="LicenseNumber" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="GstNumber" class="form-label">GST Number *</label>
+                                            <input asp-for="GstNumber" class="form-control" placeholder="Enter GST number" required />
+                                            <span asp-validation-for="GstNumber" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="BusinessType" class="form-label">Business Type *</label>
+                                            <select asp-for="BusinessType" class="form-control" required>
+                                                <option value="">Select Business Type</option>
+                                                <option value="Retail Pharmacy">Retail Pharmacy</option>
+                                                <option value="Wholesale Pharmacy">Wholesale Pharmacy</option>
+                                                <option value="Hospital Pharmacy">Hospital Pharmacy</option>
+                                                <option value="Online Pharmacy">Online Pharmacy</option>
+                                                <option value="Medical Equipment Store">Medical Equipment Store</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <span asp-validation-for="BusinessType" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="YearsInBusiness" class="form-label">Years in Business</label>
+                                            <input asp-for="YearsInBusiness" type="number" class="form-control" placeholder="Enter years in business" min="0" />
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="NumberOfEmployees" class="form-label">Number of Employees</label>
+                                            <input asp-for="NumberOfEmployees" type="number" class="form-control" placeholder="Enter number of employees" min="1" />
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="AnnualTurnover" class="form-label">Annual Turnover (₹)</label>
+                                            <input asp-for="AnnualTurnover" type="number" class="form-control" placeholder="Enter annual turnover" min="0" step="0.01" />
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label asp-for="Specialization" class="form-label">Specialization</label>
+                                            <input asp-for="Specialization" class="form-control" placeholder="e.g., Cardiology, Pediatrics, General Medicine" />
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label asp-for="AdditionalInfo" class="form-label">Additional Information</label>
+                                            <textarea asp-for="AdditionalInfo" class="form-control" rows="4" placeholder="Any additional information about your store"></textarea>
+                                        </div>
+
+                                        <!-- Document Upload -->
+                                        <div class="col-12 mt-4">
+                                            <h5 class="text-primary mb-3"><i class="bi bi-file-earmark me-2"></i>Document Upload</h5>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Drug License Document *</label>
+                                            <input type="file" name="licenseFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required />
+                                            <div class="form-text">Upload scanned copy of drug license (PDF, JPG, PNG)</div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">GST Certificate *</label>
+                                            <input type="file" name="gstFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required />
+                                            <div class="form-text">Upload GST certificate (PDF, JPG, PNG)</div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Business Registration Document</label>
+                                            <input type="file" name="businessFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                                            <div class="form-text">Upload business registration document (PDF, JPG, PNG)</div>
+                                        </div>
+
+                                        <div class="col-12 mt-4 text-center">
+                                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                                <i class="bi bi-send me-2"></i>Submit Registration
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+}

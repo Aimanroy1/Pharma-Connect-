@@ -1,0 +1,317 @@
+@{
+    ViewData["Title"] = "Real-Time Features - InnovaMedix Pharmaceuticals";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .feature-hero {
+        background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%);
+        color: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .feature-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(4, 158, 187, 0.2);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        color: white;
+    }
+    
+    .live-badge {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+    
+    .test-button {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .test-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .dashboard-button {
+        background: linear-gradient(135deg, #049EBB 0%, #036B8A 100%);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        margin-left: 10px;
+    }
+    
+    .dashboard-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(4, 158, 187, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <!-- Hero Section -->
+    <div class="feature-hero">
+        <h1 class="display-4 mb-3">🚀 Real-Time Features Dashboard</h1>
+        <p class="lead mb-4">Experience your medical store management system's winning features in real-time</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="@Url.Action("Index", "RealtimeMonitoring")" class="btn btn-light btn-lg">
+                <i class="fas fa-tachometer-alt me-2"></i>Live Dashboard
+            </a>
+            <a href="@Url.Action("Index", "TestNewFeatures")" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-flask me-2"></i>Test Features
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="row">
+        <!-- Prescription Management -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-prescription-bottle-alt"></i>
+                </div>
+                <div class="live-badge">LIVE</div>
+                <h4 class="mb-3">📋 Prescription Management</h4>
+                <p class="text-muted mb-4">
+                    Real-time prescription upload, verification, and tracking system with professional doctor license validation.
+                </p>
+                <div class="mb-4">
+                    <h6>✅ Real-Time Features:</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Live prescription uploads</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Real-time status tracking</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Doctor verification system</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Email notifications</li>
+                    </ul>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("PrescriptionDashboard", "RealtimeMonitoring")" class="dashboard-button">
+                        <i class="fas fa-eye me-2"></i>Live Dashboard
+                    </a>
+                    <a href="@Url.Action("TestPrescription", "TestNewFeatures")" class="test-button">
+                        <i class="fas fa-flask me-2"></i>Test Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medicine Interaction Checker -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="live-badge">LIVE</div>
+                <h4 class="mb-3">⚠️ Medicine Interaction Checker</h4>
+                <p class="text-muted mb-4">
+                    Real-time drug interaction safety checking with severity levels and clinical recommendations.
+                </p>
+                <div class="mb-4">
+                    <h6>✅ Real-Time Features:</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Instant interaction checking</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Severity level classification</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Clinical evidence database</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Safety recommendations</li>
+                    </ul>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("MedicineInteractionDashboard", "RealtimeMonitoring")" class="dashboard-button">
+                        <i class="fas fa-eye me-2"></i>Live Dashboard
+                    </a>
+                    <a href="@Url.Action("TestMedicineInteraction", "TestNewFeatures")" class="test-button">
+                        <i class="fas fa-flask me-2"></i>Test Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Management -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-warehouse"></i>
+                </div>
+                <div class="live-badge">LIVE</div>
+                <h4 class="mb-3">📊 Inventory Management</h4>
+                <p class="text-muted mb-4">
+                    Real-time stock monitoring, expiry alerts, and smart inventory management with automated notifications.
+                </p>
+                <div class="mb-4">
+                    <h6>✅ Real-Time Features:</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Live stock monitoring</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Expiry date alerts</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Low stock notifications</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Automated reporting</li>
+                    </ul>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("InventoryDashboard", "RealtimeMonitoring")" class="dashboard-button">
+                        <i class="fas fa-eye me-2"></i>Live Dashboard
+                    </a>
+                    <a href="@Url.Action("TestInventoryAlert", "TestNewFeatures")" class="test-button">
+                        <i class="fas fa-flask me-2"></i>Test Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Products -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <div class="live-badge">LIVE</div>
+                <h4 class="mb-3">💊 Enhanced Products</h4>
+                <p class="text-muted mb-4">
+                    Real-time product status with medical properties, batch tracking, and prescription requirements.
+                </p>
+                <div class="mb-4">
+                    <h6>✅ Real-Time Features:</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Live product status</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Batch number tracking</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Expiry monitoring</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Prescription flags</li>
+                    </ul>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("EnhancedProductsDashboard", "RealtimeMonitoring")" class="dashboard-button">
+                        <i class="fas fa-eye me-2"></i>Live Dashboard
+                    </a>
+                    <a href="@Url.Action("TestEnhancedProducts", "TestNewFeatures")" class="test-button">
+                        <i class="fas fa-flask me-2"></i>Test Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="feature-card text-center">
+                <h3 class="mb-4">🎯 Quick Access to All Features</h3>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("Index", "RealtimeMonitoring")" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-tachometer-alt me-2"></i>Live Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("Index", "TestNewFeatures")" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-flask me-2"></i>Test Features
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("Index", "Admin")" class="btn btn-warning btn-lg w-100">
+                            <i class="fas fa-cog me-2"></i>Admin Panel
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("Index", "ShopKeeper")" class="btn btn-info btn-lg w-100">
+                            <i class="fas fa-store me-2"></i>Store Panel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Use Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="feature-card">
+                <h3 class="mb-4">📖 How to Check Features in Real-Time</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>🔍 For Prescription Management:</h5>
+                        <ol>
+                            <li>Go to <strong>Live Dashboard</strong> → <strong>Prescription Management</strong></li>
+                            <li>Click <strong>"Create Test Prescription"</strong> to see real-time updates</li>
+                            <li>Watch the live updates section for instant notifications</li>
+                            <li>Use the <strong>"Test Features"</strong> section to verify functionality</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>⚠️ For Medicine Interactions:</h5>
+                        <ol>
+                            <li>Go to <strong>Live Dashboard</strong> → <strong>Medicine Interaction Checker</strong></li>
+                            <li>Enter medicine names (e.g., "Warfarin, Aspirin")</li>
+                            <li>Click <strong>"Check Interactions"</strong> for instant results</li>
+                            <li>See real-time risk assessment and recommendations</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <h5>📊 For Inventory Management:</h5>
+                        <ol>
+                            <li>Go to <strong>Live Dashboard</strong> → <strong>Inventory Management</strong></li>
+                            <li>Click <strong>"Generate Test Alert"</strong> to create alerts</li>
+                            <li>Monitor real-time stock levels and expiry dates</li>
+                            <li>View active alerts and resolution status</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>💊 For Enhanced Products:</h5>
+                        <ol>
+                            <li>Go to <strong>Live Dashboard</strong> → <strong>Enhanced Products</strong></li>
+                            <li>Click <strong>"Refresh"</strong> to see real-time product status</li>
+                            <li>View medical properties, batch numbers, and expiry dates</li>
+                            <li>Check prescription requirements and stock status</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

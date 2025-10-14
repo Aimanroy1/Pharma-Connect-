@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Test Medicine Interaction System";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-warning text-white">
+                    <h2 class="mb-0">⚠️ Medicine Interaction Checker Test</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-@(ViewBag.InteractionStatus.Contains("✅") ? "success" : "danger")">
+                        <h5>@ViewBag.InteractionStatus</h5>
+                        @if (ViewBag.InteractionCount != null)
+                        {
+                            <p><strong>Total Interactions:</strong> @ViewBag.InteractionCount</p>
+                        }
+                    </div>
+
+                    @if (ViewBag.SampleInteractions != null && ViewBag.SampleInteractions.Count > 0)
+                    {
+                        <div class="mt-4">
+                            <h5>📋 Sample Medicine Interactions:</h5>
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Medicine 1</th>
+                                            <th>Medicine 2</th>
+                                            <th>Interaction Type</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var interaction in ViewBag.SampleInteractions)
+                                        {
+                                            <tr>
+                                                <td>@interaction.Medicine1Name</td>
+                                                <td>@interaction.Medicine2Name</td>
+                                                <td>
+                                                    <span class="badge bg-@(interaction.InteractionType == "Severe" ? "danger" : interaction.InteractionType == "Moderate" ? "warning" : "info")">
+                                                        @interaction.InteractionType
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>✅ Features Implemented:</h5>
+                            <ul>
+                                <li>Real-time interaction checking</li>
+                                <li>Severity level classification</li>
+                                <li>Clinical evidence tracking</li>
+                                <li>Safety recommendations</li>
+                                <li>Sample interaction database</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>🎯 Winning Points:</h5>
+                            <ul>
+                                <li>Patient safety prioritization</li>
+                                <li>Professional medical credibility</li>
+                                <li>Legal protection against interactions</li>
+                                <li>Competitive advantage in safety</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Test Menu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

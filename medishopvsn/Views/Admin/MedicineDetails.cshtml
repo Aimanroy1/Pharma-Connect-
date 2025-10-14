@@ -1,0 +1,237 @@
+@model Project.Models.Product
+
+@{
+    ViewData["Title"] = "Medicine Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Header Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="header-title">
+                            <i class="bi bi-info-circle me-2"></i>Medicine Details
+                        </h4>
+                        <p class="text-muted mb-0">Complete information about the medicine</p>
+                    </div>
+                    <div class="col-auto">
+                        <a asp-action="AllMedicines" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Back to All Medicines
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Medicine Information -->
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Medicine Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="@Model.Image" alt="@Model.Name" class="img-fluid rounded shadow" style="max-height: 400px; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary mb-3">@Model.Name</h2>
+                        
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            <div class="mb-4">
+                                <h6 class="text-muted">Description:</h6>
+                                <p class="lead">@Model.Description</p>
+                            </div>
+                        }
+                        
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-grid text-primary fs-4"></i>
+                                        <h6 class="mt-2">Category</h6>
+                                        <span class="badge bg-info fs-6">@Model.Categories.Name</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-currency-dollar text-success fs-4"></i>
+                                        <h6 class="mt-2">Price</h6>
+                                        <span class="text-success fw-bold fs-5">$@Model.Price.ToString("N2")</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-box text-warning fs-4"></i>
+                                        <h6 class="mt-2">Stock Quantity</h6>
+                                        <span class="badge @(Model.StockQuantity > 10 ? "bg-success" : Model.StockQuantity > 0 ? "bg-warning" : "bg-danger") fs-6">
+                                            @Model.StockQuantity
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-toggle-on text-info fs-4"></i>
+                                        <h6 class="mt-2">Status</h6>
+                                        <span class="badge @(Model.IsActive ? "bg-success" : "bg-danger") fs-6">
+                                            @(Model.IsActive ? "Active" : "Inactive")
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Store Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Store Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Store Name:</strong>
+                    <p class="mb-0">@Model.ShopKeeper?.StoreName</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Owner:</strong>
+                    <p class="mb-0">@Model.ShopKeeper?.OwnerName</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Email:</strong>
+                    <p class="mb-0">@Model.ShopKeeper?.Email</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Phone:</strong>
+                    <p class="mb-0">@Model.ShopKeeper?.Phone</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Address:</strong>
+                    <p class="mb-0">@Model.ShopKeeper?.Address</p>
+                </div>
+                <div class="mb-3">
+                    <strong>City:</strong>
+                    <p class="mb-0">@Model.ShopKeeper?.City</p>
+                </div>
+                <div class="mb-3">
+                    <strong>License Number:</strong>
+                    <p class="mb-0">@Model.ShopKeeper?.LicenseNumber</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Store Status:</strong>
+                    <span class="badge @(Model.ShopKeeper?.Status == "Approved" ? "bg-success" : "bg-warning")">
+                        @Model.ShopKeeper?.Status
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Approval Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Approval Information</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.IsApproved)
+                {
+                    <div class="alert alert-success">
+                        <i class="bi bi-check-circle me-2"></i>
+                        <strong>Approved</strong>
+                    </div>
+                    
+                    @if (Model.ApprovedAt.HasValue)
+                    {
+                        <div class="mb-3">
+                            <strong>Approved On:</strong>
+                            <p class="mb-0">@Model.ApprovedAt.Value.ToString("MMMM dd, yyyy 'at' h:mm tt")</p>
+                        </div>
+                    }
+                    
+                    @if (Model.ApprovedByAdmin != null)
+                    {
+                        <div class="mb-3">
+                            <strong>Approved By:</strong>
+                            <p class="mb-0">@Model.ApprovedByAdmin.Email</p>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-clock me-2"></i>
+                        <strong>Pending Approval</strong>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.RejectionReason))
+                    {
+                        <div class="mb-3">
+                            <strong>Rejection Reason:</strong>
+                            <p class="mb-0 text-danger">@Model.RejectionReason</p>
+                        </div>
+                    }
+                }
+                
+                <div class="mb-3">
+                    <strong>Created:</strong>
+                    <p class="mb-0">@Model.CreatedAt.ToString("MMMM dd, yyyy 'at' h:mm tt")</p>
+                </div>
+                
+                @if (Model.UpdatedAt.HasValue)
+                {
+                    <div class="mb-3">
+                        <strong>Last Updated:</strong>
+                        <p class="mb-0">@Model.UpdatedAt.Value.ToString("MMMM dd, yyyy 'at' h:mm tt")</p>
+                    </div>
+                }
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    @if (!Model.IsApproved)
+                    {
+                        <a asp-action="ApproveMedicine" asp-route-id="@Model.Id" class="btn btn-success">
+                            <i class="bi bi-check-circle me-2"></i>Review & Approve
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-outline-success" disabled>
+                            <i class="bi bi-check-circle me-2"></i>Already Approved
+                        </button>
+                    }
+                    
+                    <a asp-action="AllMedicines" class="btn btn-outline-primary">
+                        <i class="bi bi-list me-2"></i>View All Medicines
+                    </a>
+                    
+                    <a asp-action="ShopKeepers" class="btn btn-outline-info">
+                        <i class="bi bi-hospital me-2"></i>View Store Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

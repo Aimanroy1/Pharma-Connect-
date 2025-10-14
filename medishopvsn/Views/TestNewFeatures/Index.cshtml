@@ -1,0 +1,126 @@
+@{
+    ViewData["Title"] = "New Features Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">🏥 InnovaMedix Pharmaceuticals - New Features Test</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Test the newly implemented winning features for your medical store management system.</p>
+                    
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>✅ Success!</strong> @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>❌ Error!</strong> @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0">📋 Prescription Management</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Test the prescription upload and verification system.</p>
+                                    <a href="@Url.Action("TestPrescription")" class="btn btn-info">
+                                        <i class="fas fa-prescription-bottle-alt me-2"></i>Test Prescriptions
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-warning text-white">
+                                    <h5 class="mb-0">⚠️ Medicine Interaction Checker</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Test the medicine interaction safety system.</p>
+                                    <a href="@Url.Action("TestMedicineInteraction")" class="btn btn-warning">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>Test Interactions
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0">📊 Inventory Management</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Test the real-time inventory alert system.</p>
+                                    <a href="@Url.Action("TestInventoryAlert")" class="btn btn-success">
+                                        <i class="fas fa-warehouse me-2"></i>Test Inventory
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-secondary text-white">
+                                    <h5 class="mb-0">💊 Enhanced Products</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Test the enhanced product model with medical properties.</p>
+                                    <a href="@Url.Action("TestEnhancedProducts")" class="btn btn-secondary">
+                                        <i class="fas fa-pills me-2"></i>Test Products
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header bg-dark text-white">
+                                    <h5 class="mb-0">🧪 Sample Data Creation</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create sample data to test the new features with realistic data.</p>
+                                    <form method="post" action="@Url.Action("CreateSampleData")">
+                                        <button type="submit" class="btn btn-dark">
+                                            <i class="fas fa-database me-2"></i>Create Sample Data
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <h5><i class="fas fa-info-circle me-2"></i>What's New?</h5>
+                                <ul class="mb-0">
+                                    <li><strong>Prescription Management:</strong> Upload, verify, and track prescriptions</li>
+                                    <li><strong>Medicine Interaction Checker:</strong> Safety alerts for drug interactions</li>
+                                    <li><strong>Real-time Inventory:</strong> Smart alerts for stock and expiry</li>
+                                    <li><strong>Enhanced Products:</strong> Medical properties and batch tracking</li>
+                                    <li><strong>Professional Emails:</strong> Automated notifications for all events</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

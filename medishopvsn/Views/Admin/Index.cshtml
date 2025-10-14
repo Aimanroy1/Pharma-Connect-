@@ -1,0 +1,195 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@using Microsoft.EntityFrameworkCore
+@inject Project.Data.CandidateContext _context
+
+<section id="dashboard" class="dashboard section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="animate-fadeInDown animate-delay-200">Dashboard</h2>
+        <p class="animate-fadeInUp animate-delay-300">Overview of InnovaMedix Pharmora</p>
+
+        <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-400" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Medical Stores</h4>
+                    <p class="metric">@ViewBag.DashboardData.ShopKeepersCount</p>
+                    <a asp-controller="Admin" asp-action="ShopKeepers" class="btn btn-outline-primary btn-enhanced hover-lift">Manage Stores</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-450" data-aos="fade-up" data-aos-delay="225">
+                    <h4>Pending Medicine Approvals</h4>
+                    <p class="metric">@_context.Products.Count(p => !p.IsApproved)</p>
+                    <a asp-controller="Admin" asp-action="MedicineApprovals" class="btn btn-outline-warning btn-enhanced hover-lift">Review Medicines</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-500" data-aos="fade-up" data-aos-delay="250">
+                    <h4>Approved Medicines</h4>
+                    <p class="metric">@_context.Products.Count(p => p.IsApproved)</p>
+                    <a asp-controller="Admin" asp-action="AllMedicines" class="btn btn-outline-success btn-enhanced hover-lift">View All Medicines</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-500" data-aos="fade-up" data-aos-delay="250">
+                    <h4>Total Quotes</h4>
+                    <p class="metric">@ViewBag.DashboardData.QuotesCount</p>
+                    <a asp-controller="Admin" asp-action="quotes" class="btn btn-outline-primary btn-enhanced hover-lift">View Quotes</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-600" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Total Messages</h4>
+                    <p class="metric">@ViewBag.DashboardData.ContactsCount</p>
+                    <a asp-controller="Admin" asp-action="ContactUs" class="btn btn-outline-primary btn-enhanced hover-lift">View Messages</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-700" data-aos="fade-up" data-aos-delay="350">
+                    <h4>Total Users</h4>
+                    <p class="metric">@ViewBag.DashboardData.CandidatesCount</p>
+                    <a asp-controller="Admin" asp-action="UserView" class="btn btn-outline-primary btn-enhanced hover-lift">View Users</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-800" data-aos="fade-up" data-aos-delay="400">
+                    <h4>Store Registrations</h4>
+                    <p class="metric">@ViewBag.DashboardData.MedicalStoreRegistrationsCount</p>
+                    <a asp-controller="Admin" asp-action="MedicalStoreRegistrations" class="btn btn-outline-primary btn-enhanced hover-lift">View Registrations</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-900" data-aos="fade-up" data-aos-delay="450">
+                    <h4>Total Admins</h4>
+                    <p class="metric">@ViewBag.DashboardData.SubAdminsCount</p>
+                    <a asp-controller="Admin" asp-action="ManageAdmins" class="btn btn-outline-primary btn-enhanced hover-lift">View Admins</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="animate-fadeInDown animate-delay-1000">Quick Actions</h3>
+            </div>
+        </div>
+
+        <div class="row gy-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-1100" data-aos="fade-up" data-aos-delay="500">
+                    <div class="text-center">
+                        <i class="bi bi-hospital text-primary fs-1 mb-3"></i>
+                        <h5>Manage Medical Stores</h5>
+                        <p class="text-muted">Approve or reject medical store registrations</p>
+                        <a asp-controller="Admin" asp-action="ShopKeepers" class="btn btn-primary btn-enhanced hover-lift">Manage Stores</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-1200" data-aos="fade-up" data-aos-delay="550">
+                    <div class="text-center">
+                        <i class="bi bi-check-circle text-warning fs-1 mb-3"></i>
+                        <h5>Review Medicines</h5>
+                        <p class="text-muted">Approve or reject medicines from stores</p>
+                        <a asp-controller="Admin" asp-action="MedicineApprovals" class="btn btn-warning btn-enhanced hover-lift">Review Medicines</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-1300" data-aos="fade-up" data-aos-delay="600">
+                    <div class="text-center">
+                        <i class="bi bi-box-seam text-success fs-1 mb-3"></i>
+                        <h5>All Medicines</h5>
+                        <p class="text-muted">View and manage all approved medicines</p>
+                        <a asp-controller="Admin" asp-action="AllMedicines" class="btn btn-success btn-enhanced hover-lift">View All</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="dashboard-card card-enhanced hover-lift animate-fadeInUp animate-delay-1400" data-aos="fade-up" data-aos-delay="650">
+                    <div class="text-center">
+                        <i class="bi bi-person-plus text-info fs-1 mb-3"></i>
+                        <h5>Manage Admins</h5>
+                        <p class="text-muted">Add or remove admin accounts</p>
+                        <a asp-controller="Admin" asp-action="ManageAdmins" class="btn btn-info btn-enhanced hover-lift">Manage Admins</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="row mt-5">
+            <div class="col-lg-6">
+                <div class="dashboard-card card-enhanced animate-fadeInLeft animate-delay-1500" data-aos="fade-right" data-aos-delay="700">
+                    <h4 class="mb-4">Recent Store Registrations</h4>
+                    @{
+                        var recentStores = _context.ShopKeepers.OrderByDescending(s => s.CreatedAt).Take(5).ToList();
+                    }
+                    @if (recentStores.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var store in recentStores)
+                            {
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@store.StoreName</strong>
+                                        <br><small class="text-muted">@store.OwnerName</small>
+                                    </div>
+                                    <span class="badge @(store.Status == "Approved" ? "bg-success" : "bg-warning")">@store.Status</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No recent store registrations.</p>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="dashboard-card card-enhanced animate-fadeInRight animate-delay-1600" data-aos="fade-left" data-aos-delay="750">
+                    <h4 class="mb-4">Recent Medicine Submissions</h4>
+                    @{
+                        var recentMedicines = _context.Products.Include(p => p.ShopKeeper).OrderByDescending(p => p.CreatedAt).Take(5).ToList();
+                    }
+                    @if (recentMedicines.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var medicine in recentMedicines)
+                            {
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@medicine.Name</strong>
+                                        <br><small class="text-muted">@medicine.ShopKeeper?.StoreName</small>
+                                    </div>
+                                    <span class="badge @(medicine.IsApproved ? "bg-success" : "bg-warning")">
+                                        @(medicine.IsApproved ? "Approved" : "Pending")
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No recent medicine submissions.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

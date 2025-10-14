@@ -1,0 +1,227 @@
+@model IEnumerable<Project.Models.Product>
+
+@{
+    ViewData["Title"] = "All Medicines";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Header Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="header-title">
+                            <i class="bi bi-box-seam me-2"></i>All Medicines
+                        </h4>
+                        <p class="text-muted mb-0">Complete list of all medicines from all medical stores</p>
+                    </div>
+                    <div class="col-auto">
+                        <div class="d-flex gap-2">
+                            <span class="badge bg-success">@Model.Count(m => m.IsApproved) Approved</span>
+                            <span class="badge bg-warning">@Model.Count(m => !m.IsApproved) Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Options -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-3">
+                        <label class="form-label">Filter by Status:</label>
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Medicines</option>
+                            <option value="approved">Approved Only</option>
+                            <option value="pending">Pending Only</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Filter by Store:</label>
+                        <select class="form-select" id="storeFilter">
+                            <option value="">All Stores</option>
+                            @foreach (var store in Model.Select(m => m.ShopKeeper?.StoreName).Distinct().Where(s => !string.IsNullOrEmpty(s)))
+                            {
+                                <option value="@store">@store</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Search Medicine:</label>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search by name...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div>
+                            <button class="btn btn-outline-secondary" onclick="clearFilters()">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Clear Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Medicines Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="medicinesTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th><i class="bi bi-image me-1"></i>Image</th>
+                                <th><i class="bi bi-tag me-1"></i>Medicine Name</th>
+                                <th><i class="bi bi-hospital me-1"></i>Store</th>
+                                <th><i class="bi bi-grid me-1"></i>Category</th>
+                                <th><i class="bi bi-currency-dollar me-1"></i>Price</th>
+                                <th><i class="bi bi-box me-1"></i>Stock</th>
+                                <th><i class="bi bi-check-circle me-1"></i>Status</th>
+                                <th><i class="bi bi-calendar me-1"></i>Created</th>
+                                <th><i class="bi bi-gear me-1"></i>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var medicine in Model)
+                            {
+                                <tr data-status="@(medicine.IsApproved ? "approved" : "pending")" data-store="@medicine.ShopKeeper?.StoreName" data-name="@medicine.Name.ToLower()">
+                                    <td>
+                                        <img src="@medicine.Image" alt="@medicine.Name" class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <strong>@medicine.Name</strong>
+                                            @if (!string.IsNullOrEmpty(medicine.Description))
+                                            {
+                                                <br><small class="text-muted">@(medicine.Description.Length > 50 ? medicine.Description.Substring(0, 50) + "..." : medicine.Description)</small>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <strong>@medicine.ShopKeeper?.StoreName</strong>
+                                            <br><small class="text-muted">@medicine.ShopKeeper?.OwnerName</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">@medicine.Categories.Name</span>
+                                    </td>
+                                    <td>
+                                        <strong class="text-success">$@medicine.Price.ToString("N2")</strong>
+                                    </td>
+                                    <td>
+                                        @if (medicine.StockQuantity > 10)
+                                        {
+                                            <span class="badge bg-success">@medicine.StockQuantity</span>
+                                        }
+                                        else if (medicine.StockQuantity > 0)
+                                        {
+                                            <span class="badge bg-warning">@medicine.StockQuantity</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Out of Stock</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (medicine.IsApproved)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle me-1"></i>Approved
+                                            </span>
+                                            @if (medicine.ApprovedAt.HasValue)
+                                            {
+                                                <br><small class="text-muted">@medicine.ApprovedAt.Value.ToString("MMM dd, yyyy")</small>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">
+                                                <i class="bi bi-clock me-1"></i>Pending
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@medicine.CreatedAt.ToString("MMM dd, yyyy")</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            @if (!medicine.IsApproved)
+                                            {
+                                                <a asp-action="ApproveMedicine" asp-route-id="@medicine.Id" class="btn btn-sm btn-outline-primary" title="Review & Approve">
+                                                    <i class="bi bi-check-circle"></i>
+                                                </a>
+                                            }
+                                            <a asp-action="MedicineDetails" asp-route-id="@medicine.Id" class="btn btn-sm btn-outline-info" title="View Details">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Filter functionality
+        document.getElementById('statusFilter').addEventListener('change', filterTable);
+        document.getElementById('storeFilter').addEventListener('change', filterTable);
+        document.getElementById('searchInput').addEventListener('input', filterTable);
+
+        function filterTable() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const storeFilter = document.getElementById('storeFilter').value;
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            
+            const rows = document.querySelectorAll('#medicinesTable tbody tr');
+            
+            rows.forEach(row => {
+                const status = row.getAttribute('data-status');
+                const store = row.getAttribute('data-store');
+                const name = row.getAttribute('data-name');
+                
+                let showRow = true;
+                
+                // Status filter
+                if (statusFilter && status !== statusFilter) {
+                    showRow = false;
+                }
+                
+                // Store filter
+                if (storeFilter && store !== storeFilter) {
+                    showRow = false;
+                }
+                
+                // Search filter
+                if (searchInput && !name.includes(searchInput)) {
+                    showRow = false;
+                }
+                
+                row.style.display = showRow ? '' : 'none';
+            });
+        }
+
+        function clearFilters() {
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('storeFilter').value = '';
+            document.getElementById('searchInput').value = '';
+            filterTable();
+        }
+    </script>
+}

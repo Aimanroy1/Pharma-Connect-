@@ -1,0 +1,359 @@
+@model Project.Models.Order
+@inject Project.Services.QRCodeService QRCodeService
+
+@{
+    ViewData["Title"] = "Invoice - " + Model.OrderNumber;
+    Layout = null; // No layout for printing
+    
+    // Generate QR code data with error handling
+    string qrData = "";
+    string qrCodeBase64 = "";
+    
+    try
+    {
+        if (Model?.ShopKeeper != null && Model.OrderItems?.Any() == true)
+        {
+            qrData = QRCodeService.GenerateQRCodeData(Model, Model.ShopKeeper, Model.OrderItems.ToList());
+            qrCodeBase64 = QRCodeService.GenerateQRCodeImageAsBase64(qrData, 300);
+        }
+        else
+        {
+            // Fallback QR code with basic order info
+            qrCodeBase64 = QRCodeService.GenerateTestQRCode(Model?.OrderNumber ?? $"ORD-{Model?.Id:D6}");
+        }
+    }
+    catch (Exception ex)
+    {
+        // Fallback QR code in case of error
+        qrData = $"{{\"orderNumber\":\"{Model?.OrderNumber ?? "N/A"}\",\"error\":\"QR generation failed\"}}";
+        qrCodeBase64 = QRCodeService.GenerateQRCodeImageAsBase64(qrData, 300);
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice - @Model.OrderNumber</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+            color: #333;
+        }
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #049EBB;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #049EBB;
+            margin-bottom: 10px;
+        }
+        .company-tagline {
+            color: #666;
+            font-size: 14px;
+        }
+        .invoice-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .invoice-info, .customer-info {
+            flex: 1;
+        }
+        .invoice-info h3, .customer-info h3 {
+            color: #049EBB;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .info-item {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status-pending { background-color: #ffc107; color: #000; }
+        .status-confirmed { background-color: #17a2b8; color: #fff; }
+        .status-processing { background-color: #007bff; color: #fff; }
+        .status-shipped { background-color: #6c757d; color: #fff; }
+        .status-delivered { background-color: #28a745; color: #fff; }
+        .status-cancelled { background-color: #dc3545; color: #fff; }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        .items-table th,
+        .items-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .items-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #049EBB;
+        }
+        .items-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .product-info {
+            display: flex;
+            align-items: center;
+        }
+        .product-image {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .product-details {
+            flex: 1;
+        }
+        .product-name {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .product-category {
+            font-size: 12px;
+            color: #666;
+        }
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .totals-table {
+            width: 300px;
+        }
+        .totals-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .totals-table .total-row {
+            font-weight: bold;
+            background-color: #f8f9fa;
+            border-top: 2px solid #049EBB;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        .medical-store-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .medical-store-info h4 {
+            color: #049EBB;
+            margin-bottom: 10px;
+        }
+        @@media print {
+            body { margin: 0; padding: 0; }
+            .invoice-container { box-shadow: none; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="company-name">InnovaMedix Pharmaceuticals</div>
+            <div class="company-tagline">Your Trusted Medical Partner</div>
+        </div>
+
+        <!-- Invoice Details -->
+        <div class="invoice-details">
+            <div class="invoice-info">
+                <h3>Invoice Details</h3>
+                <div class="info-item"><strong>Invoice #:</strong> @Model.OrderNumber</div>
+                <div class="info-item"><strong>Date:</strong> @Model.CreatedAt.ToString("MMM dd, yyyy")</div>
+                <div class="info-item"><strong>Status:</strong> 
+                    <span class="status-badge status-@Model.Status.ToLower()">@Model.Status</span>
+                </div>
+                @if (Model.UpdatedAt.HasValue)
+                {
+                    <div class="info-item"><strong>Last Updated:</strong> @Model.UpdatedAt.Value.ToString("MMM dd, yyyy HH:mm")</div>
+                }
+            </div>
+            <div class="customer-info">
+                <h3>Bill To</h3>
+                <div class="info-item"><strong>@Model.CustomerName</strong></div>
+                <div class="info-item">@Model.CustomerEmail</div>
+                <div class="info-item">@Model.CustomerPhone</div>
+                <div class="info-item">@Model.DeliveryAddress</div>
+                <div class="info-item">@Model.City</div>
+            </div>
+        </div>
+
+        <!-- Medical Store Information -->
+        <div class="medical-store-info">
+            <h4>Medical Store Information</h4>
+            <div class="info-item"><strong>Store:</strong> @(Model.ShopKeeper?.StoreName ?? "Unknown Store")</div>
+            <div class="info-item"><strong>Owner:</strong> @(Model.ShopKeeper?.OwnerName ?? "Unknown Owner")</div>
+            <div class="info-item"><strong>Phone:</strong> @(Model.ShopKeeper?.Phone ?? "N/A")</div>
+            <div class="info-item"><strong>Address:</strong> @(Model.ShopKeeper?.Address ?? "N/A"), @(Model.ShopKeeper?.City ?? "N/A")</div>
+        </div>
+
+        <!-- Order Items -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th style="text-align: center;">Qty</th>
+                    <th style="text-align: right;">Unit Price</th>
+                    <th style="text-align: right;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>
+                            <div class="product-info">
+                                <img src="@(item.Product?.Image ?? "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0yMCAxMkMxNi42ODYzIDEyIDE0IDE0LjY4NjMgMTQgMThDMTQgMjEuMzEzNyAxNi42ODYzIDI0IDIwIDI0QzIzLjMxMzcgMjQgMjYgMjEuMzEzNyAyNiAxOEMyNiAxNC42ODYzIDIzLjMxMzcgMTIgMjAgMTJaIiBmaWxsPSIjQ0NDQ0NDIi8+CjxwYXRoIGQ9Ik0xMCAzMkMzMCAzMiAzMCAzMiAzMCAzMkgxMEMxMCAzMiAxMCAzMiAxMCAzMloiIGZpbGw9IiNDQ0NDQ0MiLz4KPC9zdmc+")" alt="@item.ProductName" class="product-image">
+                                <div class="product-details">
+                                    <div class="product-name">@item.ProductName</div>
+                                    <div class="product-category">@(item.Product?.Categories?.Name ?? "No Category")</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="text-align: center;">@item.Quantity</td>
+                        <td style="text-align: right;">$@item.UnitPrice.ToString("N2")</td>
+                        <td style="text-align: right;">$@item.TotalPrice.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="totals-section">
+            <table class="totals-table">
+                <tr>
+                    <td>Subtotal:</td>
+                    <td style="text-align: right;">$@Model.TotalAmount.ToString("N2")</td>
+                </tr>
+                <tr>
+                    <td>Tax (15%):</td>
+                    <td style="text-align: right;">$@Model.TaxAmount.ToString("N2")</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Total:</td>
+                    <td style="text-align: right;">$@Model.FinalAmount.ToString("N2")</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Notes -->
+        @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+            <div style="margin-top: 30px;">
+                <h4 style="color: #049EBB; margin-bottom: 10px;">Notes</h4>
+                <p style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 0;">@Model.Notes</p>
+            </div>
+        }
+
+        <!-- QR Code Section -->
+        <div style="margin-top: 30px; text-align: center; border-top: 2px solid #049EBB; padding-top: 20px;">
+            <h4 style="color: #049EBB; margin-bottom: 15px;">🔍 Medicine Verification QR Code</h4>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div>
+                    @if (!string.IsNullOrEmpty(qrCodeBase64))
+                    {
+                        <img src="data:image/png;base64,@qrCodeBase64" alt="QR Code for Medicine Verification" 
+                             style="width: 150px; height: 150px; border: 2px solid #049EBB; border-radius: 10px;"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div style="display: none; width: 150px; height: 150px; border: 2px solid #049EBB; border-radius: 10px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                            <div style="font-size: 12px; color: #666; text-align: center;">
+                                <div>QR Code</div>
+                                <div>Not Available</div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div style="width: 150px; height: 150px; border: 2px solid #049EBB; border-radius: 10px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                            <div style="font-size: 12px; color: #666; text-align: center;">
+                                <div>QR Code</div>
+                                <div>Generation Failed</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div style="text-align: left; max-width: 300px;">
+                    <p style="margin: 5px 0; font-size: 14px;"><strong>📱 Scan this QR code to verify:</strong></p>
+                    <ul style="margin: 10px 0; padding-left: 20px; font-size: 13px;">
+                        <li>Medicine authenticity</li>
+                        <li>Store verification</li>
+                        <li>Purchase details</li>
+                        <li>License information</li>
+                    </ul>
+                    <p style="margin: 10px 0; font-size: 12px; color: #666;">
+                        <strong>Store:</strong> @(Model.ShopKeeper?.StoreName ?? "Unknown")<br>
+                        <strong>License:</strong> @(Model.ShopKeeper?.LicenseNumber ?? "N/A")
+                    </p>
+                </div>
+            </div>
+            <p style="margin-top: 15px; font-size: 12px; color: #666;">
+                This QR code contains encrypted purchase information for medicine verification.
+            </p>
+            
+            <!-- Debug Information (remove in production) -->
+            @if (!string.IsNullOrEmpty(qrCodeBase64))
+            {
+                <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px; font-size: 10px; color: #666;">
+                    <strong>Debug Info:</strong><br>
+                    QR Method: QRCoder Library (PNG)<br>
+                    Order: @(Model?.OrderNumber ?? "N/A")<br>
+                    Store: @(Model?.ShopKeeper?.StoreName ?? "N/A")
+                </div>
+            }
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Thank you for choosing InnovaMedix Pharmaceuticals!</strong></p>
+            <p>For any queries regarding this invoice, please contact us at support@innovamedix.com</p>
+            <p>This is a computer-generated invoice and does not require a signature.</p>
+        </div>
+
+        <!-- Print Button (hidden when printing) -->
+        <div class="no-print" style="text-align: center; margin-top: 20px;">
+            <button onclick="window.print()" style="background-color: #049EBB; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                🖨️ Print Invoice
+            </button>
+            <button onclick="window.close()" style="background-color: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-left: 10px;">
+                ✕ Close
+            </button>
+        </div>
+    </div>
+</body>
+</html>

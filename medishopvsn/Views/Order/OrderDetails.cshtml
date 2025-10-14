@@ -1,0 +1,271 @@
+@model Project.Models.Order
+@inject Project.Services.QRCodeService QRCodeService
+
+@{
+    ViewData["Title"] = "Order Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    // Generate QR code for verification
+    string qrCodeBase64 = "";
+    try
+    {
+        if (Model?.ShopKeeper != null && Model.OrderItems?.Any() == true)
+        {
+            var qrData = QRCodeService.GenerateQRCodeData(Model, Model.ShopKeeper, Model.OrderItems.ToList());
+            qrCodeBase64 = QRCodeService.GenerateQRCodeImageAsBase64(qrData, 200);
+        }
+        else
+        {
+            qrCodeBase64 = QRCodeService.GenerateTestQRCode(Model?.OrderNumber ?? $"ORD-{Model?.Id:D6}");
+        }
+    }
+    catch (Exception ex)
+    {
+        // Fallback in case of error
+        var fallbackData = $"{{\"orderNumber\":\"{Model?.OrderNumber ?? "N/A"}\",\"error\":\"QR generation failed\"}}";
+        qrCodeBase64 = QRCodeService.GenerateQRCodeImageAsBase64(fallbackData, 200);
+    }
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4><i class="fas fa-receipt"></i> Order #@Model.OrderNumber</h4>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge @(Model.Status switch {
+                                "Pending" => "bg-warning",
+                                "Confirmed" => "bg-info",
+                                "Processing" => "bg-primary",
+                                "Shipped" => "bg-secondary",
+                                "Delivered" => "bg-success",
+                                "Cancelled" => "bg-danger",
+                                _ => "bg-secondary"
+                            }) fs-6">
+                                @Model.Status
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Customer Information</h6>
+                            <p><strong>Name:</strong> @Model.CustomerName</p>
+                            <p><strong>Email:</strong> @Model.CustomerEmail</p>
+                            <p><strong>Phone:</strong> @Model.CustomerPhone</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Delivery Information</h6>
+                            <p><strong>Address:</strong> @Model.DeliveryAddress</p>
+                            <p><strong>City:</strong> @Model.City</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Medical Store Information</h6>
+                            <p><strong>Store Name:</strong> @(Model.ShopKeeper?.StoreName ?? "Unknown Store")</p>
+                            <p><strong>Owner:</strong> @(Model.ShopKeeper?.OwnerName ?? "Unknown Owner")</p>
+                            <p><strong>Phone:</strong> @(Model.ShopKeeper?.Phone ?? "N/A")</p>
+                            <p><strong>Address:</strong> @(Model.ShopKeeper?.Address ?? "N/A"), @(Model.ShopKeeper?.City ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Order Information</h6>
+                            <p><strong>Order Date:</strong> @Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</p>
+                            @if (Model.UpdatedAt.HasValue)
+                            {
+                                <p><strong>Last Updated:</strong> @Model.UpdatedAt.Value.ToString("MMM dd, yyyy HH:mm")</p>
+                            }
+                            @if (Model.DeliveredAt.HasValue)
+                            {
+                                <p><strong>Delivered:</strong> @Model.DeliveredAt.Value.ToString("MMM dd, yyyy HH:mm")</p>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Notes))
+                            {
+                                <p><strong>Notes:</strong> @Model.Notes</p>
+                            }
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6>Order Items</h6>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.OrderItems)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="@(item.Product?.Image ?? "/images/no-image.png")" alt="@item.ProductName" class="img-thumbnail me-2" style="width: 50px; height: 50px; object-fit: cover;">
+                                                <div>
+                                                    <strong>@item.ProductName</strong><br>
+                                                    <small class="text-muted">@(item.Product.Categories?.Name ?? "No Category")</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>@item.Quantity</td>
+                                        <td>$@item.UnitPrice.ToString("N2")</td>
+                                        <td>$@item.TotalPrice.ToString("N2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Order Summary</h6>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Subtotal:</span>
+                                        <span>$@Model.TotalAmount.ToString("N2")</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Tax (15%):</span>
+                                        <span>$@Model.TaxAmount.ToString("N2")</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between">
+                                        <strong>Total:</strong>
+                                        <strong>$@Model.FinalAmount.ToString("N2")</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            @if (Model.Status == "Pending")
+                            {
+                                <div class="card bg-warning-light">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-clock"></i> Order Status</h6>
+                                        <p class="mb-0">Your order is pending confirmation from the medical store. You will be notified once it's confirmed.</p>
+                                    </div>
+                                </div>
+                            }
+                            else if (Model.Status == "Confirmed")
+                            {
+                                <div class="card bg-info-light">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-check"></i> Order Confirmed</h6>
+                                        <p class="mb-0">Your order has been confirmed and is being prepared.</p>
+                                    </div>
+                                </div>
+                            }
+                            else if (Model.Status == "Processing")
+                            {
+                                <div class="card bg-primary-light">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-cog"></i> Processing</h6>
+                                        <p class="mb-0">Your order is being processed and will be shipped soon.</p>
+                                    </div>
+                                </div>
+                            }
+                            else if (Model.Status == "Shipped")
+                            {
+                                <div class="card bg-secondary-light">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-truck"></i> Shipped</h6>
+                                        <p class="mb-0">Your order has been shipped and is on its way.</p>
+                                    </div>
+                                </div>
+                            }
+                            else if (Model.Status == "Delivered")
+                            {
+                                <div class="card bg-success-light">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-check-circle"></i> Delivered</h6>
+                                        <p class="mb-0">Your order has been delivered successfully.</p>
+                                    </div>
+                                </div>
+                            }
+                            else if (Model.Status == "Cancelled")
+                            {
+                                <div class="card bg-danger-light">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-times-circle"></i> Cancelled</h6>
+                                        <p class="mb-0">Your order has been cancelled.</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    
+                    <!-- QR Code Verification Section -->
+                    <hr>
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h6><i class="fas fa-qrcode"></i> Medicine Verification QR Code</h6>
+                            <div class="row align-items-center">
+                                <div class="col-md-3 text-center">
+                                    @if (!string.IsNullOrEmpty(qrCodeBase64))
+                                    {
+                                        <img src="data:image/png;base64,@qrCodeBase64" alt="QR Code for Medicine Verification" 
+                                             class="img-fluid border rounded p-2" style="max-width: 150px; border-color: #28a745 !important;">
+                                    }
+                                    else
+                                    {
+                                        <div class="border rounded p-3 text-muted" style="height: 150px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                            <i class="fas fa-qrcode fa-2x mb-2"></i>
+                                            <small>QR Code<br>Not Available</small>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="alert alert-info mb-0">
+                                        <h6><i class="fas fa-info-circle"></i> How to verify your medicine</h6>
+                                        <ul class="mb-2">
+                                            <li>Scan this QR code using any QR scanner app</li>
+                                            <li>Visit our <a href="/Home/QRScanner" target="_blank">verification page</a> to scan online</li>
+                                            <li>Verify medicine authenticity and store information</li>
+                                            <li>Check batch numbers and expiry dates</li>
+                                        </ul>
+                                        <small class="text-muted">
+                                            <strong>Store:</strong> @(Model.ShopKeeper?.StoreName ?? "Unknown") | 
+                                            <strong>License:</strong> @(Model.ShopKeeper?.LicenseNumber ?? "N/A")
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between">
+                                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary">
+                                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                                </a>
+                                <div>
+                                    <a href="/Home/QRScanner" class="btn btn-outline-success me-2" target="_blank">
+                                        <i class="fas fa-qrcode"></i> Verify Medicine
+                                    </a>
+                                    <a asp-action="PrintInvoice" asp-route-id="@Model.Id" class="btn btn-outline-secondary" target="_blank">
+                                        <i class="fas fa-print"></i> Print Invoice
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

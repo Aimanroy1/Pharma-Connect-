@@ -1,0 +1,65 @@
+@model List<Project.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">My Orders</h2>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Date</th>
+                    <th>Store</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var o in Model)
+                {
+                    var rs = (ViewBag.ReturnStatusMap as System.Collections.Generic.Dictionary<int, string>)?.GetValueOrDefault(o.Id) ?? string.Empty;
+                    <tr>
+                        <td>@o.OrderNumber</td>
+                        <td>@o.CreatedAt.ToString("yyyy-MM-dd")</td>
+                        <td>@o.ShopKeeper?.StoreName</td>
+                        <td>$@o.TotalAmount.ToString("0.00")</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>@o.Status</span>
+                                @if (!string.IsNullOrEmpty(rs))
+                                {
+                                    var badgeClass = rs == "Pending" ? "badge bg-warning" : (rs == "Approved" ? "badge bg-success" : "badge bg-danger");
+                                    <span class="@badgeClass">Return: @rs</span>
+                                }
+                                @if (o.Status == "Pending")
+                                {
+                                    <form method="post" asp-action="CancelOrder" asp-controller="User" class="d-inline">
+                                        <input type="hidden" name="orderId" value="@o.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">Cancel</button>
+                                    </form>
+                                }
+                                else if (o.Status == "Delivered")
+                                {
+                                    <a class="btn btn-sm btn-outline-danger" asp-controller="User" asp-action="RequestReturn" asp-route-orderId="@o.Id">Request Return</a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="5" class="text-center text-muted">No orders found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

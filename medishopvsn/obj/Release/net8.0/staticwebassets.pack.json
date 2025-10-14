@@ -1,0 +1,1937 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\obj\\Release\\net8.0\\scopedcss\\projectbundle\\Project.bundle.scp.css",
+      "PackagePath": "staticwebassets\\Project.r6r961knn5.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\css\\admin-login.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\css\\admin-login.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\css\\admin-panel.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\css\\admin-panel.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\css\\admin-profile.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\css\\admin-profile.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\css\\main.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\css\\main.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\js\\main.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\js\\main.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\scss\\Readme.txt",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\scss\\Readme.txt"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\aos\\aos.cjs.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\aos\\aos.cjs.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\aos\\aos.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\aos\\aos.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\aos\\aos.esm.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\aos\\aos.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\aos\\aos.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\aos\\aos.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\aos\\aos.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\aos\\aos.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.json",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.json"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.scss",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.scss"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff2",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\all.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\all.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\all.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\all.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\brands.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\brands.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\brands.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\brands.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\fontawesome.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\fontawesome.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\fontawesome.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\fontawesome.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\regular.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\regular.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\regular.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\regular.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\solid.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\solid.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\solid.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\solid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-shims.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-shims.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-shims.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v4-shims.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.ttf",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.woff2",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.ttf",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.woff2",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.ttf",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.woff2",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.ttf",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.woff2",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\glightbox\\css\\glightbox.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\glightbox\\css\\glightbox.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\glightbox\\css\\glightbox.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\glightbox\\css\\glightbox.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\glightbox\\js\\glightbox.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\glightbox\\js\\glightbox.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\glightbox\\js\\glightbox.min.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\glightbox\\js\\glightbox.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\imagesloaded\\imagesloaded.pkgd.min.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\imagesloaded\\imagesloaded.pkgd.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\isotope-layout\\isotope.pkgd.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\isotope-layout\\isotope.pkgd.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\isotope-layout\\isotope.pkgd.min.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\isotope-layout\\isotope.pkgd.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\php-email-form\\validate.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\php-email-form\\validate.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\purecounter\\purecounter_vanilla.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\purecounter\\purecounter_vanilla.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\purecounter\\purecounter_vanilla.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\purecounter\\purecounter_vanilla.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\swiper\\swiper-bundle.min.css",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\swiper\\swiper-bundle.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\swiper\\swiper-bundle.min.js",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\swiper\\swiper-bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\adminpanel\\assets\\vendor\\swiper\\swiper-bundle.min.js.map",
+      "PackagePath": "staticwebassets\\adminpanel\\assets\\vendor\\swiper\\swiper-bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\css\\animations.css",
+      "PackagePath": "staticwebassets\\css\\animations.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\css\\enhanced-ui.css",
+      "PackagePath": "staticwebassets\\css\\enhanced-ui.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\css\\qrcode.css",
+      "PackagePath": "staticwebassets\\css\\qrcode.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\js\\animations.js",
+      "PackagePath": "staticwebassets\\js\\animations.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\js\\qrcode.js",
+      "PackagePath": "staticwebassets\\js\\qrcode.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\css\\about.css",
+      "PackagePath": "staticwebassets\\project\\assets\\css\\about.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\css\\admin-login.css",
+      "PackagePath": "staticwebassets\\project\\assets\\css\\admin-login.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\css\\career.css",
+      "PackagePath": "staticwebassets\\project\\assets\\css\\career.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\css\\contact.css",
+      "PackagePath": "staticwebassets\\project\\assets\\css\\contact.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\css\\main.css",
+      "PackagePath": "staticwebassets\\project\\assets\\css\\main.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\css\\notifications.css",
+      "PackagePath": "staticwebassets\\project\\assets\\css\\notifications.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\css\\products.css",
+      "PackagePath": "staticwebassets\\project\\assets\\css\\products.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\QR-code-verification.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\QR-code-verification.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\apple-touch-icon.png",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\apple-touch-icon.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\clients\\clients-1.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\clients\\clients-1.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\clients\\clients-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\clients\\clients-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\clients\\clients-3.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\clients\\clients-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\clients\\clients-4.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\clients\\clients-4.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\clients\\clients-5.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\clients\\clients-5.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\clients\\clients-6.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\clients\\clients-6.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\favicon.png",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\favicon.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-1.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-1.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-3.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-4.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-4.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-5.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-5.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-6.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-6.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-7.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-7.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\gallery\\gallery-8.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\gallery\\gallery-8.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\Equipment.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\Equipment.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\capsule.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\capsule.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\capsule_manufacturing.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\capsule_manufacturing.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\cardiology-1.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\cardiology-1.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\cardiology-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\cardiology-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\cardiology-3.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\cardiology-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\consultation-3.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\consultation-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\dermatology-3.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\dermatology-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\download (1).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\download (1).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\emergency-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\emergency-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\facilities-1.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\facilities-1.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\facilities-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\facilities-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\neurology-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\neurology-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\neurology-4.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\neurology-4.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\oil-filling-image.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\oil-filling-image.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\oncology-4.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\oncology-4.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\orthopedics-4.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\orthopedics-4.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\pediatrics-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\pediatrics-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\pediatrics-3.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\pediatrics-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\pink tablets.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\pink tablets.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\showcase-1.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\showcase-1.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-1.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-1.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-11.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-11.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-12.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-12.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-14.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-14.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-2.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-3.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-5.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-5.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-7.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-7.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\staff-9.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\staff-9.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\tablet.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\tablet.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\health\\wallpaper.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\health\\wallpaper.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\logo.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\logo.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\management.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\management.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\medecine.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\medecine.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\order management.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\order management.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\5b952a191afb765140b3a6f3a6a3bc9e.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\5b952a191afb765140b3a6f3a6a3bc9e.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\82105_xl.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\82105_xl.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Amlodipine 5mg.png",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Amlodipine 5mg.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Amoxicillin 500mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Amoxicillin 500mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Antacid Syrup.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Antacid Syrup.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Antifungal Cream (Clotrimazole).png",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Antifungal Cream (Clotrimazole).png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Antihistamine Tablets (Loratadine).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Antihistamine Tablets (Loratadine).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Aspirin 75mg (low dose).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Aspirin 75mg (low dose).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Aspirin Tablets.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Aspirin Tablets.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Atorvastatin 10mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Atorvastatin 10mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Azithromycin 250mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Azithromycin 250mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\B-Complex Capsules.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\B-Complex Capsules.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\CP 501 Tablet Press.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\CP 501 Tablet Press.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Calcium with Vitamin D.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Calcium with Vitamin D.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Cefixime 200mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Cefixime 200mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Ciprofloxacin 500mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Ciprofloxacin 500mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Cough Syrup (Dextromethorphan).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Cough Syrup (Dextromethorphan).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Diclofenac Sodium Gel.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Diclofenac Sodium Gel.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Glucometer Kit.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Glucometer Kit.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Gravity Filler.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Gravity Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Ibuprofen 400mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Ibuprofen 400mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Loperamide Tablets.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Loperamide Tablets.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Manual Capsule Filler.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Manual Capsule Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Metronidazole 400mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Metronidazole 400mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Multivitamin Syrup.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Multivitamin Syrup.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Nasal Decongestant Spray.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Nasal Decongestant Spray.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\ORS Sachets.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\ORS Sachets.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Omeprazole 20mg.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Omeprazole 20mg.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Overflow Liquid Filler.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Overflow Liquid Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Panadol Cold & Flu.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Panadol Cold & Flu.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Panadol Extra.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Panadol Extra.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Peristaltic Pump Filler.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Peristaltic Pump Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Piston Filler.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Piston Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Probiotic Capsules.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Probiotic Capsules.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\QR-code-verification.webp",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\QR-code-verification.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\TDP-5 Tablet Press.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\TDP-5 Tablet Press.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Tablet Hardness Tester.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Tablet Hardness Tester.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\VSP-7 Rotary Tablet Press.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\VSP-7 Rotary Tablet Press.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Vicks Vaporub.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Vicks Vaporub.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Vitamin C Chewable Tablets.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Vitamin C Chewable Tablets.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Vitamin D3 1000 IU.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Vitamin D3 1000 IU.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\Volumetric Liquid Filler.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\Volumetric Liquid Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.21_273f4011.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.21_273f4011.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.21_e972a787.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.21_e972a787.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.22_bbfd964b.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.22_bbfd964b.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.22_bcdd98e4.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.12.22_bcdd98e4.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.14.34_77962a24.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\WhatsApp Image 2025-08-07 at 20.14.34_77962a24.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\automized-spraying-system-for-tablet-coating.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\automized-spraying-system-for-tablet-coating.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\capsugel-ultra-8-ii_73095010_aa.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\capsugel-ultra-8-ii_73095010_aa.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\capsule sorter.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\capsule sorter.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\desktop.ini",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\desktop.ini"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\double-head-liquid-piston-filling-machine.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\double-head-liquid-piston-filling-machine.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\download (1).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\download (1).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\download (2).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\download (2).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\download (3).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\download (3).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\download (4).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\download (4).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\download (5).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\download (5).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\download (6).jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\download (6).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\download.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\download.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\management.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\management.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\medecine.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\medecine.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\order management.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\order management.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\paracetamol.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\paracetamol.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\pharmaceutical-reactor.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\pharmaceutical-reactor.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\pharmacy img about.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\pharmacy img about.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\person\\Pictures\\pic.jpg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\person\\Pictures\\pic.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\img\\pharmacy img about.jpeg",
+      "PackagePath": "staticwebassets\\project\\assets\\img\\pharmacy img about.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\js\\main.js",
+      "PackagePath": "staticwebassets\\project\\assets\\js\\main.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\js\\products.js",
+      "PackagePath": "staticwebassets\\project\\assets\\js\\products.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\scss\\Readme.txt",
+      "PackagePath": "staticwebassets\\project\\assets\\scss\\Readme.txt"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\aos\\aos.cjs.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\aos\\aos.cjs.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\aos\\aos.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\aos\\aos.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\aos\\aos.esm.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\aos\\aos.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\aos\\aos.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\aos\\aos.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\aos\\aos.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\aos\\aos.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.json",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.json"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.scss",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap-icons\\bootstrap-icons.scss"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff2",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap-icons\\fonts\\bootstrap-icons.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\bootstrap\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\all.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\all.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\all.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\all.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\brands.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\brands.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\brands.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\brands.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\fontawesome.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\fontawesome.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\fontawesome.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\fontawesome.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\regular.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\regular.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\regular.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\regular.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\solid.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\solid.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\solid.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\solid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\svg-with-js.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\v4-font-face.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\v4-shims.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\v4-shims.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\v4-shims.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\v4-shims.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\css\\v5-font-face.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.ttf",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.woff2",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-brands-400.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.ttf",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.woff2",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-regular-400.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.ttf",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.woff2",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-solid-900.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.ttf",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.ttf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.woff2",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\fontawesome-free\\webfonts\\fa-v4compatibility.woff2"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\glightbox\\css\\glightbox.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\glightbox\\css\\glightbox.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\glightbox\\css\\glightbox.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\glightbox\\css\\glightbox.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\glightbox\\js\\glightbox.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\glightbox\\js\\glightbox.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\glightbox\\js\\glightbox.min.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\glightbox\\js\\glightbox.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\imagesloaded\\imagesloaded.pkgd.min.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\imagesloaded\\imagesloaded.pkgd.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\isotope-layout\\isotope.pkgd.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\isotope-layout\\isotope.pkgd.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\isotope-layout\\isotope.pkgd.min.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\isotope-layout\\isotope.pkgd.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\php-email-form\\validate.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\php-email-form\\validate.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\purecounter\\purecounter_vanilla.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\purecounter\\purecounter_vanilla.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\purecounter\\purecounter_vanilla.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\purecounter\\purecounter_vanilla.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\swiper\\swiper-bundle.min.css",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\swiper\\swiper-bundle.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\swiper\\swiper-bundle.min.js",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\swiper\\swiper-bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\assets\\vendor\\swiper\\swiper-bundle.min.js.map",
+      "PackagePath": "staticwebassets\\project\\assets\\vendor\\swiper\\swiper-bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\forms\\Readme.txt",
+      "PackagePath": "staticwebassets\\project\\forms\\Readme.txt"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\forms\\appointment.php",
+      "PackagePath": "staticwebassets\\project\\forms\\appointment.php"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\project\\forms\\contact.php",
+      "PackagePath": "staticwebassets\\project\\forms\\contact.php"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\0191b447-239e-4f3f-bd28-70d34abf3609.png",
+      "PackagePath": "staticwebassets\\uploads\\0191b447-239e-4f3f-bd28-70d34abf3609.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\05c622ba-3532-486e-ade7-375057629afa.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\05c622ba-3532-486e-ade7-375057629afa.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\0995f62e-0836-4854-b95e-698e7cf5baeb.png",
+      "PackagePath": "staticwebassets\\uploads\\0995f62e-0836-4854-b95e-698e7cf5baeb.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\1a42210f-2315-421e-9cc5-9764f8886c9d.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\1a42210f-2315-421e-9cc5-9764f8886c9d.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\1f1fe4e6-abba-4713-b5c1-9d056695621f.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\1f1fe4e6-abba-4713-b5c1-9d056695621f.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\2ac3075c-734e-40a5-962b-8a92a9bed7cf.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\2ac3075c-734e-40a5-962b-8a92a9bed7cf.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\2ff3e7d8-4c6f-41a3-9034-b3a46c9e6718.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\2ff3e7d8-4c6f-41a3-9034-b3a46c9e6718.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\38ee7b4b-0a10-4451-8ae6-d86d49fa4d8d.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\38ee7b4b-0a10-4451-8ae6-d86d49fa4d8d.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\3d7b8c17-0d56-4877-8668-1bf75285593b.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\3d7b8c17-0d56-4877-8668-1bf75285593b.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\400d2807-0499-4ddc-ad83-3e65a25df1e0.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\400d2807-0499-4ddc-ad83-3e65a25df1e0.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\44d01b56-71c5-4897-b6db-92d950fd586c.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\44d01b56-71c5-4897-b6db-92d950fd586c.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\4513af21-102a-47f5-9e9d-eba176429465.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\4513af21-102a-47f5-9e9d-eba176429465.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\49fd4889-5de5-4d45-a01c-6e8cf620a51e.png",
+      "PackagePath": "staticwebassets\\uploads\\49fd4889-5de5-4d45-a01c-6e8cf620a51e.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\51d8c6a8-72ee-4eb8-bc1c-d1ab30a07030.png",
+      "PackagePath": "staticwebassets\\uploads\\51d8c6a8-72ee-4eb8-bc1c-d1ab30a07030.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\53cc1a24-2136-4499-9dcc-6848119f7677.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\53cc1a24-2136-4499-9dcc-6848119f7677.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\546b122a-9f4e-4afa-a85d-3dfeecc7992b.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\546b122a-9f4e-4afa-a85d-3dfeecc7992b.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\59fa6820-78d8-499d-a1cb-747f1907bc88.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\59fa6820-78d8-499d-a1cb-747f1907bc88.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\5b971076-6b59-4578-9575-83e9b7ddc816.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\5b971076-6b59-4578-9575-83e9b7ddc816.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\69622b61-42dc-4fea-ac1e-d0648c27b01f.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\69622b61-42dc-4fea-ac1e-d0648c27b01f.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\745afab4-be75-441b-b732-241415356fc6.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\745afab4-be75-441b-b732-241415356fc6.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\75553a2a-c9f4-47b1-a207-0671e9e9c05a.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\75553a2a-c9f4-47b1-a207-0671e9e9c05a.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\7de07051-96f8-4051-906b-d1822ca240bb.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\7de07051-96f8-4051-906b-d1822ca240bb.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\82105_xl.webp",
+      "PackagePath": "staticwebassets\\uploads\\82105_xl.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\858bb36b-a2e5-43a8-bb18-f38fb2b69796.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\858bb36b-a2e5-43a8-bb18-f38fb2b69796.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\88556272-3665-4aae-be3e-a4ff3412aafb.png",
+      "PackagePath": "staticwebassets\\uploads\\88556272-3665-4aae-be3e-a4ff3412aafb.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\8a01756c-6481-45b6-b73e-47754b09d6be.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\8a01756c-6481-45b6-b73e-47754b09d6be.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\9516dca4-d711-43b7-88e2-d75784b9558a.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\9516dca4-d711-43b7-88e2-d75784b9558a.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\9f573af3-79e6-4b2b-a214-7d53f85579d7.png",
+      "PackagePath": "staticwebassets\\uploads\\9f573af3-79e6-4b2b-a214-7d53f85579d7.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Aiman Ishaq Roy Resume.pdf",
+      "PackagePath": "staticwebassets\\uploads\\Aiman Ishaq Roy Resume.pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\CP 501 Tablet Press.jpg",
+      "PackagePath": "staticwebassets\\uploads\\CP 501 Tablet Press.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\CP-501.jfif",
+      "PackagePath": "staticwebassets\\uploads\\CP-501.jfif"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Gravity Filler.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\Gravity Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\IMG_1378 - Edited (1).png",
+      "PackagePath": "staticwebassets\\uploads\\IMG_1378 - Edited (1).png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\IMG_1378 - Edited.pdf",
+      "PackagePath": "staticwebassets\\uploads\\IMG_1378 - Edited.pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\IMG_1378 - Edited.png",
+      "PackagePath": "staticwebassets\\uploads\\IMG_1378 - Edited.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\IMG_1378.pdf",
+      "PackagePath": "staticwebassets\\uploads\\IMG_1378.pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Manual Capsule Filler.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\Manual Capsule Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Model-8S.webp",
+      "PackagePath": "staticwebassets\\uploads\\Model-8S.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Modern Minimalist CV Resume (1).pdf",
+      "PackagePath": "staticwebassets\\uploads\\Modern Minimalist CV Resume (1).pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Modern Minimalist CV Resume (2).pdf",
+      "PackagePath": "staticwebassets\\uploads\\Modern Minimalist CV Resume (2).pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Overflow Liquid Filler.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\Overflow Liquid Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Peristaltic Pump Filler.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\Peristaltic Pump Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Piston Filler.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\Piston Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Profill-3007.webp",
+      "PackagePath": "staticwebassets\\uploads\\Profill-3007.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Screenshot 2025-09-27 222435.png",
+      "PackagePath": "staticwebassets\\uploads\\Screenshot 2025-09-27 222435.png"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\TDP-5 Tablet Press.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\TDP-5 Tablet Press.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\TDP-5.webp",
+      "PackagePath": "staticwebassets\\uploads\\TDP-5.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Tablet Hardness Tester.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\Tablet Hardness Tester.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\VSP-3.webp",
+      "PackagePath": "staticwebassets\\uploads\\VSP-3.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\VSP-7 Rotary Tablet Press.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\VSP-7 Rotary Tablet Press.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Volumetric Liquid Filler.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\Volumetric Liquid Filler.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\WhatsApp Image 2025-02-02 at 19.11.50_641f598d.jpg",
+      "PackagePath": "staticwebassets\\uploads\\WhatsApp Image 2025-02-02 at 19.11.50_641f598d.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\WhatsApp Image 2025-07-10 at 7.34.48 PM - Edited (1).pdf",
+      "PackagePath": "staticwebassets\\uploads\\WhatsApp Image 2025-07-10 at 7.34.48 PM - Edited (1).pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\WhatsApp Image 2025-07-10 at 7.34.48 PM - Edited.pdf",
+      "PackagePath": "staticwebassets\\uploads\\WhatsApp Image 2025-07-10 at 7.34.48 PM - Edited.pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\XYZ_Pharmaceuticals_Website_Documentation.pdf",
+      "PackagePath": "staticwebassets\\uploads\\XYZ_Pharmaceuticals_Website_Documentation.pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\Xyzpharma Web App Guide.pdf",
+      "PackagePath": "staticwebassets\\uploads\\Xyzpharma Web App Guide.pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\a502729c-4cd5-4d29-ab51-c5412a0e3904.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\a502729c-4cd5-4d29-ab51-c5412a0e3904.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\a5e5439d-a2af-4648-9273-8bdb54e25e22.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\a5e5439d-a2af-4648-9273-8bdb54e25e22.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\a8e33374-83c2-4f68-bfc5-86e899595fd6.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\a8e33374-83c2-4f68-bfc5-86e899595fd6.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\automized-spraying-system-for-tablet-coating.jpg",
+      "PackagePath": "staticwebassets\\uploads\\automized-spraying-system-for-tablet-coating.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\b4ecd131-4994-4cd4-977b-958e15ea41dc.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\b4ecd131-4994-4cd4-977b-958e15ea41dc.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\bf31b623-01b7-447b-a75e-738e88275696.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\bf31b623-01b7-447b-a75e-738e88275696.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\capsugel-ultra-8-ii_73095010_aa.jpg",
+      "PackagePath": "staticwebassets\\uploads\\capsugel-ultra-8-ii_73095010_aa.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\capsule sorter.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\capsule sorter.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\capsule.jpg",
+      "PackagePath": "staticwebassets\\uploads\\capsule.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\certificate (1).pdf",
+      "PackagePath": "staticwebassets\\uploads\\certificate (1).pdf"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\double-head-liquid-piston-filling-machine.jpg",
+      "PackagePath": "staticwebassets\\uploads\\double-head-liquid-piston-filling-machine.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\download (1).jpeg",
+      "PackagePath": "staticwebassets\\uploads\\download (1).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\download (2).jpeg",
+      "PackagePath": "staticwebassets\\uploads\\download (2).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\download (3).jpeg",
+      "PackagePath": "staticwebassets\\uploads\\download (3).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\download (4).jpeg",
+      "PackagePath": "staticwebassets\\uploads\\download (4).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\download (5).jpeg",
+      "PackagePath": "staticwebassets\\uploads\\download (5).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\download.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\download.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\e3f4d0cb-3534-4893-8831-0a283e9f298d.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\e3f4d0cb-3534-4893-8831-0a283e9f298d.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\e75a8609-197f-45df-b441-10ac1f5d3dc2.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\e75a8609-197f-45df-b441-10ac1f5d3dc2.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\e797b1f2-c737-4561-af90-32e0de9cb7d3.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\e797b1f2-c737-4561-af90-32e0de9cb7d3.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\e7c4066e-bcab-476e-9df2-2dda2ac8e503.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\e7c4066e-bcab-476e-9df2-2dda2ac8e503.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\ff7bcb6b-41b6-4b35-9938-0529e102ad03.jpg",
+      "PackagePath": "staticwebassets\\uploads\\ff7bcb6b-41b6-4b35-9938-0529e102ad03.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\images (1).jpeg",
+      "PackagePath": "staticwebassets\\uploads\\images (1).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\images (2).jpeg",
+      "PackagePath": "staticwebassets\\uploads\\images (2).jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\images.jpeg",
+      "PackagePath": "staticwebassets\\uploads\\images.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\laaa.PNG",
+      "PackagePath": "staticwebassets\\uploads\\laaa.PNG"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\landscape-beautiful-4k-8z-1920x1080.jpg",
+      "PackagePath": "staticwebassets\\uploads\\landscape-beautiful-4k-8z-1920x1080.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\profil-100.webp",
+      "PackagePath": "staticwebassets\\uploads\\profil-100.webp"
+    },
+    {
+      "Id": "C:\\Users\\Dell\\Desktop\\medishopvsn\\wwwroot\\uploads\\softgel-a961.jpg",
+      "PackagePath": "staticwebassets\\uploads\\softgel-a961.jpg"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.Project.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.Project.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.build.Project.props",
+      "PackagePath": "build\\Project.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.Project.props",
+      "PackagePath": "buildMultiTargeting\\Project.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildTransitive.Project.props",
+      "PackagePath": "buildTransitive\\Project.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

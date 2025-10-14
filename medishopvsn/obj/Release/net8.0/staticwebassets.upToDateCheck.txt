@@ -1,0 +1,477 @@
+wwwroot\adminpanel\assets\css\admin-login.css
+wwwroot\adminpanel\assets\css\admin-panel.css
+wwwroot\adminpanel\assets\css\admin-profile.css
+wwwroot\adminpanel\assets\css\main.css
+wwwroot\adminpanel\assets\js\main.js
+wwwroot\adminpanel\assets\scss\Readme.txt
+wwwroot\adminpanel\assets\vendor\aos\aos.cjs.js
+wwwroot\adminpanel\assets\vendor\aos\aos.css
+wwwroot\adminpanel\assets\vendor\aos\aos.esm.js
+wwwroot\adminpanel\assets\vendor\aos\aos.js
+wwwroot\adminpanel\assets\vendor\aos\aos.js.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.rtl.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.rtl.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.rtl.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap.rtl.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.rtl.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.rtl.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.rtl.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-grid.rtl.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.bundle.js
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.bundle.js.map
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.bundle.min.js
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.bundle.min.js.map
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.esm.js
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.esm.js.map
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.esm.min.js
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.esm.min.js.map
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.js
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.js.map
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.min.js
+wwwroot\adminpanel\assets\vendor\bootstrap\js\bootstrap.min.js.map
+wwwroot\adminpanel\assets\vendor\bootstrap-icons\bootstrap-icons.css
+wwwroot\adminpanel\assets\vendor\bootstrap-icons\bootstrap-icons.json
+wwwroot\adminpanel\assets\vendor\bootstrap-icons\bootstrap-icons.min.css
+wwwroot\adminpanel\assets\vendor\bootstrap-icons\bootstrap-icons.scss
+wwwroot\adminpanel\assets\vendor\bootstrap-icons\fonts\bootstrap-icons.woff
+wwwroot\adminpanel\assets\vendor\bootstrap-icons\fonts\bootstrap-icons.woff2
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\all.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\all.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\brands.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\brands.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\fontawesome.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\fontawesome.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\regular.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\regular.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\solid.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\solid.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\svg-with-js.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\svg-with-js.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\v4-font-face.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\v4-font-face.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\v4-shims.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\v4-shims.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\v5-font-face.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\css\v5-font-face.min.css
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-brands-400.ttf
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-brands-400.woff2
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-regular-400.ttf
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-regular-400.woff2
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-solid-900.ttf
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-solid-900.woff2
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-v4compatibility.ttf
+wwwroot\adminpanel\assets\vendor\fontawesome-free\webfonts\fa-v4compatibility.woff2
+wwwroot\adminpanel\assets\vendor\glightbox\css\glightbox.css
+wwwroot\adminpanel\assets\vendor\glightbox\css\glightbox.min.css
+wwwroot\adminpanel\assets\vendor\glightbox\js\glightbox.js
+wwwroot\adminpanel\assets\vendor\glightbox\js\glightbox.min.js
+wwwroot\adminpanel\assets\vendor\imagesloaded\imagesloaded.pkgd.min.js
+wwwroot\adminpanel\assets\vendor\isotope-layout\isotope.pkgd.js
+wwwroot\adminpanel\assets\vendor\isotope-layout\isotope.pkgd.min.js
+wwwroot\adminpanel\assets\vendor\php-email-form\validate.js
+wwwroot\adminpanel\assets\vendor\purecounter\purecounter_vanilla.js
+wwwroot\adminpanel\assets\vendor\purecounter\purecounter_vanilla.js.map
+wwwroot\adminpanel\assets\vendor\swiper\swiper-bundle.min.css
+wwwroot\adminpanel\assets\vendor\swiper\swiper-bundle.min.js
+wwwroot\adminpanel\assets\vendor\swiper\swiper-bundle.min.js.map
+wwwroot\css\animations.css
+wwwroot\css\enhanced-ui.css
+wwwroot\css\qrcode.css
+wwwroot\css\site.css
+wwwroot\favicon.ico
+wwwroot\js\animations.js
+wwwroot\js\qrcode.js
+wwwroot\js\site.js
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\project\assets\css\about.css
+wwwroot\project\assets\css\admin-login.css
+wwwroot\project\assets\css\career.css
+wwwroot\project\assets\css\contact.css
+wwwroot\project\assets\css\main.css
+wwwroot\project\assets\css\notifications.css
+wwwroot\project\assets\css\products.css
+wwwroot\project\assets\img\apple-touch-icon.png
+wwwroot\project\assets\img\clients\clients-1.webp
+wwwroot\project\assets\img\clients\clients-2.webp
+wwwroot\project\assets\img\clients\clients-3.webp
+wwwroot\project\assets\img\clients\clients-4.webp
+wwwroot\project\assets\img\clients\clients-5.webp
+wwwroot\project\assets\img\clients\clients-6.webp
+wwwroot\project\assets\img\favicon.png
+wwwroot\project\assets\img\gallery\gallery-1.webp
+wwwroot\project\assets\img\gallery\gallery-2.webp
+wwwroot\project\assets\img\gallery\gallery-3.webp
+wwwroot\project\assets\img\gallery\gallery-4.webp
+wwwroot\project\assets\img\gallery\gallery-5.webp
+wwwroot\project\assets\img\gallery\gallery-6.webp
+wwwroot\project\assets\img\gallery\gallery-7.webp
+wwwroot\project\assets\img\gallery\gallery-8.webp
+wwwroot\project\assets\img\health\capsule.jpeg
+wwwroot\project\assets\img\health\capsule_manufacturing.webp
+wwwroot\project\assets\img\health\cardiology-1.webp
+wwwroot\project\assets\img\health\cardiology-2.webp
+wwwroot\project\assets\img\health\cardiology-3.webp
+wwwroot\project\assets\img\health\consultation-3.webp
+wwwroot\project\assets\img\health\dermatology-3.webp
+wwwroot\project\assets\img\health\download (1).jpeg
+wwwroot\project\assets\img\health\emergency-2.webp
+wwwroot\project\assets\img\health\Equipment.jpg
+wwwroot\project\assets\img\health\facilities-1.webp
+wwwroot\project\assets\img\health\facilities-2.webp
+wwwroot\project\assets\img\health\neurology-2.webp
+wwwroot\project\assets\img\health\neurology-4.webp
+wwwroot\project\assets\img\health\oil-filling-image.jpg
+wwwroot\project\assets\img\health\oncology-4.webp
+wwwroot\project\assets\img\health\orthopedics-4.webp
+wwwroot\project\assets\img\health\pediatrics-2.webp
+wwwroot\project\assets\img\health\pediatrics-3.webp
+wwwroot\project\assets\img\health\pink tablets.jpeg
+wwwroot\project\assets\img\health\showcase-1.webp
+wwwroot\project\assets\img\health\staff-1.webp
+wwwroot\project\assets\img\health\staff-11.webp
+wwwroot\project\assets\img\health\staff-12.webp
+wwwroot\project\assets\img\health\staff-14.webp
+wwwroot\project\assets\img\health\staff-2.webp
+wwwroot\project\assets\img\health\staff-3.webp
+wwwroot\project\assets\img\health\staff-5.webp
+wwwroot\project\assets\img\health\staff-7.webp
+wwwroot\project\assets\img\health\staff-9.webp
+wwwroot\project\assets\img\health\tablet.jpeg
+wwwroot\project\assets\img\health\wallpaper.jpeg
+wwwroot\project\assets\img\logo.webp
+wwwroot\project\assets\img\management.jpeg
+wwwroot\project\assets\img\medecine.jpeg
+wwwroot\project\assets\img\order management.jpeg
+wwwroot\project\assets\img\person\Pictures\5b952a191afb765140b3a6f3a6a3bc9e.jpg
+wwwroot\project\assets\img\person\Pictures\82105_xl.webp
+wwwroot\project\assets\img\person\Pictures\Amlodipine 5mg.png
+wwwroot\project\assets\img\person\Pictures\Amoxicillin 500mg.jpeg
+wwwroot\project\assets\img\person\Pictures\Antacid Syrup.jpeg
+wwwroot\project\assets\img\person\Pictures\Antifungal Cream (Clotrimazole).png
+wwwroot\project\assets\img\person\Pictures\Antihistamine Tablets (Loratadine).jpeg
+wwwroot\project\assets\img\person\Pictures\Aspirin 75mg (low dose).jpeg
+wwwroot\project\assets\img\person\Pictures\Aspirin Tablets.jpeg
+wwwroot\project\assets\img\person\Pictures\Atorvastatin 10mg.jpeg
+wwwroot\project\assets\img\person\Pictures\automized-spraying-system-for-tablet-coating.jpg
+wwwroot\project\assets\img\person\Pictures\Azithromycin 250mg.jpeg
+wwwroot\project\assets\img\person\Pictures\B-Complex Capsules.jpeg
+wwwroot\project\assets\img\person\Pictures\Calcium with Vitamin D.jpeg
+wwwroot\project\assets\img\person\Pictures\capsugel-ultra-8-ii_73095010_aa.jpg
+wwwroot\project\assets\img\person\Pictures\capsule sorter.jpeg
+wwwroot\project\assets\img\person\Pictures\Cefixime 200mg.jpeg
+wwwroot\project\assets\img\person\Pictures\Ciprofloxacin 500mg.jpeg
+wwwroot\project\assets\img\person\Pictures\Cough Syrup (Dextromethorphan).jpeg
+wwwroot\project\assets\img\person\Pictures\CP 501 Tablet Press.jpg
+wwwroot\project\assets\img\person\Pictures\desktop.ini
+wwwroot\project\assets\img\person\Pictures\Diclofenac Sodium Gel.jpeg
+wwwroot\project\assets\img\person\Pictures\double-head-liquid-piston-filling-machine.jpg
+wwwroot\project\assets\img\person\Pictures\download (1).jpeg
+wwwroot\project\assets\img\person\Pictures\download (2).jpeg
+wwwroot\project\assets\img\person\Pictures\download (3).jpeg
+wwwroot\project\assets\img\person\Pictures\download (4).jpeg
+wwwroot\project\assets\img\person\Pictures\download (5).jpeg
+wwwroot\project\assets\img\person\Pictures\download (6).jpeg
+wwwroot\project\assets\img\person\Pictures\download.jpeg
+wwwroot\project\assets\img\person\Pictures\Glucometer Kit.jpeg
+wwwroot\project\assets\img\person\Pictures\Gravity Filler.jpeg
+wwwroot\project\assets\img\person\Pictures\Ibuprofen 400mg.jpeg
+wwwroot\project\assets\img\person\Pictures\Loperamide Tablets.jpeg
+wwwroot\project\assets\img\person\Pictures\management.jpeg
+wwwroot\project\assets\img\person\Pictures\Manual Capsule Filler.jpeg
+wwwroot\project\assets\img\person\Pictures\medecine.jpeg
+wwwroot\project\assets\img\person\Pictures\Metronidazole 400mg.jpeg
+wwwroot\project\assets\img\person\Pictures\Multivitamin Syrup.jpeg
+wwwroot\project\assets\img\person\Pictures\Nasal Decongestant Spray.jpeg
+wwwroot\project\assets\img\person\Pictures\Omeprazole 20mg.jpeg
+wwwroot\project\assets\img\person\Pictures\order management.jpeg
+wwwroot\project\assets\img\person\Pictures\ORS Sachets.jpeg
+wwwroot\project\assets\img\person\Pictures\Overflow Liquid Filler.jpeg
+wwwroot\project\assets\img\person\Pictures\Panadol Cold & Flu.jpeg
+wwwroot\project\assets\img\person\Pictures\Panadol Extra.jpeg
+wwwroot\project\assets\img\person\Pictures\paracetamol.jpeg
+wwwroot\project\assets\img\person\Pictures\Peristaltic Pump Filler.jpeg
+wwwroot\project\assets\img\person\Pictures\pharmaceutical-reactor.jpg
+wwwroot\project\assets\img\person\Pictures\pharmacy img about.jpeg
+wwwroot\project\assets\img\person\Pictures\pic.jpg
+wwwroot\project\assets\img\person\Pictures\Piston Filler.jpeg
+wwwroot\project\assets\img\person\Pictures\Probiotic Capsules.jpeg
+wwwroot\project\assets\img\person\Pictures\QR-code-verification.webp
+wwwroot\project\assets\img\person\Pictures\Tablet Hardness Tester.jpeg
+wwwroot\project\assets\img\person\Pictures\TDP-5 Tablet Press.jpeg
+wwwroot\project\assets\img\person\Pictures\Vicks Vaporub.jpeg
+wwwroot\project\assets\img\person\Pictures\Vitamin C Chewable Tablets.jpeg
+wwwroot\project\assets\img\person\Pictures\Vitamin D3 1000 IU.jpeg
+wwwroot\project\assets\img\person\Pictures\Volumetric Liquid Filler.jpeg
+wwwroot\project\assets\img\person\Pictures\VSP-7 Rotary Tablet Press.jpeg
+wwwroot\project\assets\img\person\Pictures\WhatsApp Image 2025-08-07 at 20.12.21_273f4011.jpg
+wwwroot\project\assets\img\person\Pictures\WhatsApp Image 2025-08-07 at 20.12.21_e972a787.jpg
+wwwroot\project\assets\img\person\Pictures\WhatsApp Image 2025-08-07 at 20.12.22_bbfd964b.jpg
+wwwroot\project\assets\img\person\Pictures\WhatsApp Image 2025-08-07 at 20.12.22_bcdd98e4.jpg
+wwwroot\project\assets\img\person\Pictures\WhatsApp Image 2025-08-07 at 20.14.34_77962a24.jpg
+wwwroot\project\assets\img\pharmacy img about.jpeg
+wwwroot\project\assets\img\QR-code-verification.webp
+wwwroot\project\assets\js\main.js
+wwwroot\project\assets\js\products.js
+wwwroot\project\assets\scss\Readme.txt
+wwwroot\project\assets\vendor\aos\aos.cjs.js
+wwwroot\project\assets\vendor\aos\aos.css
+wwwroot\project\assets\vendor\aos\aos.esm.js
+wwwroot\project\assets\vendor\aos\aos.js
+wwwroot\project\assets\vendor\aos\aos.js.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.min.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.rtl.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.rtl.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.rtl.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap.rtl.min.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.min.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.rtl.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.rtl.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.rtl.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-grid.rtl.min.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.min.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.min.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.css.map
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.min.css
+wwwroot\project\assets\vendor\bootstrap\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.bundle.js
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.bundle.js.map
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.bundle.min.js
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.bundle.min.js.map
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.esm.js
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.esm.js.map
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.esm.min.js
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.esm.min.js.map
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.js
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.js.map
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.min.js
+wwwroot\project\assets\vendor\bootstrap\js\bootstrap.min.js.map
+wwwroot\project\assets\vendor\bootstrap-icons\bootstrap-icons.css
+wwwroot\project\assets\vendor\bootstrap-icons\bootstrap-icons.json
+wwwroot\project\assets\vendor\bootstrap-icons\bootstrap-icons.min.css
+wwwroot\project\assets\vendor\bootstrap-icons\bootstrap-icons.scss
+wwwroot\project\assets\vendor\bootstrap-icons\fonts\bootstrap-icons.woff
+wwwroot\project\assets\vendor\bootstrap-icons\fonts\bootstrap-icons.woff2
+wwwroot\project\assets\vendor\fontawesome-free\css\all.css
+wwwroot\project\assets\vendor\fontawesome-free\css\all.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\brands.css
+wwwroot\project\assets\vendor\fontawesome-free\css\brands.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\fontawesome.css
+wwwroot\project\assets\vendor\fontawesome-free\css\fontawesome.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\regular.css
+wwwroot\project\assets\vendor\fontawesome-free\css\regular.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\solid.css
+wwwroot\project\assets\vendor\fontawesome-free\css\solid.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\svg-with-js.css
+wwwroot\project\assets\vendor\fontawesome-free\css\svg-with-js.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\v4-font-face.css
+wwwroot\project\assets\vendor\fontawesome-free\css\v4-font-face.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\v4-shims.css
+wwwroot\project\assets\vendor\fontawesome-free\css\v4-shims.min.css
+wwwroot\project\assets\vendor\fontawesome-free\css\v5-font-face.css
+wwwroot\project\assets\vendor\fontawesome-free\css\v5-font-face.min.css
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-brands-400.ttf
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-brands-400.woff2
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-regular-400.ttf
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-regular-400.woff2
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-solid-900.ttf
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-solid-900.woff2
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-v4compatibility.ttf
+wwwroot\project\assets\vendor\fontawesome-free\webfonts\fa-v4compatibility.woff2
+wwwroot\project\assets\vendor\glightbox\css\glightbox.css
+wwwroot\project\assets\vendor\glightbox\css\glightbox.min.css
+wwwroot\project\assets\vendor\glightbox\js\glightbox.js
+wwwroot\project\assets\vendor\glightbox\js\glightbox.min.js
+wwwroot\project\assets\vendor\imagesloaded\imagesloaded.pkgd.min.js
+wwwroot\project\assets\vendor\isotope-layout\isotope.pkgd.js
+wwwroot\project\assets\vendor\isotope-layout\isotope.pkgd.min.js
+wwwroot\project\assets\vendor\php-email-form\validate.js
+wwwroot\project\assets\vendor\purecounter\purecounter_vanilla.js
+wwwroot\project\assets\vendor\purecounter\purecounter_vanilla.js.map
+wwwroot\project\assets\vendor\swiper\swiper-bundle.min.css
+wwwroot\project\assets\vendor\swiper\swiper-bundle.min.js
+wwwroot\project\assets\vendor\swiper\swiper-bundle.min.js.map
+wwwroot\project\forms\appointment.php
+wwwroot\project\forms\contact.php
+wwwroot\project\forms\Readme.txt
+wwwroot\uploads\0191b447-239e-4f3f-bd28-70d34abf3609.png
+wwwroot\uploads\05c622ba-3532-486e-ade7-375057629afa.jpeg
+wwwroot\uploads\0995f62e-0836-4854-b95e-698e7cf5baeb.png
+wwwroot\uploads\1a42210f-2315-421e-9cc5-9764f8886c9d.jpeg
+wwwroot\uploads\1f1fe4e6-abba-4713-b5c1-9d056695621f.jpeg
+wwwroot\uploads\2ac3075c-734e-40a5-962b-8a92a9bed7cf.jpeg
+wwwroot\uploads\2ff3e7d8-4c6f-41a3-9034-b3a46c9e6718.jpeg
+wwwroot\uploads\38ee7b4b-0a10-4451-8ae6-d86d49fa4d8d.jpeg
+wwwroot\uploads\3d7b8c17-0d56-4877-8668-1bf75285593b.jpeg
+wwwroot\uploads\400d2807-0499-4ddc-ad83-3e65a25df1e0.jpeg
+wwwroot\uploads\44d01b56-71c5-4897-b6db-92d950fd586c.jpeg
+wwwroot\uploads\4513af21-102a-47f5-9e9d-eba176429465.jpeg
+wwwroot\uploads\49fd4889-5de5-4d45-a01c-6e8cf620a51e.png
+wwwroot\uploads\51d8c6a8-72ee-4eb8-bc1c-d1ab30a07030.png
+wwwroot\uploads\53cc1a24-2136-4499-9dcc-6848119f7677.jpeg
+wwwroot\uploads\546b122a-9f4e-4afa-a85d-3dfeecc7992b.jpeg
+wwwroot\uploads\59fa6820-78d8-499d-a1cb-747f1907bc88.jpeg
+wwwroot\uploads\5b971076-6b59-4578-9575-83e9b7ddc816.jpeg
+wwwroot\uploads\69622b61-42dc-4fea-ac1e-d0648c27b01f.jpeg
+wwwroot\uploads\745afab4-be75-441b-b732-241415356fc6.jpeg
+wwwroot\uploads\75553a2a-c9f4-47b1-a207-0671e9e9c05a.jpeg
+wwwroot\uploads\7de07051-96f8-4051-906b-d1822ca240bb.jpeg
+wwwroot\uploads\82105_xl.webp
+wwwroot\uploads\858bb36b-a2e5-43a8-bb18-f38fb2b69796.jpeg
+wwwroot\uploads\88556272-3665-4aae-be3e-a4ff3412aafb.png
+wwwroot\uploads\8a01756c-6481-45b6-b73e-47754b09d6be.jpeg
+wwwroot\uploads\9516dca4-d711-43b7-88e2-d75784b9558a.jpeg
+wwwroot\uploads\9f573af3-79e6-4b2b-a214-7d53f85579d7.png
+wwwroot\uploads\a502729c-4cd5-4d29-ab51-c5412a0e3904.jpeg
+wwwroot\uploads\a5e5439d-a2af-4648-9273-8bdb54e25e22.jpeg
+wwwroot\uploads\a8e33374-83c2-4f68-bfc5-86e899595fd6.jpeg
+wwwroot\uploads\Aiman Ishaq Roy Resume.pdf
+wwwroot\uploads\automized-spraying-system-for-tablet-coating.jpg
+wwwroot\uploads\b4ecd131-4994-4cd4-977b-958e15ea41dc.jpeg
+wwwroot\uploads\bf31b623-01b7-447b-a75e-738e88275696.jpeg
+wwwroot\uploads\capsugel-ultra-8-ii_73095010_aa.jpg
+wwwroot\uploads\capsule sorter.jpeg
+wwwroot\uploads\capsule.jpg
+wwwroot\uploads\certificate (1).pdf
+wwwroot\uploads\CP 501 Tablet Press.jpg
+wwwroot\uploads\CP-501.jfif
+wwwroot\uploads\double-head-liquid-piston-filling-machine.jpg
+wwwroot\uploads\download (1).jpeg
+wwwroot\uploads\download (2).jpeg
+wwwroot\uploads\download (3).jpeg
+wwwroot\uploads\download (4).jpeg
+wwwroot\uploads\download (5).jpeg
+wwwroot\uploads\download.jpeg
+wwwroot\uploads\e3f4d0cb-3534-4893-8831-0a283e9f298d.jpeg
+wwwroot\uploads\e75a8609-197f-45df-b441-10ac1f5d3dc2.jpeg
+wwwroot\uploads\e797b1f2-c737-4561-af90-32e0de9cb7d3.jpeg
+wwwroot\uploads\e7c4066e-bcab-476e-9df2-2dda2ac8e503.jpeg
+wwwroot\uploads\ff7bcb6b-41b6-4b35-9938-0529e102ad03.jpg
+wwwroot\uploads\Gravity Filler.jpeg
+wwwroot\uploads\images (1).jpeg
+wwwroot\uploads\images (2).jpeg
+wwwroot\uploads\images.jpeg
+wwwroot\uploads\IMG_1378 - Edited (1).png
+wwwroot\uploads\IMG_1378 - Edited.pdf
+wwwroot\uploads\IMG_1378 - Edited.png
+wwwroot\uploads\IMG_1378.pdf
+wwwroot\uploads\laaa.PNG
+wwwroot\uploads\landscape-beautiful-4k-8z-1920x1080.jpg
+wwwroot\uploads\Manual Capsule Filler.jpeg
+wwwroot\uploads\Model-8S.webp
+wwwroot\uploads\Modern Minimalist CV Resume (1).pdf
+wwwroot\uploads\Modern Minimalist CV Resume (2).pdf
+wwwroot\uploads\Overflow Liquid Filler.jpeg
+wwwroot\uploads\Peristaltic Pump Filler.jpeg
+wwwroot\uploads\Piston Filler.jpeg
+wwwroot\uploads\profil-100.webp
+wwwroot\uploads\Profill-3007.webp
+wwwroot\uploads\Screenshot 2025-09-27 222435.png
+wwwroot\uploads\softgel-a961.jpg
+wwwroot\uploads\Tablet Hardness Tester.jpeg
+wwwroot\uploads\TDP-5 Tablet Press.jpeg
+wwwroot\uploads\TDP-5.webp
+wwwroot\uploads\Volumetric Liquid Filler.jpeg
+wwwroot\uploads\VSP-3.webp
+wwwroot\uploads\VSP-7 Rotary Tablet Press.jpeg
+wwwroot\uploads\WhatsApp Image 2025-02-02 at 19.11.50_641f598d.jpg
+wwwroot\uploads\WhatsApp Image 2025-07-10 at 7.34.48 PM - Edited (1).pdf
+wwwroot\uploads\WhatsApp Image 2025-07-10 at 7.34.48 PM - Edited.pdf
+wwwroot\uploads\XYZ_Pharmaceuticals_Website_Documentation.pdf
+wwwroot\uploads\Xyzpharma Web App Guide.pdf

@@ -1,0 +1,100 @@
+@{
+    ViewData["Title"] = "Test Enhanced Products System";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h2 class="mb-0">💊 Enhanced Products Test</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-@(ViewBag.ProductStatus.Contains("✅") ? "success" : "danger")">
+                        <h5>@ViewBag.ProductStatus</h5>
+                        @if (ViewBag.TotalProducts != null)
+                        {
+                            <p><strong>Total Products:</strong> @ViewBag.TotalProducts</p>
+                        }
+                    </div>
+
+                    @if (ViewBag.ProductsWithNewFields != null && ViewBag.ProductsWithNewFields.Count > 0)
+                    {
+                        <div class="mt-4">
+                            <h5>📋 Products with Enhanced Properties:</h5>
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Product Name</th>
+                                            <th>Manufacturer</th>
+                                            <th>Expiry Date</th>
+                                            <th>Requires Prescription</th>
+                                            <th>Stock Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var product in ViewBag.ProductsWithNewFields)
+                                        {
+                                            <tr>
+                                                <td>@product.Name</td>
+                                                <td>@(product.Manufacturer ?? "N/A")</td>
+                                                <td>@(product.ExpiryDate?.ToString("MMM dd, yyyy") ?? "N/A")</td>
+                                                <td>
+                                                    @if (product.RequiresPrescription)
+                                                    {
+                                                        <span class="badge bg-warning">Yes</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-success">No</span>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-info">@product.StockStatus</span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>✅ New Properties Added:</h5>
+                            <ul>
+                                <li>Manufacturer information</li>
+                                <li>Batch number tracking</li>
+                                <li>Expiry date monitoring</li>
+                                <li>Manufacturing date</li>
+                                <li>Dosage form specification</li>
+                                <li>Active ingredients list</li>
+                                <li>Prescription requirement flag</li>
+                                <li>Low stock threshold</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>🎯 Winning Points:</h5>
+                            <ul>
+                                <li>Complete medicine information</li>
+                                <li>Regulatory compliance</li>
+                                <li>Professional medical standards</li>
+                                <li>Enhanced customer trust</li>
+                                <li>Better inventory management</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Test Menu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,185 @@
+@model IEnumerable<Project.Models.Order>
+
+@{
+    ViewData["Title"] = "Approved Orders";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Header Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="header-title">
+                            <i class="bi bi-check-circle me-2"></i>Approved Orders
+                        </h4>
+                        <p class="text-muted mb-0">View and manage all approved orders from customers</p>
+                    </div>
+                    <div class="col-auto">
+                        <span class="badge bg-success fs-6">@Model.Count() Orders</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Message -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Error Message -->
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Orders List -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th><i class="bi bi-hash me-1"></i>Order #</th>
+                                    <th><i class="bi bi-person me-1"></i>Customer</th>
+                                    <th><i class="bi bi-hospital me-1"></i>Store</th>
+                                    <th><i class="bi bi-geo-alt me-1"></i>Delivery Address</th>
+                                    <th><i class="bi bi-currency-dollar me-1"></i>Amount</th>
+                                    <th><i class="bi bi-tag me-1"></i>Status</th>
+                                    <th><i class="bi bi-calendar me-1"></i>Order Date</th>
+                                    <th><i class="bi bi-gear me-1"></i>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var order in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>@order.OrderNumber</strong>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <strong>@order.CustomerName</strong>
+                                                <br><small class="text-muted">@order.CustomerEmail</small>
+                                                <br><small class="text-muted">@order.CustomerPhone</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <strong>@order.ShopKeeper?.StoreName</strong>
+                                                <br><small class="text-muted">@order.ShopKeeper?.OwnerName</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                @order.DeliveryAddress
+                                                <br><small class="text-muted">@order.City</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <strong class="text-success">$@order.FinalAmount.ToString("N2")</strong>
+                                                <br><small class="text-muted">Tax: $@order.TaxAmount.ToString("N2")</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @switch (order.Status)
+                                            {
+                                                case "Confirmed":
+                                                    <span class="badge bg-primary">@order.Status</span>
+                                                    break;
+                                                case "Processing":
+                                                    <span class="badge bg-warning">@order.Status</span>
+                                                    break;
+                                                case "Shipped":
+                                                    <span class="badge bg-info">@order.Status</span>
+                                                    break;
+                                                case "Delivered":
+                                                    <span class="badge bg-success">@order.Status</span>
+                                                    break;
+                                                default:
+                                                    <span class="badge bg-secondary">@order.Status</span>
+                                                    break;
+                                            }
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@order.CreatedAt.ToString("MMM dd, yyyy")</small>
+                                            <br><small class="text-muted">@order.CreatedAt.ToString("hh:mm tt")</small>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <div class="btn-group" role="group">
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" title="Update Status">
+                                                        <i class="bi bi-gear"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="updateOrderStatus(@order.Id, 'Confirmed')">Mark as Confirmed</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="updateOrderStatus(@order.Id, 'Processing')">Mark as Processing</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="updateOrderStatus(@order.Id, 'Shipped')">Mark as Shipped</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="updateOrderStatus(@order.Id, 'Delivered')">Mark as Delivered</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox display-1 text-muted"></i>
+                        <h4 class="mt-3 text-muted">No Approved Orders</h4>
+                        <p class="text-muted">There are no approved orders to display at the moment.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Status Update Form (Hidden) -->
+<form id="statusUpdateForm" method="post" asp-action="UpdateOrderStatus" style="display: none;">
+    <input type="hidden" id="orderId" name="orderId" />
+    <input type="hidden" id="status" name="status" />
+</form>
+
+@section Scripts {
+    <script>
+        function updateOrderStatus(orderId, status) {
+            if (confirm(`Are you sure you want to update this order status to "${status}"?`)) {
+                document.getElementById('orderId').value = orderId;
+                document.getElementById('status').value = status;
+                document.getElementById('statusUpdateForm').submit();
+            }
+        }
+    </script>
+}
